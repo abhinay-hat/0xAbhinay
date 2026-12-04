@@ -2,6 +2,10 @@
 
 > Product AI engineer in Hyderabad. Builds AI products from raw, messy data (spreadsheets, phone calls, scanned IDs, marketplace feeds) that show their work: they answer with their evidence, ask when a question is ambiguous, and refuse when the data can't answer.
 
+## The site
+
+The homepage is a question console. It is not a model: it matches words against a hand-written index built from the facts below, and answers with numbered sources, asks which one you meant, or refuses. Each project is drawn as a system diagram you can step through.
+
 ## Work
 
 - [plumb](https://plumb.iamabhinay.com): ask a spreadsheet a question in English; it answers and shows the SQL it ran, asks what an ambiguous term means, or says the columns can't answer. Routing eval 27/30, checked in CI. Source: https://github.com/abhinay-hat/plumb

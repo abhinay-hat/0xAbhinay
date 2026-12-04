@@ -20,11 +20,11 @@ Product AI engineer in Hyderabad. Thesis: "Systems that show their work." Builds
 
 ## Operating Context
 
-Visitor lands on a public web URL (Vite/React). No accounts, no workflows beyond viewing. Full interactive lab/story/chat/terminal modes are deferred; this phase is a placeholder only.
+Visitor lands on a public web URL (Vite/React). No accounts. The homepage is a question console: a hand-written keyword index (no model) routes each question to answer with numbered sources, ask which one you meant, or refuse. Below it, eight project drawings the visitor can run or step through.
 
 ## Capabilities and Constraints
 
-- Confirmed: one page — thesis, punch card, work list, roles, now, links.
+- Confirmed: one page. Question console with its own live routing drawing; eight project drawings with Run/Step and public-domain prior-art plates; a synthetic plumb toy (labelled); revision history (roles); general notes (now); title block (contact). Blueprint and whiteprint themes, ⌘K menu.
 - Stack: existing Vite + React + TypeScript + Tailwind (already in repo).
 - Deferred: /notes, case studies, CV link, OG image.
 
