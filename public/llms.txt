@@ -1,0 +1,24 @@
+# Abhinay Padidam
+
+> Product AI engineer in Hyderabad. Builds AI products from raw, messy data (spreadsheets, phone calls, scanned IDs, marketplace feeds) that show their work: they answer with their evidence, ask when a question is ambiguous, and refuse when the data can't answer.
+
+## Work
+
+- [plumb](https://plumb.iamabhinay.com): ask a spreadsheet a question in English; it answers and shows the SQL it ran, asks what an ambiguous term means, or says the columns can't answer. Routing eval 27/30, checked in CI. Source: https://github.com/abhinay-hat/plumb
+- [Voice-Dub](https://github.com/abhinay-hat/Voice-Dub): dubs video from 20+ languages into English in each speaker's cloned voice, lips resynced, on one local GPU.
+- maestro (private): a terminal that runs Claude Code, Codex, Gemini and opencode side by side and routes each task by complexity.
+- reel-vault (private): local-first archive of saved reels, searchable by Claude over MCP.
+- [Spazeo](https://spazeo.io): 360° property tours turned into Gaussian-splat 3D scenes.
+- [SyncDrop](https://github.com/abhinay-hat/SyncDrop), [FinTrack](https://github.com/abhinay-hat/FinTrack), [DocuMind](https://github.com/abhinay-hat/DocuMind).
+
+## Roles
+
+- AI Product Engineer, ASBL, Hyderabad (2025–)
+- Founding AI Engineer, Delta Analytics (2024–25)
+- Junior Data Analyst, Affixious, Noida (2023–24)
+
+## Links
+
+- Site: https://www.iamabhinay.com
+- GitHub: https://github.com/abhinay-hat
+- LinkedIn: https://www.linkedin.com/in/abhinay-padidam
