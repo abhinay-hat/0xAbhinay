@@ -110,6 +110,6 @@ export const nowItems = () => NOW.map(n => `<li>${esc(n)}</li>`).join('');
 export const proofItems = () => [
   ['/work', PROJECTS.length, 'AI projects', `like ${PROJECTS[0].name} and ${PROJECTS[1].name}, each with the system behind it drawn out`, 'See the work'],
   ['/backstage', CLIENTS.length, 'brands', 'whose sites, stores and apps I build and keep running', 'See Backstage'],
-  ['/lab', EXPERIMENTS.length, 'experiments', 'plus my own fine-tuned, quantized model', 'See the Lab'],
+  ['/lab', EXPERIMENTS.length, 'tools and a startup', 'plus a model I fine-tuned and measured', 'See the Lab'],
 ].map(([href, n, what, more, go]) => `<li><a href="${href}"><b>${n}</b><span>${what}, ${more}. <em>${go}</em></span></a></li>`).join('');
 export const faqItems = () => FAQ.map(([qn, a]) => `<details><summary>${esc(qn)}</summary><p>${esc(a)}</p></details>`).join('');
