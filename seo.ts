@@ -22,7 +22,7 @@ const person = {
   '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, alternateName: ['Abhinay Padidam', 'Abhinay Reddy', 'Padidam Abhinay'], givenName: 'Abhinay', familyName: 'Padidam', url: SITE, jobTitle: 'Product AI Engineer',
   description: `Product AI Engineer in Hyderabad. ${TAGLINE}`, email: `mailto:${EMAIL}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
-  sameAs: [LINKS.github, LINKS.linkedin, LINKS.huggingface],
+  sameAs: [LINKS.github, LINKS.linkedin, LINKS.huggingface, 'https://figures.iamabhinay.com'],
   knowsAbout: ['AI engineering', 'Speech pipelines', 'Document extraction', 'Retrieval', 'LLM agents', 'Model fine-tuning and quantization', 'Web crawlers', 'Data pipelines', 'Python', 'TypeScript'],
   worksFor: [{ '@id': `${SITE}/#asbl` }, { '@id': `${SITE}/#delta` }],
   makesOffer: [
@@ -175,7 +175,7 @@ const fill = (html: string, id: string, inner: string) =>
 /* who and how to reach him, at the end of every inner page */
 const FOOTER = `<footer class="site-foot">
   <p><b>${NAME}</b>, Product AI Engineer in Hyderabad, India. ${TAGLINE}</p>
-  <p class="sf-go"><a href="/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="https://figures.iamabhinay.com">Figures, my blog ↗</a></p>
+  <p class="sf-go"><a href="/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="https://figures.iamabhinay.com" rel="me">Figures, my blog ↗</a><a href="${LINKS.linkedin}" rel="me">LinkedIn ↗</a><a href="${LINKS.github}" rel="me">GitHub ↗</a></p>
 </footer>`
 const footer = (html: string) => html.includes('class="site-foot"') ? html : html.replace('</main>', `</main>\n${FOOTER}`)
 /* decorative drawings: hide them from assistive tech and from alt-text checks */
