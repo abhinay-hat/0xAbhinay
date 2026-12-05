@@ -49,11 +49,10 @@ On neutral fields (bone, paper, ink) a drawing dissolves into the page. On a col
 Lead with the problem, then the system that solves it. Every project has a `problem` line in data.ts (home, Work and the project page show it). Avoid "to learn", "experiments", "small tools": say what each thing fixes.
 
 ## Home page
-The wall (name, the eight projects, the drawing tour) stays the first screen. Below it, one section per page of the site, each in its own field: Problems I solve (the problem in big type → the system that solves it; pointing at a row floods it in that project's colour), Backstage (every brand as one run of names), From the Lab (EarlyPlot and the FunctionGemma result), Now, Figures (latest three; the section is left out until one is published), and a Let's build band in Klein blue. All of it is written into the HTML at build from data.ts.
+The wall (name, the eight projects, the drawing tour) stays the first screen. Below it, one section per page of the site, each in its own field: Problems I solve (the problem in big type → the system that solves it; pointing at a row floods it in that project's colour), Backstage (every brand as one run of names), From the Lab (EarlyPlot and the FunctionGemma result), Now, and a Let's build band in Klein blue. All of it is written into the HTML at build from data.ts.
 
-## Figures (the blog)
-Named and numbered like patent drawings (FIG. 01 is the oldest), and figures as in numbers: each post is one real problem, the system built for it, and what was measured. "Field notes" was dropped because at least six AI-engineer blogs already use it. URLs stay /notes.
-`notes/<slug>.md` with front matter (title, date, summary, tags, draft). `fieldnotes.ts` renders them; `seo.ts` builds `/notes`, `/notes/<slug>`, `/notes/feed.xml` (RSS), BlogPosting and Blog JSON-LD, and adds posts to the sitemap. `draft: true` notes show only in dev (marked Draft) and are never built. The module is not called notes.ts because Vite's dev server would serve it at /notes.
+## Figures (the blog) lives elsewhere
+The blog is a separate app: https://figures.iamabhinay.com, repo abhinay-hat/figures, an assets-only Cloudflare Worker deployed with `cf deploy ./dist`. The portfolio only links to it from the footer; old /notes URLs redirect there (vercel.json).
 
 ## Phone menu
 Below 700px the nav keeps AP, Menu and Let's build; Menu opens the full list in a native popover (Escape and a tap outside close it). Built in site.js from the page's own nav, so crawlers still read the links.

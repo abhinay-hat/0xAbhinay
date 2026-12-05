@@ -36,6 +36,21 @@
       ],
       "destination": "/project/:id",
       "permanent": true
+    },
+    {
+      "source": "/notes",
+      "destination": "https://figures.iamabhinay.com/",
+      "permanent": true
+    },
+    {
+      "source": "/notes/feed.xml",
+      "destination": "https://figures.iamabhinay.com/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/notes/:slug",
+      "destination": "https://figures.iamabhinay.com/:slug/",
+      "permanent": true
     }
   ]
 }

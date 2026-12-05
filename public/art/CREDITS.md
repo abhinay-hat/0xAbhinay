@@ -43,7 +43,6 @@ All prompts use the same style: "Technical pen-and-ink line drawing in the style
 | about/hire.webp | open workshop door with a handshake, toolbox, drafting table with a system blueprint, telephone |
 | about/now.webp | bench in progress: laptop, chip on a balance, notebook with a flow diagram, half-built frame |
 | about/contact.webp | sealed envelope, fountain pen, desk telephone, desk clock |
-| notes.webp | Field notes page | Magnific text-to-image, 2026-12-05: an engineer's field notebook open on a workbench (system diagram, pen, calipers, loupe), patent-drawing style. Cropped, greyscaled, contrast curve, WebP q76. |
 
 The About wall drawing for Delta reuses bs/delta.webp.
 

@@ -4,7 +4,7 @@
 
 ## The site
 
-Pages: home, work, one page per project (https://www.iamabhinay.com/project/<id>), lab, backstage (clients), about (roles, now), build (work with me: hire, advise or a project, FAQ), notes (Figures: his writing, one real problem per post and the system that solved it, feed at https://www.iamabhinay.com/notes/feed.xml). Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
+Pages: home, work, one page per project (https://www.iamabhinay.com/project/<id>), lab, backstage (clients), about (roles, now), build (work with me: hire, advise or a project, FAQ). Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
 
 ## Work
 
@@ -51,3 +51,6 @@ Brands he builds for and supports: Delta Analytics (founding AI engineer, now su
 - Hugging Face: https://huggingface.co/PadidamAbhinay
 
 Last updated: 2026-12-05
+
+## Writing
+- [Figures](https://figures.iamabhinay.com/): his separate blog. One real problem per post, the system built for it, and what was measured. Feed: https://figures.iamabhinay.com/feed.xml
