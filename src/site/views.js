@@ -32,12 +32,14 @@ export const bandItems = () => PROJECTS.map(p => `
 
 /* home: the problem first, then the system that solves it */
 const pNamed = n => PROJECTS.find(p => p.name === n);
-const SYSTEMS = ['plumb', 'Voice-Dub', 'DocuMind', 'maestro'];
+/* the proof line under each: a fact already on its project page (eval, where it runs, what stays local) */
+const SYSTEMS = [['plumb', 'Eval: 27 of 30 test questions took the right route'], ['Voice-Dub', 'Runs on one local GPU, open-source models only'],
+  ['DocuMind', 'The card image never leaves the machine'], ['maestro', 'Shows how much of the context window is in use']];
 export const systemRows = () => {
-  const rows = SYSTEMS.map(name => { const p = pNamed(name); return [p.problem, p.name, firstSentence(p.line), projectUrl(p.id), p.id]; });
+  const rows = SYSTEMS.map(([name, proof]) => { const p = pNamed(name); return [p.problem, p.name, firstSentence(p.line), projectUrl(p.id), p.id, proof]; });
   const d = CLIENTS.find(c => c.name === 'Delta Analytics');
-  rows.push(['Brand data scattered across 12 marketplaces', d.name, firstSentence(d.did), '/backstage', 'ink']);
-  return rows.map(([what, name, line, href, c]) => `<li><a href="${href}" data-c="${c}"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i>${esc(line)}</span></a></li>`).join('');
+  rows.push(['Brand data scattered across 12 marketplaces', d.name, firstSentence(d.did), '/backstage', 'ink', '22 purchase-order extractors in production since January 2025']);
+  return rows.map(([what, name, line, href, c, proof]) => `<li><a href="${href}" data-c="${c}"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i>${esc(line)}<em>${esc(proof)}</em></span></a></li>`).join('');
 };
 export const brandLine = () => CLIENTS.map(c => `<li>${esc(c.name)}</li>`).join('');
 export const labHome = () => { const x = EXPERIMENTS[0]; return `<img class="plate" src="${esc(x.art)}" alt="" aria-hidden="true" loading="lazy"><div><p class="k">${esc(x.kind)}, ${x.year}</p><b class="d">${esc(x.name)}</b><p>${esc(firstSentence(x.line))}</p></div>`; };

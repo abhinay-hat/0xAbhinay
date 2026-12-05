@@ -4,7 +4,7 @@
      does not run JavaScript still reads the projects, roles, clients and FAQ.
    - Every project gets a static page at /project/<id>; sitemap.xml and robots.txt are generated. */
 import type { Plugin } from 'vite'
-import { PROJECTS, CLIENTS, EXPERIMENTS, ROLES, FAQ, LINKS, EMAIL, type Project } from './src/data.ts'
+import { PROJECTS, CLIENTS, EXPERIMENTS, ON_TOP, MODEL_RUN, MODEL_NEXT, NOW, ROLES, FAQ, LINKS, EMAIL, type Project } from './src/data.ts'
 // @ts-expect-error plain JS module shared with the page scripts
 import * as V from './src/site/views.js'
 import { loadNotes, noteList, feed, day, minutes, type Note } from './fieldnotes.ts'
@@ -83,6 +83,78 @@ function notePage(html: string, n: Note) {
   h = fill(h, 'n-meta', `<time datetime="${n.date}">${day(n.date)}</time> · ${minutes(n)}${n.tags.length ? ' · ' + n.tags.map(esc).join(', ') : ''}${n.draft ? ' · <b>Draft, not on the live site</b>' : ''}`)
   return fill(h, 'n-body', n.html)
 }
+/* Questions and answers for every page: shown at the end of the page and sent as FAQPage data,
+   so answer engines can quote them. Built from data.ts, so they stay true when the data changes. */
+type QA = [string, string]
+const list = (a: string[]) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1)
+const delta = CLIENTS.find(c => c.name === 'Delta Analytics')!
+const viaN = CLIENTS.filter(c => c.via).length
+const QAS: Record<string, { label: string; qa: QA[] }> = {
+  index: { label: `Questions about ${NAME}`, qa: [
+    [`Who is ${NAME}?`, `${NAME} is a Product AI Engineer in Hyderabad, India. He finds the slow or error-prone step in a process and builds the AI system that does it, end to end: questions over spreadsheets, speech and dubbing, document extraction, marketplace data and coding agents. He works as an AI Product Engineer at ASBL, and he was the founding AI engineer at Delta Analytics, which he still supports.`],
+    ['What problems has he solved?', PROJECTS.map(p => `${p.problem} (${p.name})`).join('; ') + `; and brand data scattered across 12 marketplaces (Delta Analytics).`],
+    ['Which brands has he built for?', `${CLIENTS.length} brands so far, ${viaN} of them through Ditto Studio: ${list(CLIENTS.map(c => c.name))}.`],
+    ['How does he make AI answers trustworthy?', 'Each system shows its evidence. plumb shows the SQL under every answer and checks every number against the rows the query returned; Voice-Dub lets you correct the transcript before anything is translated; DocuMind keeps ID card images on the same machine. When the data cannot answer, the system says so instead of guessing.'],
+    ['How can I work with him?', `Three ways: on your team full-time, as an advisor for a few hours a week, or on a fixed-scope project. The details are at ${SITE}/build, or email ${EMAIL}.`],
+    ['Where can I read his writing?', `In Figures, at ${SITE}/notes: one real problem per post, the system he built for it, and what he measured. There is an RSS feed at ${SITE}/notes/feed.xml.`],
+  ] },
+  work: { label: 'Questions about the work', qa: [
+    [`What has ${NAME} built?`, `${PROJECTS.length} projects: ` + PROJECTS.map(p => `${p.name}, ${p.kind.toLowerCase()} (${p.year})`).join('; ') + '.'],
+    ['What problem does each project solve?', PROJECTS.map(p => `${p.name}: ${p.problem.charAt(0).toLowerCase() + p.problem.slice(1)}`).join('. ') + '.'],
+    ['Which ones can I try or read the code of?', `Live: ${list(PROJECTS.filter(p => p.status === 'live').map(p => `${p.name} (${p.links[0].href.replace('https://', '')})`))}. Open source on GitHub: ${list(PROJECTS.filter(p => p.status === 'source').map(p => p.name))}. The others are private or paused, and each page says which.`],
+    ['What does he build with?', `${list([...new Set(PROJECTS.flatMap(p => p.stack))].slice(0, 18))}, among others.`],
+    ['What does each project page show?', 'The problem, what the system does step by step, a diagram of how the parts connect, the stack, key facts such as status and eval results, and what is not done yet.'],
+  ] },
+  lab: { label: 'Questions about the Lab', qa: [
+    ['What is EarlyPlot?', EXPERIMENTS[0].line],
+    ['Which tools has he built for his own work?', EXPERIMENTS.slice(1).map(x => `${x.name} (${x.status.toLowerCase()}): ${first(x.line)}`).join(' ')],
+    ['What has he added to other open-source projects?', ON_TOP.map(x => `${x.name}: ${x.line}`).join(' ')],
+    ['Has he trained his own model?', `${MODEL_RUN.line} ${MODEL_RUN.finding}`],
+    ['What is next in the Lab?', MODEL_NEXT.join(' ')],
+  ] },
+  backstage: { label: 'Questions about Backstage', qa: [
+    ['Which brands has he built for?', CLIENTS.map(c => `${c.name} (${c.kind.toLowerCase()}, since ${c.since})`).join('; ') + '.'],
+    ['What did he build for Delta Analytics?', delta.did],
+    ['Does he work with agencies?', `Yes. ${viaN} of the ${CLIENTS.length} brands came through Ditto Studio, and the rest came to him directly.`],
+    ['What does he build for brands?', 'Websites, online stores, apps and data systems, from a one-page restaurant site to marketplace data pipelines in production.'],
+    ['Can he build for my brand?', `Yes. Start at ${SITE}/build, or email ${EMAIL} with what you need.`],
+  ] },
+  about: { label: `Questions about ${NAME}`, qa: [
+    ['Where is he based?', 'Hyderabad, India (IST). He works remotely, or on site in Hyderabad.'],
+    ['What is his experience?', ROLES.map(r => `${r.title}, ${r.org} (${r.years}): ${r.line}`).join(' ')],
+    ['What is he working on now?', NOW.join(' ')],
+    ['What does he believe about AI systems?', 'That an AI system should show its evidence, ask when a request is unclear, and say when the data cannot answer, instead of sounding sure and being wrong.'],
+    ['How do I reach him?', `Email ${EMAIL}, or find him on LinkedIn (${LINKS.linkedin}) and GitHub (${LINKS.github}). Ways to work together are at ${SITE}/build.`],
+  ] },
+  notes: { label: 'Questions about Figures', qa: [
+    ['What is Figures?', `${NAME}'s writing. Each post is one real problem, the system he built to solve it, and what he measured.`],
+    ['Why is it called Figures?', 'The posts are numbered like the drawings in a patent, FIG. 01, FIG. 02, matching the drawings on this site. Figures also means numbers, and every post reports what was measured.'],
+    ['What does it cover?', 'The systems on this site and the problems behind them: ' + PROJECTS.map(p => `${p.name} (${p.problem.charAt(0).toLowerCase() + p.problem.slice(1)})`).join('; ') + `; plus small models on phones and the marketplace data work at Delta Analytics.`],
+    ['Who writes it?', `${NAME}, a Product AI Engineer in Hyderabad, India, who builds the systems the posts are about. Reach him at ${EMAIL}.`],
+    ['Who is it for?', 'Engineers building AI systems, and the people who hire them.'],
+    ['Why trust the numbers?', 'Each figure says where its numbers come from: the test set, the device, the model and the date it was measured, and what was not checked.'],
+    ['How do I follow it?', `With the RSS feed at ${SITE}/notes/feed.xml, or by checking ${SITE}/notes.`],
+  ] },
+}
+const projectQA = (p: Project): QA[] => [
+  [`What problem does ${p.name} solve?`, `${p.problem}. ${first(p.line)}`],
+  [`How does ${p.name} work?`, p.does.join(' ')],
+  [`What is ${p.name} built with?`, list(p.stack) + '.'],
+  [`Can I try ${p.name}?`, p.links.length ? p.links.map(l => `${l.label}: ${l.href}`).join('. ') + '.' : `Not yet: ${p.name} is ${(V.STATUS as Record<string, string>)[p.status]?.toLowerCase() || p.status}.`],
+  [`What are the key facts about ${p.name}?`, p.facts.map(([k, v]) => `${k}: ${v}`).join('. ') + '.' + (p.notYet ? ` Not done yet: ${p.notYet}` : '')],
+  [`Who built ${p.name}?`, `${NAME}, a Product AI Engineer in Hyderabad, India, in ${p.year}. To build something like it with him, see ${SITE}/build.`],
+]
+const faqGraph = (path: string, qa: QA[]) => ({ '@type': 'FAQPage', '@id': `${SITE}${path}#faq`, mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
+const faqSection = (label: string, qa: QA[]) => `<section class="qa" data-c="ink" aria-labelledby="h-qa">
+  <h2 class="d" id="h-qa">${esc(label)}</h2>
+  <div class="qa-l">${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+</section>`
+/* at the end of the page: on the home page, just before the Let's build band */
+const withFaq = (html: string, label: string, qa: QA[]) => html.includes('class="qa"') ? html
+  : html.includes('<section class="hs hs-go"') ? html.replace('<section class="hs hs-go"', faqSection(label, qa) + '\n\n<section class="hs hs-go"')
+  : html.replace('</main>', faqSection(label, qa) + '\n</main>')
+for (const [k, v] of Object.entries(QAS)) if (PAGES[k]) PAGES[k].graph = [...(PAGES[k].graph || []), faqGraph(PAGES[k].path, v.qa)]
+
 /* home: the latest notes, or nothing at all until the first one is out */
 const homeNotes = (html: string) => {
   const list = notes().slice(0, 3)
@@ -91,7 +163,7 @@ const homeNotes = (html: string) => {
 const projectMeta = (p: Project): Meta => ({
   path: `/project/${p.id}`, type: 'WebPage', title: fit(`${p.name}: ${p.kind}, by ${NAME}`, 65),
   desc: fit(`${first(p.line)} ${p.name} is a ${p.year} project by ${NAME}, with what it does, how the system works and its limits.`, 158),
-  graph: [projectWork(p)],
+  graph: [projectWork(p), faqGraph(`/project/${p.id}`, projectQA(p))],
 })
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
@@ -173,6 +245,7 @@ function projectPage(html: string, p: Project) {
   h = fill(h, 'does', p.does.map(d => `<li>${esc(d)}</li>`).join(''))
   h = fill(h, 'stack', p.stack.map(s => `<li>${esc(s)}</li>`).join(''))
   h = fill(h, 'facts', p.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join(''))
+  h = withFaq(h, `Questions about ${p.name}`, projectQA(p))
   return h.replace(/(id="cplate" src=")[^"]*/, `$1${p.art?.src || p.plate?.src || ""}`)
 }
 
@@ -195,8 +268,13 @@ export function seo(): Plugin {
           const n = notes().find(x => x.slug === slug)
           return n ? footer(decor(notePage(html, n))) : footer(html)
         }
-        const m = key === 'project' ? projectMeta(PROJECTS[0]) : key === 'notes' ? { ...PAGES.notes, graph: [blog(notes())] } : PAGES[key]
-        const out = decor(prerender(key, m ? withHead(html, m) : html))
+        if (key === 'project') { // dev: the page for the id in the URL, as built for production
+          const p = PROJECTS.find(x => x.id === (ctx.originalUrl || '').match(/^\/project\/([\w-]+)/)?.[1]) || PROJECTS[0]
+          return footer(decor(projectPage(html, p)))
+        }
+        const m = key === 'notes' ? { ...PAGES.notes, graph: [blog(notes()), ...(PAGES.notes.graph || [])] } : PAGES[key]
+        let out = decor(prerender(key, m ? withHead(html, m) : html))
+        if (QAS[key]) out = withFaq(out, QAS[key].label, QAS[key].qa)
         return ['index', 'work', 'lab', 'backstage', 'project', 'about', 'notes'].includes(key) ? footer(out) : out
       },
     },

@@ -1,13 +1,14 @@
-/* Field notes: the list at /notes and every note at /notes/<slug> */
+/* Figures: the list at /notes and every note at /notes/<slug> */
 .fn{padding:0 var(--pad-x) clamp(60px,10vh,110px);background:var(--bg);color:var(--fg)}
-.fn-hero{min-height:min(88svh,820px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto;align-content:end;gap:clamp(16px,3vh,28px) clamp(24px,4vw,64px);padding:clamp(90px,14vh,130px) 0 clamp(36px,7vh,70px)}
+.fn-hero{min-height:min(88svh,820px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto auto;align-content:end;gap:clamp(16px,3vh,28px) clamp(24px,4vw,64px);padding:clamp(90px,14vh,130px) 0 clamp(36px,7vh,70px)}
 .fn-hero>*:not(.fn-art){grid-column:1}
 .fn-hero h1{grid-row:2;font-size:clamp(4.2rem,min(12vw,24vh),14rem);line-height:.8;font-weight:900;letter-spacing:-.01em}
 .fn-hero .sub{grid-row:3}
-.fn-feed{grid-row:4}
+.fn-how{grid-row:4;max-width:52ch;font-size:clamp(17px,1.25vw,19px);line-height:1.45}
+.fn-feed{grid-row:5}
 .fn-feed a,.n-back a{font-family:var(--disp);font-weight:800;font-size:clamp(18px,1.4vw,21px);text-decoration:none;border-bottom:2px solid currentColor;display:inline-flex;align-items:center;min-height:44px}
-.fn-art{grid-column:2;grid-row:1 / 5;align-self:end;height:min(64svh,560px);width:auto;max-width:36vw;object-fit:contain}
-@media (max-width:900px){.fn-hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.fn-hero h1,.fn-hero .sub,.fn-feed{grid-row:auto}.fn-art{grid-column:1;grid-row:auto;order:-1;height:clamp(190px,30svh,300px);max-width:100%;justify-self:start}}
+.fn-art{grid-column:2;grid-row:1 / 6;align-self:end;height:min(64svh,560px);width:auto;max-width:36vw;object-fit:contain}
+@media (max-width:900px){.fn-hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.fn-hero h1,.fn-hero .sub,.fn-how,.fn-feed{grid-row:auto}.fn-art{grid-column:1;grid-row:auto;order:-1;height:clamp(190px,30svh,300px);max-width:100%;justify-self:start}}
 
 /* a list of notes: date, title, what it says, how long */
 .fn-list{list-style:none;max-width:1400px}
@@ -45,3 +46,4 @@
 .prose pre code{background:none;padding:0}
 .prose img{max-width:100%;height:auto}
 .n-back{display:flex;flex-wrap:wrap;gap:10px 28px;max-width:66ch;margin-top:clamp(36px,6vh,60px);padding-top:1em;border-top:3px solid currentColor}
+.fn .qa{margin:clamp(48px,9vh,96px) calc(-1 * var(--pad-x)) calc(-1 * clamp(60px,10vh,110px))}

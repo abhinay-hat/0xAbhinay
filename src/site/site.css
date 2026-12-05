@@ -193,3 +193,16 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 .menu a{display:block;padding:.12em 0 .14em;text-decoration:none}
 .menu a[aria-current]{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
 .menu a:focus-visible{background:var(--fg);color:var(--bg);outline:0}
+
+/* questions at the end of every page (written in at build by seo.ts, sent as FAQPage data too) */
+.qa{position:relative;background:var(--bg);color:var(--fg);padding:clamp(64px,11vh,120px) var(--pad-x);display:flex;flex-direction:column;gap:clamp(20px,3.5vh,36px)}
+.qa h2{font-size:clamp(2.4rem,min(5.6vw,9vh),5.4rem);line-height:.86;font-weight:900;max-width:18ch;text-wrap:balance}
+.qa-l{max-width:1100px}
+.qa details{border-top:3px solid currentColor}
+.qa details:last-child{border-bottom:3px solid currentColor}
+.qa summary{font-family:var(--disp);font-weight:800;font-size:clamp(1.35rem,2.1vw,2rem);line-height:1.08;padding:.5em 2em .55em 0;min-height:44px;cursor:pointer;list-style:none;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'+';position:absolute;right:0;top:.45em;transition:transform .25s var(--out)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.qa details p{font-size:clamp(18px,1.4vw,21px);line-height:1.45;max-width:66ch;padding:0 0 1.1em}
