@@ -4,7 +4,7 @@
 
 ## The site
 
-Five pages: home, work (with clients), one page per project, lab, about. Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
+Six pages: home, work, one page per project, lab, backstage (clients), about. Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
 
 ## Work
 
@@ -23,9 +23,9 @@ Five pages: home, work (with clients), one page per project, lab, about. Each pr
 - Founding AI Engineer, Delta Analytics, https://deltaanalytics.ai (2024–; still supporting it and helping rebuild the platform)
 - Junior Data Analyst, Affixious, Noida (2023–24)
 
-## Clients
+## Backstage (clients)
 
-Small brands he builds for and supports: Meenakshi Chikankari (Shopify theme), VPL Agritech (website, Flutter app, API, admin portal), Ditto Studio (studio site, and sites for its clients: Sitara Indian Cuisine, Uttar Dakshin, Triangles Biryani, Kalpavriksha Insurance, TwinPacs), JeevaCrunch (Shopify theme), Asthrix (marketing site). https://www.iamabhinay.com/work#clients
+Small brands he builds for and supports: Meenakshi Chikankari (Shopify theme), VPL Agritech (website, Flutter app, API, admin portal), Ditto Studio (studio site, and sites for its clients: Sitara Indian Cuisine, Uttar Dakshin, Triangles Biryani, Kalpavriksha Insurance, TwinPacs), JeevaCrunch (Shopify theme), Asthrix (marketing site). https://www.iamabhinay.com/backstage
 
 ## Lab
 

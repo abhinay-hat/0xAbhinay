@@ -62,6 +62,8 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 /* once the page moves, the nav gets its screen's colour behind it so text never runs under it */
 .nav.solid{background:var(--bg);transition:color .3s var(--out),background-color .3s var(--out)}
 @media (max-width:480px){.nav ul a{padding:5px 6px 6px}.nav{font-size:19px}}
+/* six links do not fit a phone: the AP mark already goes home */
+@media (max-width:520px){.nav ul li:first-child{display:none}.nav ul{gap:0}}
 
 /* screens: one idea each */
 .screen{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;
@@ -77,6 +79,7 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 .go a:focus-visible{background:var(--fg);color:var(--bg)}
 @media (hover:hover) and (pointer:fine){.go a:hover{background:var(--fg);color:var(--bg)}.go a.primary:hover{background:transparent;color:var(--fg)}}
 
+.gen-note{font-size:15px;line-height:1.4;max-width:60ch;opacity:.8;margin-top:1.2em}
 /* plates: line drawings dissolved into the field colour */
 .plate{filter:var(--pf);mix-blend-mode:var(--pb)}
 

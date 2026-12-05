@@ -2,7 +2,7 @@ import { EXPERIMENTS, ON_TOP, MODEL_RUN, MODEL_NEXT } from '../data.ts';
 import { $, esc } from './site.js';
 
 const item = x => `<li>
-  <div><span class="nm">${esc(x.name)}</span><p class="meta">${esc(x.kind)}, ${x.year}. ${esc(x.status)}.</p>
+  <div><img class="plate art" src="${esc(x.art)}" alt="" loading="lazy"><span class="nm">${esc(x.name)}</span><p class="meta">${esc(x.kind)}, ${x.year}. ${esc(x.status)}.</p>
     ${x.base ? `<p class="base">On top of <a href="${esc(x.base.href)}" rel="noopener" target="_blank">${esc(x.base.label)} ↗</a></p>` : ''}</div>
   <div><p class="ln">${esc(x.line)}</p>
     <p class="row"><span class="stk">${x.stack.map(esc).join(' · ')}</span>${x.link

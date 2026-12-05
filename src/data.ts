@@ -392,29 +392,29 @@ export const CLIENTS: Client[] = [
 ]
 
 /* The lab: my own experiments, and what I added on top of other people's projects. */
-export type Experiment = { name: string; kind: string; year: string; status: string; line: string; stack: string[]; link?: Link; base?: Link }
+export type Experiment = { name: string; art: string; kind: string; year: string; status: string; line: string; stack: string[]; link?: Link; base?: Link }
 export const EXPERIMENTS: Experiment[] = [
-  { name: 'voice-reader', kind: 'Claude Code plugin', year: '2026', status: 'Source',
+  { name: 'voice-reader', art: '/art/lab/voice-reader.webp', kind: 'Claude Code plugin', year: '2026', status: 'Source',
     line: 'Reads Claude Code replies aloud in an offline Kokoro voice: a short summary or the full reply, one section at a time with the section highlighted. Audio is cached, so nothing is spoken twice from scratch.',
     stack: ['TypeScript', 'Python', 'Kokoro'], link: { label: 'Source', href: 'https://github.com/abhinay-hat/voice-reader' } },
-  { name: 'brand-site-skills', kind: 'Agent skills', year: '2026', status: 'Source',
+  { name: 'brand-site-skills', art: '/art/lab/brand-site-skills.webp', kind: 'Agent skills', year: '2026', status: 'Source',
     line: 'Two Claude Code skills and a Behance research server. brand-builder runs a taste test, then logo, colour and tagline rounds as live HTML boards, and exports a logo kit. site-builder builds the site from the result and checks it at three widths.',
     stack: ['Node', 'Playwright', 'Python'], link: { label: 'Source', href: 'https://github.com/abhinay-hat/brand-site-skills' } },
-  { name: 'AgentLens', kind: 'Agent team dashboard', year: '2026', status: 'Private',
+  { name: 'AgentLens', art: '/art/lab/agentlens.webp', kind: 'Agent team dashboard', year: '2026', status: 'Private',
     line: 'A live view of Claude Code agent teams at work: a card per agent, a graph of the messages between them, a task board with dependencies, and an activity feed that stays fast past 10,000 events.',
     stack: ['Next.js', 'Fastify', 'React Flow'] },
-  { name: 'opsmon', kind: 'Machine monitor', year: '2026', status: 'Private',
+  { name: 'opsmon', art: '/art/lab/opsmon.webp', kind: 'Machine monitor', year: '2026', status: 'Private',
     line: 'One page for my Mac and my Windows laptop: every agent, worker and service with its CPU and memory, and secrets masked in every command line and log. It works on a phone, over a private network only.',
     stack: ['Node 22', 'No dependencies'] },
-  { name: 'win-stats', kind: 'Windows tray monitor', year: '2026', status: 'Prototype',
+  { name: 'win-stats', art: '/art/lab/win-stats.webp', kind: 'Windows tray monitor', year: '2026', status: 'Prototype',
     line: 'A Windows take on the macOS menu-bar app Stats: 13 tray widget types, and real temperatures and voltages read through a LibreHardwareMonitor sidecar.',
     stack: ['Rust', 'Tauri 2', 'C#'] },
 ]
 export const ON_TOP: Experiment[] = [
-  { name: 'call-me', kind: 'Voice calls from Claude Code', year: '2026', status: 'Local changes',
+  { name: 'call-me', art: '/art/lab/call-me.webp', kind: 'Voice calls from Claude Code', year: '2026', status: 'Local changes',
     line: 'I added barge-in, so you can talk over the voice and it stops, and a short sound that covers the wait while the model thinks. My changes are not merged upstream.',
     stack: ['TypeScript', 'Twilio'], base: { label: 'ZeframLou/call-me', href: 'https://github.com/ZeframLou/call-me' } },
-  { name: 'cli-continues', kind: 'Resume sessions across coding agents', year: '2026', status: 'Pull request closed',
+  { name: 'cli-continues', art: '/art/lab/cli-continues.webp', kind: 'Resume sessions across coding agents', year: '2026', status: 'Pull request closed',
     line: 'I added a parser for Command Code sessions, with fixtures and tests. The pull requests were closed without merging.',
     stack: ['TypeScript'], base: { label: 'yigitkonur/cli-continues', href: 'https://github.com/yigitkonur/cli-continues' } },
 ]

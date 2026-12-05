@@ -32,6 +32,7 @@ body{background:none}
 .city h2{font-size:clamp(2.2rem,4.8vw,5rem);line-height:.92}
 .city dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
 .city dl>div{border-top:3px solid currentColor;padding:.7em 0 1.1em}
+.city dl img{display:block;height:clamp(150px,22vh,250px);width:auto;max-width:100%;object-fit:contain;margin:.5em 0 .7em}
 .city dt{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3.2vw,3.4rem);line-height:.95}
 .city dd{font-size:clamp(18px,1.5vw,23px);line-height:1.35;margin-top:.45em;max-width:36ch}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px)}
@@ -60,7 +61,7 @@ body{background:none}
 @media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-height:34vh}.links a span{display:none}}
 @media (max-width:1100px){.city dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.hbig{justify-content:flex-start;font-size:calc((100vw - 2 * var(--pad-x)) / 3.8)}}
-@media (max-width:620px){.city dl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.city dl{grid-template-columns:minmax(0,1fr)}.city dl img{height:170px}}
 @media (prefers-reduced-motion:reduce){.hbig.on{transition:opacity .25s linear}.hbig{clip-path:none}}
 </style>
 <script type="module" src="/src/site/about.js" blocking="render"></script>
@@ -72,6 +73,7 @@ body{background:none}
     <li><a href="/">Home</a></li>
     <li><a href="/work">Work</a></li>
     <li><a href="/lab">Lab</a></li>
+    <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about" aria-current="page">About</a></li>
     <li><a data-link="email">Email</a></li>
   </ul></nav>
@@ -108,13 +110,14 @@ body{background:none}
   <section class="screen city" data-c="hyd" aria-labelledby="h-city">
     <h2 class="d rv" id="h-city">Six things about home</h2>
     <dl class="rv" style="--i:1">
-      <div><dt>Charminar</dt><dd>The four minarets at the heart of the old city, built in 1591, the year Muhammad Quli Qutb Shah founded Hyderabad.</dd></div>
-      <div><dt>Golconda</dt><dd>The fort and the old kingdom to the west, whose diamond mines gave the world the Koh-i-Noor.</dd></div>
-      <div><dt>City of Pearls</dt><dd>Hyderabad was the pearl trade's market for centuries. The pearl shops still line the streets around Charminar.</dd></div>
-      <div><dt>City of Nizams</dt><dd>The Asaf Jahi Nizams ruled Hyderabad State from 1724 to 1948.</dd></div>
-      <div><dt>HITEC City</dt><dd>The tech district in the west, grown around Cyber Towers from 1998. Locals call that side of town Cyberabad.</dd></div>
-      <div><dt>Biryani and Irani chai</dt><dd>Dum biryani cooked slow in a sealed pot, then Irani chai with Osmania biscuits.</dd></div>
+      <div><img class="plate" src="/art/hyd/charminar.webp" alt="" loading="lazy"><dt>Charminar</dt><dd>The four minarets at the heart of the old city, built in 1591, the year Muhammad Quli Qutb Shah founded Hyderabad.</dd></div>
+      <div><img class="plate" src="/art/hyd/golconda.webp" alt="" loading="lazy"><dt>Golconda</dt><dd>The fort and the old kingdom to the west, whose diamond mines gave the world the Koh-i-Noor.</dd></div>
+      <div><img class="plate" src="/art/hyd/pearls.webp" alt="" loading="lazy"><dt>City of Pearls</dt><dd>Hyderabad was the pearl trade's market for centuries. The pearl shops still line the streets around Charminar.</dd></div>
+      <div><img class="plate" src="/art/hyd/nizams.webp" alt="" loading="lazy"><dt>City of Nizams</dt><dd>The Asaf Jahi Nizams ruled Hyderabad State from 1724 to 1948. Their Chowmahalla Palace still stands in the old city.</dd></div>
+      <div><img class="plate" src="/art/hyd/hitec.webp" alt="" loading="lazy"><dt>HITEC City</dt><dd>The tech district in the west, grown around Cyber Towers from 1998. Locals call that side of town Cyberabad.</dd></div>
+      <div><img class="plate" src="/art/hyd/biryani.webp" alt="" loading="lazy"><dt>Biryani and Irani chai</dt><dd>Dum biryani cooked slow in a sealed pot, then Irani chai with Osmania biscuits.</dd></div>
     </dl>
+    <p class="gen-note">Drawings on this page were generated for this site with Magnific. They are not photos or screenshots.</p>
   </section>
   <div id="roles"></div>
   <section class="screen now" id="s-now" data-c="now" aria-labelledby="h-now">

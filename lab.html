@@ -15,7 +15,11 @@
 html{background:var(--paper)}
 body{background:var(--bg);color:var(--fg)}
 .lab{padding:0 var(--pad-x)}
-.top{min-height:clamp(220px,34vh,340px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding:clamp(90px,14vh,130px) 0 clamp(18px,3vh,30px)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:16px clamp(24px,4vw,64px);padding:clamp(90px,14vh,130px) 0 clamp(18px,3vh,30px)}
+.top h1{grid-column:1;grid-row:1}
+.top>div{grid-column:3;grid-row:1}
+.hero-art{grid-column:2;grid-row:1;height:clamp(180px,30vh,320px);width:auto;max-width:100%;justify-self:center;align-self:end}
+@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.top h1,.top>div,.hero-art{grid-column:1;grid-row:auto}.hero-art{order:-1;justify-self:start;height:clamp(160px,26vh,240px)}}
 .top h1{font-size:clamp(4rem,min(14vw,20vh),12rem);line-height:.8;font-weight:900}
 .top .sub{max-width:36ch}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
@@ -28,6 +32,7 @@ body{background:var(--bg);color:var(--fg)}
 /* experiments */
 .ex{list-style:none;max-width:1400px}
 .ex li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px clamp(20px,4vw,64px);border-top:3px solid currentColor;padding:.9em 0 1.2em}
+.ex .art{display:block;height:clamp(120px,16vh,180px);width:auto;max-width:100%;object-fit:contain;margin-bottom:.6em}
 .ex .nm{font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,4vw,3.8rem);line-height:.88;overflow-wrap:anywhere}
 .ex .meta{font-weight:600;font-size:clamp(17px,1.3vw,20px);margin-top:.45em}
 .ex .ln{font-size:clamp(18px,1.5vw,23px);line-height:1.35;text-wrap:pretty;max-width:56ch}
@@ -62,8 +67,10 @@ body{background:var(--bg);color:var(--fg)}
 .next h3{font-size:clamp(1.8rem,3vw,3rem);line-height:.95;margin-bottom:.4em}
 .next li{counter-increment:n;display:grid;grid-template-columns:2em minmax(0,1fr);gap:.5em;border-top:3px solid currentColor;padding:.55em 0 .8em;font-size:clamp(18px,1.6vw,24px);line-height:1.3;max-width:70ch}
 .next li::before{content:counter(n,decimal-leading-zero);font-family:var(--disp);font-weight:800}
+.m-art{display:block;height:clamp(180px,30vh,320px);width:auto;max-width:100%;object-fit:contain;margin-top:clamp(20px,4vh,40px)}
 .models .go{margin-top:clamp(24px,4vh,40px)}
 @media (max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
+
 @media (max-width:520px){.qt{font-size:15px}.qt th,.qt td{padding-right:.35em}}
 </style>
 <script type="module" src="/src/site/lab.js" blocking="render"></script>
@@ -75,12 +82,14 @@ body{background:var(--bg);color:var(--fg)}
     <li><a href="/">Home</a></li>
     <li><a href="/work">Work</a></li>
     <li><a href="/lab" aria-current="page">Lab</a></li>
+    <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about">About</a></li>
     <li><a data-link="email">Email</a></li>
   </ul></nav>
 </header>
 <main class="lab">
   <div class="top">
+    <img class="plate hero-art" src="/art/lab/lab.webp" alt="" aria-hidden="true">
     <h1 class="d">Lab</h1>
     <div>
       <p class="sub">Things I build to learn, what I added to other people's projects, and my own models.</p>
@@ -106,10 +115,12 @@ body{background:var(--bg);color:var(--fg)}
       <div>
         <p class="sub" id="m-line"></p>
         <p class="sub" id="m-find"></p>
+        <img class="plate m-art" src="/art/lab/models.webp" alt="" loading="lazy">
       </div>
       <table class="qt" id="qt"></table>
     </div>
     <div class="next"><h3 class="d">Next, on Hugging Face</h3><ol id="next"></ol></div>
+    <p class="gen-note">Drawings on this page were generated for this site with Magnific. They are not photos or screenshots.</p>
     <div class="go"><a data-link="huggingface" rel="noopener" target="_blank">Hugging Face ↗</a></div>
   </section>
 </main>

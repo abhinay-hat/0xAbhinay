@@ -35,7 +35,7 @@ Each project is a chapter with its own solid colour field (`[data-c=<id>]` in `s
 | About | `about.html` + `src/site/about.js` | The home wall again, for him: Hyderabad, the three roles, Now, Contact, with the time in Hyderabad, and a Hyderabad screen (Charminar, Golconda, City of Pearls, City of Nizams, HITEC City, biryani and Irani chai). Each word floods its own colour (About-only colours, never a project's) and opens a screen below in that colour. The build stamp sits in the last screen. |
 | Lab | `lab.html` + `src/site/lab.js` | Paper field. Experiments (`EXPERIMENTS`), Built on top (`ON_TOP`: only what he added to someone else's repo, credited), and Own models on ink (`MODEL_RUN` quantization table, `MODEL_NEXT` Hugging Face plan). Quant names set in mono: the display face draws `_` as a gap. |
 
-Work also holds **Clients** (`CLIENTS`, bone field): direct clients, then the sites made through Ditto Studio. A client gets a link only if its domain answers.
+| Backstage | `backstage.html` + `src/site/backstage.js` | Clients, on its own page: the tech behind small brands. Bone field: what I take on, the clients (`CLIENTS`, direct first, then the sites made through Ditto Studio), and an email button on ink. A client gets a link only if its domain answers. |
 
 All facts come from `src/data.ts`.
 
@@ -54,7 +54,7 @@ All facts come from `src/data.ts`.
 
 ## Images
 - `public/plates/`: real prior art (patents and archive photos), with captions.
-- `public/art/`: cover drawings generated with Magnific in a patent-drawing style, one per project. They are disclosed on each project page; see `public/art/CREDITS.md`.
+- `public/art/`: drawings generated with Magnific in a patent-drawing style: one cover per project, plus `lab/` (Lab hero, models, each experiment), `backstage.webp` and `hyd/` (the six Hyderabad items). They are disclosed on each project page; see `public/art/CREDITS.md`.
 
 ## Icon
 `public/favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `site.webmanifest`. The mark is AP outlined from Big Shoulders Display 900 on ink, over a strip of the eight project colours in chapter order; at 16px it is the letters only.

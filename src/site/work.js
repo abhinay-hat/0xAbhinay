@@ -1,4 +1,4 @@
-import { PROJECTS, CLIENTS } from '../data.ts';
+import { PROJECTS } from '../data.ts';
 import { $, esc, floodTo, STATUS } from './site.js';
 
 const first = s => (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0];
@@ -36,18 +36,3 @@ const show = new IntersectionObserver(es => {
 document.querySelectorAll('#bands li').forEach(li => { io.observe(li); show.observe(li); });
 addEventListener('scroll', () => { if (scrollY < 40) nav.dataset.c = 'ink'; }, { passive: true });
 
-/* clients: direct first, then the sites made through Ditto Studio */
-const row = c => `<li>
-  <div><span class="nm">${esc(c.name)}</span><span class="k">${esc(c.kind)}</span></div>
-  <p class="did">${esc(c.did)}</p>
-  <p class="s">${c.site ? `<a href="https://${esc(c.site)}" rel="noopener" target="_blank">${esc(c.site)} ↗</a>` : 'No public link'}<span>Since ${esc(c.since)}</span></p>
-</li>`;
-$('#cl').innerHTML = CLIENTS.filter(c => !c.via).map(row).join('');
-$('#cl-via').innerHTML = CLIENTS.filter(c => c.via).map(row).join('');
-/* the nav takes the clients colour while they sit under it */
-new IntersectionObserver(es => {
-  for (const e of es) {
-    if (e.isIntersecting) nav.dataset.c = 'bone';
-    else if (e.boundingClientRect.top > 0 && !stacked.matches) nav.dataset.c = 'ink';
-  }
-}, { rootMargin: '0px 0px -94% 0px' }).observe($('#clients'));
