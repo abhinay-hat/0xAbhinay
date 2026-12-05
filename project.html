@@ -47,7 +47,7 @@ html{background:var(--bg)}
 .tag{font-size:19px;font-weight:600;border:2px dashed currentColor;padding:.5em .9em;align-self:start;max-width:52ch}
 
 /* 4 stack */
-.stack-l{list-style:none;font-size:clamp(2.2rem,min(5.6vw,9vh),6.4rem);max-width:1200px}
+.stack-l{list-style:none;font-size:clamp(2rem,min(4.4vw,8vh),5rem);max-width:1200px}
 .stack-l li{line-height:1;border-top:3px solid currentColor;padding:.12em 0 .06em}
 .lock{font-size:19px;border:2px dashed currentColor;padding:.5em .9em;display:inline-block;font-weight:600;align-self:start}
 
@@ -106,6 +106,21 @@ html{background:var(--bg)}
   .cover .title{font-size:clamp(3.6rem,20vw,8rem)}
 }
 @media (prefers-reduced-motion:reduce){.e-live{transition:none}}
+
+/* what it does */
+.does-l{list-style:none;counter-reset:d;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);max-width:1400px}
+.does-l li{counter-increment:d;border-top:3px solid currentColor;padding:.55em 0 .95em;display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 .5em;font-size:clamp(19px,min(2vw,3.6vh),30px);line-height:1.3;text-wrap:pretty}
+.does-l li::before{content:counter(d,decimal-leading-zero);font-family:var(--disp);font-weight:800}
+/* facts */
+.facts-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;max-width:1400px}
+.fl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55em 1.2em;font-size:clamp(18px,min(1.75vw,3.1vh),26px);line-height:1.3;margin-top:.2em}
+.fl dt{font-family:var(--disp);font-weight:800}
+.notyet{font-size:clamp(18px,min(1.6vw,2.9vh),24px);line-height:1.35;border:2px dashed currentColor;padding:.6em .9em;margin-top:1.3em;max-width:52ch}
+.notyet b{font-family:var(--disp);font-weight:800}
+#links{margin-top:1.4em}
+.artnote{font-size:16px;max-width:46ch;line-height:1.35}
+@media (max-width:860px){.does-l,.facts-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.fl{grid-template-columns:minmax(0,1fr);gap:.1em 0}.fl dd{margin-bottom:.5em}}
 </style>
 <script type="module" src="/src/site/project.js" blocking="render"></script>
 </head>
@@ -127,6 +142,7 @@ html{background:var(--bg)}
     <h1 class="d title" id="title"></h1>
     <div class="row rv" style="--i:2">
       <p class="kind" id="kind"></p>
+      <p class="artnote" id="artnote" hidden></p>
     </div>
   </section>
 
@@ -135,25 +151,12 @@ html{background:var(--bg)}
     <p class="sub rv" style="--i:2" id="rest"></p>
   </section>
 
-  <section class="screen" aria-label="Plate">
-    <div class="plate-s">
-      <figure>
-        <img class="plate rv" id="plate" src="/plates/plumb.webp" alt="">
-        <figcaption class="rv" style="--i:1">
-          <p class="cap" id="cap"></p>
-          <p class="sub" id="why"></p>
-          <p class="tag" id="gen" hidden></p>
-          <p class="note" id="artnote" hidden></p>
-        </figcaption>
-      </figure>
-    </div>
+  <section class="screen does" aria-labelledby="h-does">
+    <h2 class="d sec rv" id="h-does">What it does</h2>
+    <ol class="does-l rv" style="--i:1" id="does"></ol>
   </section>
 
-  <section class="screen" aria-labelledby="h-stack">
-    <h2 class="d sec rv" id="h-stack">Built with</h2>
-    <ul class="stack-l d rv" style="--i:1" id="stack"></ul>
-    <div class="rv" style="--i:2" id="links"></div>
-  </section>
+
 
   <section class="screen sys" aria-labelledby="h-sys" id="sys">
     <h2 class="d sec rv" id="h-sys">How it works</h2>
@@ -165,6 +168,34 @@ html{background:var(--bg)}
       <span class="dots" id="dots" aria-hidden="true"></span>
     </div>
     <p class="cap rv" style="--i:3" id="step-cap" aria-live="polite"></p>
+  </section>
+
+  <section class="screen facts" aria-labelledby="h-stack">
+    <div class="facts-g">
+      <div>
+        <h2 class="d sec rv" id="h-stack">Built with</h2>
+        <ul class="stack-l d rv" style="--i:1" id="stack"></ul>
+      </div>
+      <div class="rv" style="--i:2">
+        <dl class="fl" id="facts"></dl>
+        <p class="notyet" id="notyet" hidden></p>
+        <div id="links"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" aria-labelledby="h-before">
+    <h2 class="d sec rv" id="h-before">Before this</h2>
+    <div class="plate-s">
+      <figure>
+        <img class="plate rv" id="plate" src="/plates/plumb.webp" alt="">
+        <figcaption class="rv" style="--i:1">
+          <p class="cap" id="cap"></p>
+          <p class="sub" id="why"></p>
+          <p class="tag" id="gen" hidden></p>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="screen pn" aria-label="More chapters" id="pn">

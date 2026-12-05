@@ -32,6 +32,9 @@ export type Project = {
   status: 'live' | 'source' | 'private' | 'site'
   plate?: { src: string; caption: string; why: string; photo?: boolean; generated?: boolean }
   art?: { src: string; alt: string } // drawn for this site: what the project does
+  does: string[] // what it does, checked against the repo
+  facts: [string, string][] // label, value
+  notYet?: string // limits: what is not built, or not true yet
   spec: Spec
 }
 
@@ -49,6 +52,8 @@ export const PROJECTS: Project[] = [
       { label: 'Source', href: 'https://github.com/abhinay-hat/plumb' },
     ],
     status: 'live',
+    does: ["Load spreadsheets and every sheet becomes a table in one DuckDB database.", "A planner sends each question down one of five routes: answer, ask back, say what's missing, chat, or a dashboard of several panels.", "Before any SQL runs, a guard parses it with sqlglot and checks it against the schema.", "Every number in the written answer is checked against the returned rows. If one isn't there, the text is replaced.", "Charts come back as Vega-Lite, checked by their own guard, and the SQL is shown under every answer.", "It runs on free model providers (Groq, OpenRouter, Ollama or your own) and moves to the next one when a provider is rate-limited."],
+    facts: [["Status", "Live at plumb.iamabhinay.com"], ["Started", "September 2026"], ["Default model", "gpt-oss-20b on Groq"], ["Eval", "27 of 30 test questions took the route they should (20 September 2026, before the October changes)"]],
     plate: {
       src: '/plates/plumb.webp',
       photo: true,
@@ -82,6 +87,9 @@ export const PROJECTS: Project[] = [
     stack: ['faster-whisper', 'pyannote', 'SeamlessM4T v2', 'XTTS-v2', 'LatentSync 1.6', 'Gradio'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/Voice-Dub' }],
     status: 'source',
+    does: ["FFmpeg pulls the audio out of the video.", "faster-whisper large-v3 writes the transcript, pyannote marks who is speaking, and the words are aligned to the timeline.", "You check and correct the transcript in a Gradio app before anything is translated.", "SeamlessM4T v2 translates into English and keeps the version whose length best fits the original timing, within 10%.", "XTTS-v2 clones each speaker's voice from a 6 to 10 second sample and matches the speed to within 5%.", "LatentSync 1.6 redraws the lips to match the new audio, with Wav2Lip as a fallback."],
+    facts: [["Runs on", "One local GPU, loading one model at a time (built on an RTX 5090, 32 GB)"], ["Built", "January to February 2026"], ["Licence note", "XTTS-v2 is for non-commercial use only"]],
+    notYet: "Speed work, batch runs and polish (phases 9 to 11) are not done.",
     plate: {
       src: '/plates/voicedub.webp',
       caption: 'Edison, Phonograph patent, 1880',
@@ -115,6 +123,9 @@ export const PROJECTS: Project[] = [
     stack: ['TypeScript', 'Node 22', 'herdr'],
     links: [],
     status: 'private',
+    does: ["You name an agent and a task, and maestro opens it in a new pane.", "Claude Code, Codex, Gemini or any other command-line agent run side by side in one terminal workspace.", "Which command each agent runs comes from one config file.", "A context meter shows how full Claude Code's context window is, read from its latest session file."],
+    facts: [["Status", "Private"], ["Built", "June 2026"], ["Runs on", "Node 22, inside herdr, a separate terminal app that provides the panes"]],
+    notYet: "Picking the agent automatically from the task is designed but not built. Handing a session over when its context fills up is planned.",
     plate: {
       src: '/plates/maestro.webp',
       caption: 'Clausen, switchboard plug patent, 1902',
@@ -148,6 +159,9 @@ export const PROJECTS: Project[] = [
     stack: ['Hono', 'React', 'node:sqlite', 'mlx-whisper', 'Qwen3-4B', 'MCP'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/reel-vault' }],
     status: 'source',
+    does: ["Brings in saved items from Instagram's data export, a share sheet or a bookmarklet.", "Fetches each caption and video, transcribes the speech with mlx-whisper and reads on-screen text with OCR.", "A local Qwen3-4B model writes a summary, a category, tags, names and action items for every item.", "Search everything with SQLite full-text search, or ask a chat page that cites the items it used.", "A read-only MCP server with 7 tools lets Claude search the archive."],
+    facts: [["Storage", "One SQLite file"], ["Runs on", "An Apple Silicon Mac for the local models"], ["Started", "May 2026"], ["Licence", "MIT"]],
+    notYet: "By default, captions and videos are fetched through Apify, a cloud scraper. Transcription, OCR, tagging and search run on the Mac.",
     plate: {
       src: '/plates/reelvault.webp',
       caption: 'Edison, Kinetoscope patent, 1893',
@@ -182,6 +196,8 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'Convex', 'Qwen'],
     links: [{ label: 'spazeo.io', href: 'https://spazeo.io' }],
     status: 'site',
+    does: ["Upload 360° panoramas and link the rooms with hotspots into one tour.", "Qwen models describe each room, stage empty rooms with furniture and enhance photos.", "Share the tour as one public link. Visitors can leave their details, and views are counted.", "Photos or a video of a space can go to a GPU worker that rebuilds it as a Gaussian splat you can look around in the browser."],
+    facts: [["Status", "Live at spazeo.io"], ["AI", "Qwen models through Alibaba Cloud's DashScope API"], ["3D", "Gaussian splats rendered in the browser with Three.js and Spark"]],
     plate: {
       src: '/plates/spazeo.webp',
       caption: 'Martens, Megaskop panoramic camera, 1845',
@@ -216,6 +232,9 @@ export const PROJECTS: Project[] = [
       { label: 'Releases', href: 'https://github.com/abhinay-hat/SyncDrop/releases/latest' },
     ],
     status: 'source',
+    does: ["Pick folders and a target: a USB drive, a network share (SMB) or Google Drive.", "Plug the drive in and SyncDrop spots it within about two seconds, by its volume ID.", "It works out a plan first and shows what will change. A big plan (over 5 GB or 20,000 files by default) waits for you to confirm.", "The Rust copy engine writes each file under a temporary name and then renames it, so an interrupted copy doesn't leave half-written files behind.", "It can keep old versions, leaves a RESTORE.md on the drive, and ejects it so it's safe to unplug."],
+    facts: [["Platforms", "macOS, Windows and Linux tray app; Android over USB OTG"], ["Latest release", "v0.1.1, October 2026"], ["Started", "June 2026"]],
+    notYet: "The release builds are not code-signed yet, so your system will warn before opening them.",
     plate: {
       src: '/plates/syncdrop.webp',
       photo: true,
@@ -250,6 +269,9 @@ export const PROJECTS: Project[] = [
     stack: ['React Native', 'Expo', 'WatermelonDB'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/FinTrack' }],
     status: 'source',
+    does: ["Accounts, transactions and monthly budgets, stored on the phone in WatermelonDB.", "Import bank statements from CSV or Excel. Columns are detected, with templates for 15 banks.", "A rule-based categoriser knows 500+ Indian merchant keywords and reads UPI references.", "Analytics show where the money went each month.", "Backups are written as an encrypted file (AES-256-GCM)."],
+    facts: [["Status", "Paused since March 2026"], ["Server", "None. The data stays on the phone"], ["Started", "March 2026"]],
+    notYet: "Recurring transactions exist in the data model but have no screen yet. The app has not been submitted to an app store.",
     plate: {
       src: '/plates/fintrack.webp',
       photo: true,
@@ -283,6 +305,9 @@ export const PROJECTS: Project[] = [
     stack: ['FastAPI', 'Moondream', 'Pydantic'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/DocuMind' }],
     status: 'source',
+    does: ["Upload a PAN or Aadhaar card image, one at a time or in a batch.", "FastAPI checks the file type and size, then sends the image with a JSON prompt for that card type.", "Moondream, running in Moondream Station on the same machine, reads the fields.", "The card number gets a format check: PAN is 5 letters, 4 digits and a letter; Aadhaar is 12 digits, with X for masked digits.", "The fields come back as JSON."],
+    facts: [["Built", "October 2025"], ["Model", "moondream2 in Moondream Station, on localhost"], ["API", "FastAPI with Pydantic models"]],
+    notYet: "The number check matches the format only; it does not verify a checksum.",
     plate: {
       src: '/plates/documind.webp',
       generated: true,

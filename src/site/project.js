@@ -32,8 +32,13 @@ img.src = p.plate.src;
 img.alt = p.plate.caption;
 $('#cap').textContent = p.plate.caption;
 $('#why').textContent = p.plate.why || '';
-if (p.art) { const n = $('#artnote'); n.hidden = false; n.textContent = 'The cover drawing was generated for this site with Magnific. It shows what the project does; it is not a screenshot.'; }
+if (p.art) { const n = $('#artnote'); n.hidden = false; n.textContent = 'Drawing generated for this site with Magnific to show what it does. Not a screenshot.'; }
 if (p.plate.generated) { const g = $('#gen'); g.hidden = false; g.textContent = 'Drawn for this site. Not a real patent or archive plate.'; }
+
+/* what it does, the facts, and its limits */
+$('#does').innerHTML = p.does.map(d => `<li>${esc(d)}</li>`).join('');
+$('#facts').innerHTML = p.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+if (p.notYet) { const n = $('#notyet'); n.hidden = false; n.innerHTML = `<b>Limits.</b> ${esc(p.notYet)}`; }
 
 /* 4 stack + links */
 $('#stack').innerHTML = p.stack.map(s => `<li>${esc(s)}</li>`).join('');
