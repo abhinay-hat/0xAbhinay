@@ -22,6 +22,7 @@ body{background:var(--bg);color:var(--fg)}
 .lb-hero>*:not(.lb-art){grid-column:1}
 .lb-hero h1{font-size:clamp(4.4rem,min(13vw,26vh),15rem);line-height:.8;font-weight:900;letter-spacing:-.01em;padding-bottom:.08em}
 .lb-hero .sub{max-width:40ch}
+.lb-hero .role{font-family:var(--disp);font-weight:700;font-size:clamp(18px,1.5vw,22px)}
 .lb-art{grid-column:2;grid-row:1 / 5;align-self:center;height:min(62vh,560px);width:auto;max-width:36vw;object-fit:contain}
 @media (max-width:900px){.lb-hero{grid-template-columns:minmax(0,1fr)}.lb-art{grid-column:1;grid-row:auto;order:-1;height:clamp(180px,30svh,300px);max-width:100%;justify-self:start}}
 
@@ -94,6 +95,7 @@ body{background:var(--bg);color:var(--fg)}
   <section class="screen lb-hero" data-c="ink" aria-labelledby="h-lb">
     <img class="plate lb-art" src="/art/about/hire.webp" alt="" aria-hidden="true">
     <h1 class="d" id="h-lb">Let's build</h1>
+    <p class="role">Abhinay Reddy Padidam, Product AI Engineer · Hyderabad, India</p>
     <p class="sub">I build AI systems that run a real process: calls, documents, spreadsheets, marketplace data and agents. Each one shows its evidence and says when the data cannot answer.</p>
     <div class="go"><a class="primary" data-mail="Let's build">Email me</a><a href="#ways">Three ways to work together</a></div>
   </section>

@@ -96,7 +96,7 @@ export const roleSections = () => ROLES.map(r => `
 export const nowItems = () => NOW.map(n => `<li>${esc(n)}</li>`).join('');
 /* build: what stands behind the offer, counted from the data */
 export const proofItems = () => [
-  ['/work', PROJECTS.length, 'AI projects', 'each with the system behind it drawn out', 'See the work'],
+  ['/work', PROJECTS.length, 'AI projects', `like ${PROJECTS[0].name} and ${PROJECTS[1].name}, each with the system behind it drawn out`, 'See the work'],
   ['/backstage', CLIENTS.length, 'brands', 'whose sites, stores and apps I build and keep running', 'See Backstage'],
   ['/lab', EXPERIMENTS.length, 'experiments', 'plus my own fine-tuned, quantized model', 'See the Lab'],
 ].map(([href, n, what, more, go]) => `<li><a href="${href}"><b>${n}</b><span>${what}, ${more}. <em>${go}</em></span></a></li>`).join('');
