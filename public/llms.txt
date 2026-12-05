@@ -35,7 +35,7 @@ Brands he builds for and supports: Delta Analytics (founding AI engineer, now su
 - AgentLens, opsmon, win-stats (private): a dashboard for agent teams, a two-machine process monitor, a Windows tray monitor in Rust.
 - Own models: FunctionGemma 270M fine-tuned with LoRA, converted to GGUF, eight quantization levels measured on a Snapdragon 710 phone; Q8_0 shipped (88.7% on 150 held-out commands, 278 MB). Next on Hugging Face: https://huggingface.co/PadidamAbhinay
 
-## Work with me
+## Let's build (work with him)
 
 - Hire: a full-time role on a product team, building and shipping AI features end to end.
 - Consult: a few hours a week, reviewing an AI plan, choosing models, fixing a pipeline.

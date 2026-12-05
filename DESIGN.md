@@ -49,6 +49,7 @@ All facts come from `src/data.ts`.
 - Easing: `cubic-bezier(.23,1,.32,1)` for UI and `cubic-bezier(.65,0,.35,1)` for on-screen moves. Hover effects are gated to `(hover:hover) and (pointer:fine)`. Reduced motion keeps the fades and drops movement.
 
 ## Touch
+- Every tap target is at least 44×44 px on touch screens (`pointer:coarse` rules in `site.css` and each page). The phone nav fits on one row from 320 to 430 px; Home is hidden there because the AP mark goes home.
 - Home and About share `wall()` in `site.js`. Pressing a word floods its colour from the finger. Sliding across the names runs through the colours (`touch-action:none` on the name list), and the last one stays when you lift. A tap without sliding opens the project.
 - Work: on phones the bands stack. The band crossing the middle of the screen swells and colours the nav bar, and each band's drawing opens once as it comes up the screen.
 - Diagrams: wide screens use each node's `h` position, phones its `v` position; every `v` layout is at most two columns so it fits a phone.
@@ -63,4 +64,4 @@ All facts come from `src/data.ts`.
 `public/favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `site.webmanifest`. The mark is AP outlined from Big Shoulders Display 900 on ink, over a strip of the eight project colours in chapter order; at 16px it is the letters only.
 
 ## Rules
-No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are the plates and the disclosed cover drawings only. Arrows appear only on external links and on prev/next.
+The contact call to action is "Let's build" (never "Hire me"); its three ways are On your team, As an advisor, On a project. No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are the plates and the disclosed cover drawings only. Arrows appear only on external links and on prev/next.

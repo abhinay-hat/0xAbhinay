@@ -58,7 +58,7 @@ body{background:var(--bg);color:var(--fg)}
 .qt th{font-family:var(--disp);font-weight:800;border-top-width:3px}
 .qt td:not(:first-child),.qt th:not(:first-child){text-align:right}
 .qt tbody td{white-space:nowrap}
-.qt tbody td:first-child{font-family:var(--mono);font-size:.82em;white-space:nowrap}
+.qt tbody td:first-child{font-family:var(--mono);font-size:max(14px,.82em);white-space:nowrap}
 .qt tr.ship td{background:var(--fg);color:var(--bg);font-weight:600}
 .qt tr.ship td:first-child{padding-left:.4em}
 .qt .note{font-size:15px;padding-top:.7em;border-top-width:3px;text-align:left !important}
@@ -72,6 +72,7 @@ body{background:var(--bg);color:var(--fg)}
 @media (max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
 
 @media (max-width:520px){.qt{font-size:15px}.qt th,.qt td{padding-right:.35em}}
+@media (pointer:coarse){.jump a,.ex .row a,.ex .lock,.ex .base a{min-height:44px;display:inline-flex;align-items:center}}
 </style>
 <script type="module" src="/src/site/lab.js" blocking="render"></script>
 </head>
@@ -84,7 +85,7 @@ body{background:var(--bg);color:var(--fg)}
     <li><a href="/lab" aria-current="page">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about">About</a></li>
-    <li><a href="/about#s-contact">Hire me</a></li>
+    <li><a href="/about#s-contact">Let's build</a></li>
   </ul></nav>
 </header>
 <main class="lab">

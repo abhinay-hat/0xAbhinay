@@ -77,7 +77,7 @@ export const FACTS = [
   { id: 'hyd', c: 'hyd', word: 'Hyderabad', sup: 'home', to: 's-hyd', read: 'Home. Product AI Engineer, based in Hyderabad, India.', art: '/art/about/hyderabad.webp' },
   ...ROLES.map(r => ({ id: 'r' + r.rev, c: 'r' + r.rev, word: r.org.split(',')[0], sup: r.years, to: 'role-' + r.rev, read: `${r.title}, ${r.org}, ${r.years.replace(/–$/, ' to now')}.`, art: ROLE_ART[r.rev] })),
   { id: 'now', c: 'now', word: 'Now', sup: '', to: 's-now', read: `${NOW.length} things I am working on, as of ${asOf}.`, art: '/art/about/now.webp' },
-  { id: 'contact', c: 'ink', word: 'Hire me', sup: '', to: 's-contact', read: 'Hire me, or bring me in to consult or build.', art: '/art/about/hire.webp' },
+  { id: 'contact', c: 'ink', word: "Let's build", sup: '', to: 's-contact', read: 'On your team, as an advisor, or on a project.', art: '/art/about/hire.webp' },
 ];
 export const factItems = () => FACTS.map((f, i) =>
   `<li class="rv" style="--i:${i + 1}"><a href="#${f.to}" data-id="${f.id}" data-flood="${f.c}">${esc(f.word)}${f.sup ? `<sup>${esc(f.sup)}</sup>` : ''}</a></li>`).join('');

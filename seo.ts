@@ -106,7 +106,7 @@ const fill = (html: string, id: string, inner: string) =>
 /* who and how to reach him, at the end of every inner page */
 const FOOTER = `<footer class="site-foot">
   <p><b>${NAME}</b>, Product AI Engineer in Hyderabad, India. ${TAGLINE}</p>
-  <p class="sf-go"><a href="/about#s-contact">Hire me, or bring me in to consult or build</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+  <p class="sf-go"><a href="/about#s-contact">Let's build: on your team, as an advisor, or on a project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </footer>`
 const footer = (html: string) => html.includes('class="site-foot"') ? html : html.replace('</main>', `</main>\n${FOOTER}`)
 /* decorative drawings: hide them from assistive tech and from alt-text checks */

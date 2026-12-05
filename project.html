@@ -57,10 +57,11 @@ html{background:var(--bg)}
 .sys .wrap{scroll-behavior:smooth;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%}
 .sys svg{display:block;width:100%;height:auto;max-height:58vh;color:var(--fg);overflow:visible}
 .sys .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+@media (pointer:coarse){.sys .ctrl button{min-height:44px}}
 .sys button{background:transparent;border:3px solid currentColor;padding:.25em .6em .3em;font-family:var(--disp);font-size:22px;font-weight:800;line-height:1;cursor:pointer}
 .sys button:focus-visible{background:var(--fg);color:var(--bg)}
 @media (hover:hover) and (pointer:fine){.sys button:hover{background:var(--fg);color:var(--bg)}}
-.sys .cap{font-family:var(--mono);font-size:13px;min-height:3em;max-width:70ch}
+.sys .cap{font-family:var(--mono);font-size:14px;min-height:3em;max-width:70ch}
 .sys .cap b{font-family:var(--disp);font-weight:800;font-size:1.9em;line-height:1;display:block}
 .dots{display:flex;gap:6px}
 .dots i{width:22px;height:6px;border:2px solid currentColor;transition:background-color .3s}
@@ -134,7 +135,7 @@ html{background:var(--bg)}
     <li><a href="/lab">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about">About</a></li>
-    <li><a href="/about#s-contact">Hire me</a></li>
+    <li><a href="/about#s-contact">Let's build</a></li>
   </ul></nav>
 </header>
 <nav class="ch" aria-label="Chapters"><a id="ch-prev" class="chx">‹</a><span><b id="chno"></b> / <span id="chof"></span></span><a id="ch-next" class="chx">›</a></nav>

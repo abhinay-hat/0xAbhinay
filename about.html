@@ -77,6 +77,7 @@ body{background:none}
 .ways a{align-self:flex-start;font-family:var(--disp);font-weight:800;font-size:clamp(19px,1.5vw,23px);text-decoration:none;border:2px solid currentColor;padding:.3em .6em .36em;margin-top:auto}
 .ways a:focus-visible{background:var(--fg);color:var(--bg)}
 @media (hover:hover) and (pointer:fine){.ways a:hover{background:var(--hi);color:var(--bg);border-color:var(--hi)}}
+@media (pointer:coarse){.links a,.ways a{min-height:44px;align-items:center}}
 @media (max-width:900px){.ways{grid-template-columns:minmax(0,1fr);gap:22px}.h-art{position:static;order:-1;height:clamp(160px,26vh,240px);max-width:100%;align-self:flex-start}}
 .links{list-style:none;font-size:clamp(2rem,min(4.6vw,7vh),4.4rem);display:flex;flex-wrap:wrap;gap:0 1em}
 .links li{line-height:1}
@@ -100,7 +101,7 @@ body{background:none}
     <li><a href="/lab">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about" aria-current="page">About</a></li>
-    <li><a href="/about#s-contact">Hire me</a></li>
+    <li><a href="/about#s-contact">Let's build</a></li>
   </ul></nav>
 </header>
 
@@ -116,7 +117,7 @@ body{background:none}
         <p class="clock">Hyderabad <span id="clock"></span></p>
         <p class="readout" id="readout"></p>
       </div>
-      <a class="all rv" style="--i:9" href="#s-contact">Hire me</a>
+      <a class="all rv" style="--i:9" href="#s-contact">Let's build</a>
     </div>
   </section>
 
@@ -156,13 +157,13 @@ body{background:none}
   <section class="screen hire" id="s-contact" data-c="ink" aria-labelledby="h-contact">
     <img class="plate h-art" src="/art/about/hire.webp" alt="" aria-hidden="true">
     <div class="rv" style="--i:1">
-      <h2 class="d" id="h-contact">Work with me</h2>
-      <p class="sub">I build AI systems that run a real process: calls, documents, spreadsheets, marketplace data and agents. Three ways to start.</p>
+      <h2 class="d" id="h-contact">Let's build</h2>
+      <p class="sub">I build AI systems that run a real process: calls, documents, spreadsheets, marketplace data and agents. Three ways to work together.</p>
     </div>
     <ul class="ways rv" style="--i:2">
-      <li><b class="d">Hire</b><span>A full-time role on a product team: AI features built, shipped and measured end to end.</span><a data-mail="A role on our team">Talk about a role</a></li>
-      <li><b class="d">Consult</b><span>A few hours a week: review the AI plan, pick models, fix the pipeline that is not holding up.</span><a data-mail="Consulting">Ask about consulting</a></li>
-      <li><b class="d">Build</b><span>A fixed project: a site, an app, an agent or a data pipeline, built and kept running.</span><a data-mail="A project">Start a project</a></li>
+      <li><b class="d">On your team</b><span>A full-time role on a product team: AI features built, shipped and measured end to end.</span><a data-mail="A role on our team">Talk about a role</a></li>
+      <li><b class="d">As an advisor</b><span>A few hours a week: review the AI plan, pick models, fix the pipeline that is not holding up.</span><a data-mail="Consulting">Ask about consulting</a></li>
+      <li><b class="d">On a project</b><span>A fixed project: a site, an app, an agent or a data pipeline, built and kept running.</span><a data-mail="A project">Start a project</a></li>
     </ul>
     <ul class="links d rv" style="--i:3">
       <li><a data-link="email">Email <span id="addr"></span></a></li>
