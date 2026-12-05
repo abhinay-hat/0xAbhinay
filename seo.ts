@@ -50,7 +50,7 @@ const PAGES: Record<string, Meta> = {
     desc: `Eight projects by ${NAME}: plumb, Voice-Dub, maestro, reel-vault, Spazeo, SyncDrop, FinTrack and DocuMind. What each one does and how its system works.`,
     graph: [{ '@type': 'ItemList', '@id': `${SITE}/work#list`, itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/project/${p.id}`, name: p.name })) }] },
   lab: { path: '/lab', type: 'CollectionPage', title: `Lab: experiments and own models by ${NAME}`,
-    desc: `${EXPERIMENTS.map(x => x.name).slice(0, 3).join(', ')} and more: experiments by ${NAME}, what he added to open-source projects, and his own fine-tuned, quantized models.` },
+    desc: `${EXPERIMENTS.map(x => x.name).slice(0, 3).join(', ')} and more: experiments by ${NAME}, his open-source additions, and his own fine-tuned, quantized models.` },
   backstage: { path: '/backstage', type: 'CollectionPage', title: `Backstage: the tech behind brands, by ${NAME}`,
     desc: `Delta Analytics, VPL Agritech, Meenakshi Chikankari and more: the websites, stores, apps and data systems ${NAME} builds and keeps running.`,
     graph: [{ '@type': 'ItemList', '@id': `${SITE}/backstage#clients`, name: 'Brands I build for', itemListElement: CLIENTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: c.name, ...(c.site ? { url: `https://${c.site}` } : {}) } })) }] },
@@ -108,7 +108,7 @@ const fill = (html: string, id: string, inner: string) =>
 /* who and how to reach him, at the end of every inner page */
 const FOOTER = `<footer class="site-foot">
   <p><b>${NAME}</b>, Product AI Engineer in Hyderabad, India. ${TAGLINE}</p>
-  <p class="sf-go"><a href="/build">Let's build: on your team, as an advisor, or on a project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+  <p class="sf-go"><a href="/build">Let's build: a full-time role, consulting, or a freelance project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </footer>`
 const footer = (html: string) => html.includes('class="site-foot"') ? html : html.replace('</main>', `</main>\n${FOOTER}`)
 /* decorative drawings: hide them from assistive tech and from alt-text checks */
@@ -155,7 +155,7 @@ export function seo(): Plugin {
         const key = ctx.filename.split('/').pop()!.replace(/\.html$/, '')
         const m = key === 'project' ? projectMeta(PROJECTS[0]) : PAGES[key]
         const out = decor(prerender(key, m ? withHead(html, m) : html))
-        return ['work', 'lab', 'backstage', 'project', 'about'].includes(key) ? footer(out) : out
+        return ['index', 'work', 'lab', 'backstage', 'project', 'about'].includes(key) ? footer(out) : out
       },
     },
     generateBundle: { order: 'post', handler(_, bundle) {
