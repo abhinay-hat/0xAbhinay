@@ -86,3 +86,99 @@ addEventListener('pagereveal', e => {
   el.style.viewTransitionClass = 'ptitle';
   e.viewTransition.finished.finally(() => { el.style.viewTransitionName = ''; });
 });
+
+/* THE WALL (home and about): a list of big words. Hovering or focusing one floods its colour
+   from the pointer; on touch, pressing a word floods from the finger and sliding runs through
+   the words (the last one stays when you lift). A tap without sliding opens it.
+   Each <a> carries data-id (the item) and data-flood (its colour). */
+export function wall({ list, main, floods, base, show, hide, open }) {
+  const nav = $('.nav');
+  const hover = matchMedia('(hover:hover) and (pointer:fine)');
+  const radius = (x, y) => Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  let cur = null, down = null, scrubbed = false;
+  /* the nav only follows the wall while the wall is under it */
+  const tint = c => { const r = main.getBoundingClientRect(); if (r.top < 60 && r.bottom > 60) nav.dataset.c = c; };
+
+  function floodIn(a, x, y) {
+    if (cur === a.dataset.id) return;
+    cur = a.dataset.id;
+    const d = document.createElement('div');
+    d.dataset.c = a.dataset.flood;
+    floods.append(d);
+    main.dataset.c = a.dataset.flood;
+    tint(a.dataset.flood);
+    const an = reduced
+      ? d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, fill: 'forwards' })
+      : d.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${radius(x, y)}px at ${x}px ${y}px)` }],
+          { duration: 720, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+    an.finished.then(() => {
+      if (!d.isConnected) return;
+      while (floods.firstElementChild && floods.firstElementChild !== d) floods.firstElementChild.remove();
+    }).catch(() => {});
+    show(a.dataset.id);
+  }
+
+  function floodOut(x, y) {
+    if (!cur) return;
+    cur = null;
+    main.dataset.c = base;
+    tint(base);
+    hide();
+    const top = floods.lastElementChild;
+    if (!top) return;
+    [...floods.children].forEach(c => c !== top && c.remove());
+    const from = getComputedStyle(top).clipPath;
+    top.getAnimations().forEach(an => an.cancel());
+    const an = reduced
+      ? top.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' })
+      : top.animate([{ clipPath: from === 'none' ? `circle(${radius(x, y)}px at ${x}px ${y}px)` : from },
+                     { clipPath: `circle(0px at ${x}px ${y}px)` }], { duration: 480, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+    an.finished.then(() => top.remove()).catch(() => {});
+  }
+
+  for (const a of list.querySelectorAll('a')) {
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && hover.matches) floodIn(a, e.clientX, e.clientY); });
+    a.addEventListener('focus', () => {
+      const r = a.getBoundingClientRect();
+      floodIn(a, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    a.addEventListener('click', e => {
+      if (scrubbed) { e.preventDefault(); scrubbed = false; return; }
+      open(e, a);
+    });
+  }
+
+  const under = (x, y) => { const a = document.elementFromPoint(x, y)?.closest('a'); return a && list.contains(a) ? a : null; };
+  const preview = (a, x, y) => { if (cur !== a.dataset.id) { floodIn(a, x, y); buzz(); } };
+  list.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const a = under(e.clientX, e.clientY);
+    if (!a) return;
+    down = { x: e.clientX, y: e.clientY };
+    scrubbed = false;
+    preview(a, e.clientX, e.clientY);
+  });
+  list.addEventListener('pointermove', e => {
+    if (!down || e.pointerType !== 'touch') return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) scrubbed = true;
+    const a = under(e.clientX, e.clientY);
+    if (a) preview(a, e.clientX, e.clientY);
+  });
+  const lift = () => { down = null; };
+  list.addEventListener('pointerup', lift);
+  list.addEventListener('pointercancel', lift);
+  /* tapping anywhere off the words drains the colour again */
+  main.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' && !(list.contains(e.target) && e.target.closest('a')) && !e.target.closest('.all')) floodOut(e.clientX, e.clientY);
+  });
+  list.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') floodOut(e.clientX, e.clientY); });
+  list.addEventListener('focusout', e => {
+    if (list.contains(e.relatedTarget) || document.querySelector('.flood-go')) return;
+    floodOut(innerWidth / 2, innerHeight / 2);
+  });
+
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    cur = null; floods.replaceChildren(); main.dataset.c = base; hide();
+  });
+}

@@ -12,7 +12,8 @@ colors:
   pink: "#FFB8CC"      # Spazeo
   sky: "#9FD3FF"       # SyncDrop
   violet: "#5B2BD9"    # FinTrack
-  # DocuMind uses bone, like About
+  # DocuMind uses bone
+  # About only: hyd #E3A21A, ASBL #00736A, Delta #6B1D2B, Affixious #46586A, Now = paper
 typography:
   display: Big Shoulders Display 700/800/900 (names, headings, nav, buttons)
   text: Big Shoulders Text 400/600 (body, captions)
@@ -30,7 +31,7 @@ Each project is a chapter with its own solid colour field (`[data-c=<id>]` in `s
 | Home | `index.html` + `src/site/home.js` | A wall of the eight project names. Hovering a name floods its colour from the cursor; clicking navigates inside that flood. |
 | Work | `work.html` + `src/site/work.js` | Eight colour bands. The hovered band grows (grid rows) and shows its first line and plate. |
 | Project | `project.html?p=<id>` + `src/site/project.js` | Full-screen sections: cover, claim, plate, stack and links, a stepped system diagram from `spec`, then prev/next in their own colours. |
-| About | `about.html` + `src/site/about.js` | Name, the three roles, Now, and contact. The page snap-scrolls between screens; the build stamp sits in the last screen. |
+| About | `about.html` + `src/site/about.js` | The home wall again, for him: Hyderabad, the three roles, Now, Contact, with the time in Hyderabad. Each word floods its own colour (About-only colours, never a project's) and opens a screen below in that colour. The build stamp sits in the last screen. |
 
 All facts come from `src/data.ts`.
 
@@ -41,7 +42,7 @@ All facts come from `src/data.ts`.
 - Easing: `cubic-bezier(.23,1,.32,1)` for UI and `cubic-bezier(.65,0,.35,1)` for on-screen moves. Hover effects are gated to `(hover:hover) and (pointer:fine)`. Reduced motion keeps the fades and drops movement.
 
 ## Touch
-- Home: pressing a name floods its colour from the finger. Sliding across the names runs through the colours (`touch-action:none` on the name list), and the last one stays when you lift. A tap without sliding opens the project.
+- Home and About share `wall()` in `site.js`. Pressing a word floods its colour from the finger. Sliding across the names runs through the colours (`touch-action:none` on the name list), and the last one stays when you lift. A tap without sliding opens the project.
 - Work: on phones the bands stack. The band crossing the middle of the screen swells and colours the nav bar, and each band's drawing opens once as it comes up the screen.
 - Project: swipe the cover or claim sideways to turn the chapter. The counter at the bottom right has prev / next arrows. Tapping a diagram box jumps to its step. Supported Android devices give a 6 ms vibration on each change.
 
