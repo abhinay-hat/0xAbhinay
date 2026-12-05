@@ -164,6 +164,17 @@ export function Schematic({
 
   return (
     <figure className="schematic" data-tone={tone}>
+      {/* Zone references along the frame, as on an engineering sheet. */}
+      <div className="zones zones-x" aria-hidden="true">
+        {['1', '2', '3', '4'].map((z) => (
+          <span key={z}>{z}</span>
+        ))}
+      </div>
+      <div className="zones zones-y" aria-hidden="true">
+        {['A', 'B', 'C'].map((z) => (
+          <span key={z}>{z}</span>
+        ))}
+      </div>
       <div ref={box} className="schematic-canvas">
         {width > 0 && (
           <svg

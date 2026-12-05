@@ -192,6 +192,8 @@ Monochrome ink on a tinted ground, plus three pencils reserved for routes.
 
 Known exceptions in the build, not rules to copy: the amber second line of the h1, the amber focus ring and input caret, the amber left rule on the SQL block, and the green "Live" status badge. Lit nodes take an 18% wash of their own route pencil (`color-mix` with `--lit`), not the amber wash.
 
+**The Checker's Mark.** The one sanctioned use of amber at rest: numbered callout circles on every drawing are stroked and lettered in `--answer`, like a checker's pencil on a print. Nothing else on a resting drawing is amber.
+
 ## Typography
 
 **Display Font:** Big Shoulders Display 800 (fallback Arial Narrow)
@@ -274,6 +276,8 @@ A rubber stamp naming the route: Big Shoulders 800 uppercase, 2px `currentColor`
 ### Drawing sheet
 An `article` per project. Header: `DWG 0n` in mono, the title, `kind · year` label pushed right, and a status badge (0.75rem, rule border, 3px radius); 1px ink rule under it. (The build also puts a decorative 1.75rem Phosphor glyph before each title; that is not part of the system.) Body: the project line, mono stack tags on `--paper-2`, bold links with an up-right arrow (or "Repo is private"), the prior-art plate, and the schematic with Run/Step.
 
+Every drawing frame carries zone references: 1 to 4 along the top and A to C down the left, in 9px mono `--ink-2`, `aria-hidden`. The canvas padding leaves room for them.
+
 ### Run / Step and the lit path
 **Run** steps through `spec.steps` every 650ms and turns into Pause (`aria-pressed`). **Step** advances one stage and wraps back to idle after the last. A polite live readout says `idle` or `stage n of N`. Once anything is lit, unlit nodes and pipes fade to 0.32 opacity; lit nodes take a 2px `--lit` stroke over an 18% `--lit` wash; lit pipes take a 2.2px `--lit` stroke, a lit arrowhead, and draw themselves in. `--lit` is set by `data-tone` (answer / ask / refuse), so a routed path wears its route's pencil. A route lights the shared trunk (nodes with no `route`) plus that route's branch. DWG 00 has no controls: the console lights it. The plumb sheet is lit by its toy.
 
@@ -287,11 +291,15 @@ Public-domain prior art, 4:3 `object-fit: cover` (3:2 for the title-block site p
 
 Every shipped raster in `public/plates/` has a `.webp.json` provenance file and a line in `CREDITS.md`.
 
+A plate with no fitting public-domain source may be generated (DocuMind, Magnific) only if its caption leads with "Not prior art:" and says it was generated. Its exact prompt is embedded in its `.webp.json` sidecar and it is listed in CREDITS.md. Never caption a generated plate as a real record.
+
 ### Plumb toy
 Under the plumb sheet, in a dashed 4px frame because it is synthetic: a mono 4-row sheet table (numbers in B612 tabular figures, right-aligned), "Ask the sheet" chips, and an output with a stamp, the SQL in a mono paper-2 block, the result, follow-up chips and Clear. Chosen rows get the wash. A note says the routes are hand-written.
 
 ### Tables: index and revision history
 Full width, collapsed. Header cells are 0.8rem B612 in ink-2 over a 1px ink rule; rows sit on 1px rules. The drawing index lists number (mono), title link (bold), kind, status. The revision table puts the revision letter in Big Shoulders 800 1.75rem in a 3rem column, years in mono, role in bold with the organisation under it in ink-2, and work at 48ch.
+
+Revision letters sit in a drafting delta: an outlined triangle (1.5px `--ink`, 2rem wide) with the letter in Big Shoulders inside. The title block's top cell also lists Sheet `1 of 1`, Scale `NTS` and the drawing range, in mono.
 
 ### Title block
 The footer, as a drawing's title block: a grid framed in 2px ink, cells divided by 1px rules, each cell a label over its content. Row one spans all columns (Drawn by, the name as a headline, the role) on a 1px ink rule. Then Location (pin, city, live IST clock in mono), Elsewhere, Contact (email and Copy address, whose label changes to "Copied" for 1.8s), and Build (commit hash linked, build time, plate credits, llms.txt). The Hyderabad site plate sits to its left.

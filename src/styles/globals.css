@@ -448,8 +448,30 @@ h1 span {
 .schematic[data-tone='refuse'] {
   --lit: var(--refuse);
 }
+.schematic {
+  position: relative;
+}
+.zones {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  font: 400 9px/1 var(--mono);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.zones-x {
+  top: 0.3rem;
+  left: 1rem;
+  right: 0;
+}
+.zones-y {
+  top: 0;
+  bottom: 2.75rem;
+  left: 0.35rem;
+  flex-direction: column;
+}
 .schematic-canvas {
-  padding: 0.5rem;
+  padding: 1.1rem 1rem 0.5rem 1.25rem;
   display: flex;
   justify-content: center;
   min-height: 6rem;
@@ -493,13 +515,15 @@ line.n-box {
   font: 400 10.5px var(--mono);
   fill: var(--ink-2);
 }
+/* Callouts are the checker's pencil: the one place amber appears on a drawing at rest. */
 .callout {
   fill: var(--paper);
-  stroke: var(--line);
+  stroke: var(--answer);
+  stroke-width: 1.4;
 }
 .callout-t {
   font: 700 10px var(--mono);
-  fill: var(--ink);
+  fill: var(--answer);
 }
 .bound {
   fill: none;
@@ -839,8 +863,21 @@ h2 {
   margin-bottom: 1.5rem;
 }
 .revs .rev {
-  font: 800 1.75rem/1 var(--display);
   width: 3rem;
+}
+/* Revision delta: drafting marks each revision with a lettered triangle. */
+.revs .rev svg {
+  width: 2rem;
+  display: block;
+}
+.revs .rev path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.revs .rev text {
+  font: 800 15px var(--display);
+  fill: var(--ink);
 }
 .revs strong {
   display: block;
@@ -917,6 +954,11 @@ h2 {
 }
 .tb-title {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 2rem;
   border-top: 0;
   border-right: 0;
   border-bottom: 1px solid var(--ink);
@@ -929,6 +971,24 @@ h2 {
 }
 .tb-contact a {
   white-space: nowrap;
+}
+
+.tb-title > div {
+  display: grid;
+  gap: 0.35rem;
+}
+.tb-sheet {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+.tb-sheet div {
+  display: grid;
+  gap: 0.15rem;
+}
+.tb-sheet dd {
+  margin: 0;
+  color: var(--ink);
 }
 
 /* ---------- command menu: opens and closes instantly, on purpose */

@@ -428,7 +428,7 @@ function Sheet({ p }: { p: Project }) {
             <figure className="plate">
               <img src={p.plate.src} alt={p.plate.caption} data-photo={p.plate.photo || undefined} loading="lazy" decoding="async" />
               <figcaption>
-                <span className="lead">Prior art: </span>
+                <span className="lead">{p.plate.generated ? 'Not prior art: ' : 'Prior art: '}</span>
                 <strong>{p.plate.caption}.</strong> {p.plate.why}
               </figcaption>
             </figure>
@@ -703,7 +703,14 @@ export default function App() {
             <tbody>
               {ROLES.map((r) => (
                 <tr key={r.rev}>
-                  <td className="rev">{r.rev}</td>
+                  <td className="rev">
+                    <svg viewBox="0 0 32 28" aria-label={`Revision ${r.rev}`} role="img">
+                      <path d="M16 1.5 L30.5 26.5 H1.5 Z" />
+                      <text x="16" y="22" textAnchor="middle">
+                        {r.rev}
+                      </text>
+                    </svg>
+                  </td>
                   <td className="mono">{r.years}</td>
                   <td>
                     <strong>{r.title}</strong>
@@ -738,9 +745,25 @@ export default function App() {
         </figure>
         <div className="tb-grid">
           <div className="tb-cell tb-title">
-            <span className="label">Drawn by</span>
-            <h2 id="contact-h">Abhinay Padidam</h2>
-            <p>Product AI Engineer</p>
+            <div>
+              <span className="label">Drawn by</span>
+              <h2 id="contact-h">Abhinay Padidam</h2>
+              <p>Product AI Engineer</p>
+            </div>
+            <dl className="tb-sheet">
+              <div>
+                <dt className="label">Sheet</dt>
+                <dd className="mono">1 of 1</dd>
+              </div>
+              <div>
+                <dt className="label">Scale</dt>
+                <dd className="mono">NTS</dd>
+              </div>
+              <div>
+                <dt className="label">Drawings</dt>
+                <dd className="mono">00 to {PROJECTS[PROJECTS.length - 1].no}</dd>
+              </div>
+            </dl>
           </div>
           <div className="tb-cell">
             <span className="label">Location</span>

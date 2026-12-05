@@ -13,7 +13,7 @@ export type Project = {
   stack: string[]
   links: Link[]
   status: 'live' | 'source' | 'private' | 'site'
-  plate?: { src: string; caption: string; why: string; photo?: boolean }
+  plate?: { src: string; caption: string; why: string; photo?: boolean; generated?: boolean }
   spec: Spec
 }
 
@@ -246,6 +246,12 @@ export const PROJECTS: Project[] = [
     stack: ['Moondream', 'FastAPI'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/DocuMind' }],
     status: 'source',
+    plate: {
+      src: '/plates/documind.webp',
+      generated: true,
+      caption: 'An ID card under a reading lens, drawn for this site',
+      why: 'No public-domain plate fits, so this one was generated in the manner of a patent sheet. It is not a real patent.',
+    },
     spec: {
       alt: 'DocuMind: a PAN or Aadhaar scan goes to FastAPI, Moondream reads it, and extracted fields come back. All on the same machine.',
       nodes: {
