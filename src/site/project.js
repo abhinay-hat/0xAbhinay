@@ -1,5 +1,5 @@
 import { PROJECTS, byId } from '../data.ts';
-import { $, esc, reduced, reveal, floodTo, STATUS } from './site.js';
+import { $, esc, reduced, reveal, floodTo, flood, buzz, STATUS } from './site.js';
 
 const p = byId(new URLSearchParams(location.search).get('p')) || byId('plumb');
 const i = PROJECTS.indexOf(p);
@@ -16,6 +16,7 @@ title.textContent = p.name;
 title.style.viewTransitionName = 'p-' + p.id;
 $('#kind').textContent = `${p.kind}, ${p.year}. ${status}.`;
 $('#chno').textContent = p.no;
+$('#chof').textContent = String(PROJECTS.length).padStart(2, '0');
 
 /* 2 the line: first sentence big, the rest underneath */
 const m = p.line.match(/^(.*?[.!?])\s+(.*)$/);
@@ -24,12 +25,14 @@ $('#rest').textContent = m ? m[2] : '';
 if ($('#claim').textContent.length > 60) $('#claim').classList.add('long');
 
 /* 3 plate */
-$('#cplate').src = p.plate.src;
+const cplate = $('#cplate');
+cplate.src = p.art?.src || p.plate.src;
 const img = $('#plate');
 img.src = p.plate.src;
 img.alt = p.plate.caption;
 $('#cap').textContent = p.plate.caption;
 $('#why').textContent = p.plate.why || '';
+if (p.art) { const n = $('#artnote'); n.hidden = false; n.textContent = 'The cover drawing was generated for this site with Magnific. It shows what the project does; it is not a screenshot.'; }
 if (p.plate.generated) { const g = $('#gen'); g.hidden = false; g.textContent = 'Drawn for this site. Not a real patent or archive plate.'; }
 
 /* 4 stack + links */
@@ -45,6 +48,43 @@ for (const [el, q] of [[$('#prev'), prev], [$('#next'), next]]) {
   el.querySelector('.nm').textContent = q.name;
   el.querySelector('.k').textContent = `${q.no} · ${q.kind}`;
   el.addEventListener('click', e => floodTo(e, q.id, el.href, el.querySelector('.nm')));
+}
+
+/* the chapter counter doubles as prev / next */
+for (const [el, q, w] of [[$('#ch-prev'), prev, 'Previous'], [$('#ch-next'), next, 'Next']]) {
+  el.href = `project.html?p=${q.id}`;
+  el.setAttribute('aria-label', `${w} project: ${q.name}`);
+  el.addEventListener('click', e => floodTo(e, q.id, el.href));
+}
+
+/* swipe the cover or the claim sideways to turn the chapter */
+let t0 = null;
+for (const s of [...document.querySelectorAll('#main > .screen')].slice(0, 2)) {
+  s.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null; }, { passive: true });
+  s.addEventListener('touchend', e => {
+    if (!t0) return;
+    const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
+    const ok = Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy) && Date.now() - t0.at < 700;
+    t0 = null;
+    if (!ok) return;
+    const q = dx < 0 ? next : prev;
+    buzz();
+    flood(t.clientX, t.clientY, q.id, `project.html?p=${q.id}`);
+  }, { passive: true });
+}
+
+/* desktop: the cover drawing leans a little toward the pointer */
+if (!reduced && matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches) {
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const loop = () => {
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    cplate.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.2 ? requestAnimationFrame(loop) : 0;
+  };
+  $('.cover').addEventListener('pointermove', e => {
+    tx = (e.clientX / innerWidth - 0.5) * -28; ty = (e.clientY / innerHeight - 0.5) * -20;
+    if (!raf) raf = requestAnimationFrame(loop);
+  });
 }
 
 /* 5 the system, drawn in the chapter's line colour and stepped through spec.steps */
@@ -125,6 +165,7 @@ function draw() {
     if (n.n) el('text', { class: 'k', x: x + 2, y: y - 7 }, g).textContent = String(n.n).padStart(2, '0');
     nodes[id] = g;
     g.cx = cx;
+    g.addEventListener('click', () => { const k = S.steps.findIndex(st => st.includes(id)); if (k > -1) { buzz(); manual(k); } });
   }
   draw.nodes = nodes; draw.edges = edges; draw.vbw = maxX;
   paint();

@@ -47,8 +47,10 @@ body{min-height:100svh;background:none}
 @media (max-width:700px){
   .foot{grid-template-columns:minmax(0,1fr)}
   .all{justify-self:start}
-  .hplate{display:none}
+  .hplate{right:auto;left:50%;top:auto;bottom:clamp(150px,19svh,190px);translate:-50% 0;height:min(24svh,240px);max-width:86vw;opacity:0}
+  .hplate.on{opacity:.55}
 }
+@media (hover:none){.stack{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
 @media (prefers-reduced-motion:reduce){.hplate.on{transition:opacity .25s linear}.hplate{clip-path:none}}
 </style>
 <script type="module" src="/src/site/home.js" blocking="render"></script>

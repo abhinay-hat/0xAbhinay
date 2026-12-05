@@ -34,6 +34,8 @@ export function navFollowsScreens() {
 
 /* THE FLOOD: a circle of the project's colour grows from the click until it owns the screen,
    then the browser navigates; the project page is already that colour when it arrives. */
+export const buzz = () => navigator.vibrate?.(6);
+
 export function floodTo(e, id, href, titleEl) {
   if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
@@ -42,6 +44,12 @@ export function floodTo(e, id, href, titleEl) {
     const r = e.currentTarget.getBoundingClientRect();
     x = r.left + r.width / 2; y = r.top + r.height / 2;
   }
+  flood(x, y, id, href, titleEl);
+}
+
+/* the same flood from any point, e.g. the end of a swipe */
+export function flood(x, y, id, href, titleEl) {
+  if (document.querySelector('.flood-go')) return;
   const d = document.createElement('div');
   d.className = 'flood-go'; d.dataset.c = id;
   document.body.append(d);

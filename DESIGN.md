@@ -40,5 +40,14 @@ All facts come from `src/data.ts`.
 - Entry scripts carry `blocking="render"`; a small plugin in `vite.config.ts` restores it after Vite rewrites the tag. This keeps the title in place before the transition takes its snapshot.
 - Easing: `cubic-bezier(.23,1,.32,1)` for UI and `cubic-bezier(.65,0,.35,1)` for on-screen moves. Hover effects are gated to `(hover:hover) and (pointer:fine)`. Reduced motion keeps the fades and drops movement.
 
+## Touch
+- Home: pressing a name floods its colour from the finger. Sliding across the names runs through the colours (`touch-action:none` on the name list), and the last one stays when you lift. A tap without sliding opens the project.
+- Work: on phones the bands stack. The band crossing the middle of the screen swells and colours the nav bar, and each band's drawing opens once as it comes up the screen.
+- Project: swipe the cover or claim sideways to turn the chapter. The counter at the bottom right has prev / next arrows. Tapping a diagram box jumps to its step. Supported Android devices give a 6 ms vibration on each change.
+
+## Images
+- `public/plates/`: real prior art (patents and archive photos), with captions.
+- `public/art/`: cover drawings generated with Magnific in a patent-drawing style, one per project. They are disclosed on each project page; see `public/art/CREDITS.md`.
+
 ## Rules
 No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are plates only. Arrows appear only on external links and on prev/next.

@@ -18,7 +18,11 @@ var p=new URLSearchParams(location.search).get('p');document.documentElement.dat
 <style>
 html{background:var(--bg)}
 .ch.off{opacity:0}
-.ch{transition:opacity .25s;position:fixed;z-index:50;right:var(--pad-x);bottom:16px;font-family:var(--disp);font-weight:900;font-size:26px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums;pointer-events:none}
+.ch{transition:opacity .25s;position:fixed;z-index:50;right:calc(var(--pad-x) - 14px);bottom:6px;display:flex;align-items:center;font-family:var(--disp);font-weight:900;font-size:26px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.ch.off{pointer-events:none}
+.chx{display:grid;place-items:center;min-width:44px;height:44px;text-decoration:none;font-size:34px;padding-bottom:4px}
+.chx:focus-visible{outline-offset:-4px}
+@media (hover:hover) and (pointer:fine){.chx:hover{background:var(--fg);color:var(--bg)}}
 
 /* 1 cover */
 .cover{justify-content:flex-end;gap:clamp(20px,4vh,40px)}
@@ -28,7 +32,7 @@ html{background:var(--bg)}
 .cover-plate{position:absolute;right:var(--pad-x);top:50%;translate:0 -50%;height:min(74vh,720px);width:auto;max-width:44vw;object-fit:contain;opacity:.5;pointer-events:none}
 .js .cover-plate{clip-path:inset(0 0 100% 0)}
 .js .on .cover-plate{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--out) .25s}
-@media (max-width:860px){.cover-plate{display:none}}
+
 .cover .kind{font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,3.4vw,3.4rem);line-height:.95}
 .cover .kind span{font-weight:700;opacity:1}
 .sec{font-size:clamp(1.8rem,3vw,3rem);line-height:.95}
@@ -39,6 +43,7 @@ html{background:var(--bg)}
 .plate-s img{max-height:72vh;width:100%;object-fit:contain;justify-self:center}
 .plate-s figcaption{display:flex;flex-direction:column;gap:18px}
 .plate-s .cap{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,3.8vw,3.8rem);line-height:.95}
+.note{font-size:17px}
 .tag{font-size:19px;font-weight:600;border:2px dashed currentColor;padding:.5em .9em;align-self:start;max-width:52ch}
 
 /* 4 stack */
@@ -64,7 +69,7 @@ html{background:var(--bg)}
 .n .t{font-family:var(--mono);font-weight:600;font-size:14px}
 .n .s{font-family:var(--mono);font-size:11px}
 .n .k{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em}
-.n{opacity:.38;transition:opacity .4s var(--out)}
+.n{opacity:.38;transition:opacity .4s var(--out);cursor:pointer}
 .n.on{opacity:1}
 .n.cur .n-box{fill:currentColor}
 .n.cur text.in{fill:var(--bg)}
@@ -96,7 +101,9 @@ html{background:var(--bg)}
   .pn{grid-template-columns:1fr;grid-template-rows:1fr 1fr auto}
   .pn a:not(.back){min-height:44svh}
   .pn .back{position:static;translate:none;border:0;border-top:3px solid var(--ink);text-align:center;padding:22px var(--pad-x)}
-  .ch{display:none}
+  .cover{justify-content:flex-end}
+  .cover-plate{display:block;position:static;translate:none;order:-1;width:100%;height:auto;max-width:100%;max-height:36svh;object-position:left bottom;opacity:.7;margin-bottom:auto}
+  .cover .title{font-size:clamp(3.6rem,20vw,8rem)}
 }
 @media (prefers-reduced-motion:reduce){.e-live{transition:none}}
 </style>
@@ -112,7 +119,7 @@ html{background:var(--bg)}
     <li><a data-link="email">Email</a></li>
   </ul></nav>
 </header>
-<p class="ch" aria-hidden="true"><b id="chno"></b> / 08</p>
+<nav class="ch" aria-label="Chapters"><a id="ch-prev" class="chx">‹</a><span><b id="chno"></b> / <span id="chof"></span></span><a id="ch-next" class="chx">›</a></nav>
 
 <main id="main">
   <section class="screen cover" aria-labelledby="title">
@@ -136,6 +143,7 @@ html{background:var(--bg)}
           <p class="cap" id="cap"></p>
           <p class="sub" id="why"></p>
           <p class="tag" id="gen" hidden></p>
+          <p class="note" id="artnote" hidden></p>
         </figcaption>
       </figure>
     </div>

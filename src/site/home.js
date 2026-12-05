@@ -1,5 +1,5 @@
 import { PROJECTS } from '../data.ts';
-import { $, esc, reduced, reveal, floodTo } from './site.js';
+import { $, esc, reduced, reveal, floodTo, buzz } from './site.js';
 
 const stack = $('#stack'), main = $('.home'), floods = $('.floods'), plate = $('.hplate'), readout = $('#readout');
 const DEFAULT = '';
@@ -34,7 +34,7 @@ function floodIn(p, x, y) {
 
   plate.classList.remove('on');
   plate.dataset.c = p.id;
-  plate.src = p.plate.src;
+  plate.src = p.art?.src || p.plate.src;
   void plate.offsetWidth;
   plate.classList.add('on');
   readout.textContent = `${p.kind}, ${p.year}`;
@@ -66,8 +66,42 @@ for (const a of stack.querySelectorAll('a')) {
     const r = a.getBoundingClientRect();
     floodIn(p, r.left + r.width / 2, r.top + r.height / 2);
   });
-  a.addEventListener('click', e => floodTo(e, p.id, a.href, a));
+  a.addEventListener('click', e => {
+    if (scrubbed) { e.preventDefault(); scrubbed = false; return; }
+    floodTo(e, p.id, a.href, a);
+  });
 }
+
+/* TOUCH: press a name and its colour floods from your finger. Slide across the names to
+   run through the chapters; lift and the last one stays. A tap without sliding opens it. */
+let down = null, scrubbed = false;
+const under = (x, y) => document.elementFromPoint(x, y)?.closest('#stack a');
+const preview = (a, x, y) => {
+  if (cur === a.dataset.id) return;
+  floodIn(PROJECTS.find(q => q.id === a.dataset.id), x, y);
+  buzz();
+};
+stack.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return;
+  const a = under(e.clientX, e.clientY);
+  if (!a) return;
+  down = { x: e.clientX, y: e.clientY };
+  scrubbed = false;
+  preview(a, e.clientX, e.clientY);
+});
+stack.addEventListener('pointermove', e => {
+  if (!down || e.pointerType !== 'touch') return;
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) scrubbed = true;
+  const a = under(e.clientX, e.clientY);
+  if (a) preview(a, e.clientX, e.clientY);
+});
+const lift = () => { down = null; };
+stack.addEventListener('pointerup', lift);
+stack.addEventListener('pointercancel', lift);
+/* tapping anywhere off the names drains the colour again */
+main.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' && !e.target.closest('#stack a, .all')) floodOut(e.clientX, e.clientY);
+});
 stack.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') floodOut(e.clientX, e.clientY); });
 stack.addEventListener('focusout', e => {
   if (stack.contains(e.relatedTarget)) return;
@@ -76,7 +110,7 @@ stack.addEventListener('focusout', e => {
 });
 
 /* warm the plates so the first hover shows its drawing straight away */
-(window.requestIdleCallback || setTimeout)(() => PROJECTS.forEach(p => { new Image().src = p.plate.src; }));
+(window.requestIdleCallback || setTimeout)(() => PROJECTS.forEach(p => { new Image().src = p.art?.src || p.plate.src; }));
 
 addEventListener('pageshow', e => {
   if (!e.persisted) return;

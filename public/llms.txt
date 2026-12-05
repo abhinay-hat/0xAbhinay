@@ -8,12 +8,14 @@ Four pages: home, work, one page per project, about. Each project has its own co
 
 ## Work
 
-- [plumb](https://plumb.iamabhinay.com): ask a spreadsheet a question in English; it answers and shows the SQL it ran, asks what an ambiguous term means, or says the columns can't answer. Routing eval 27/30, checked in CI. Source: https://github.com/abhinay-hat/plumb
-- [Voice-Dub](https://github.com/abhinay-hat/Voice-Dub): dubs video from 20+ languages into English in each speaker's cloned voice, lips resynced, on one local GPU.
-- maestro (private): a terminal that runs Claude Code, Codex, Gemini and opencode side by side and routes each task by complexity.
-- reel-vault (private): local-first archive of saved reels, searchable by Claude over MCP.
-- [Spazeo](https://spazeo.io): 360° property tours turned into Gaussian-splat 3D scenes.
-- [SyncDrop](https://github.com/abhinay-hat/SyncDrop), [FinTrack](https://github.com/abhinay-hat/FinTrack), [DocuMind](https://github.com/abhinay-hat/DocuMind).
+- [plumb](https://plumb.iamabhinay.com): ask a spreadsheet a question in English; it runs SQL on DuckDB and shows the query, asks what an unclear term means, or says the columns can't answer, and checks every number it writes against the returned rows. Routed 27 of 30 eval questions as specified (README, recorded 20 Sep 2026). Source: https://github.com/abhinay-hat/plumb
+- [Voice-Dub](https://github.com/abhinay-hat/Voice-Dub): dubs a video into English in each speaker's cloned voice and resyncs the lips, with open-source models on one local GPU; you review the transcript before translation.
+- maestro (private): a command-line tool that opens Claude Code, Codex and other coding agents side by side in panes of one terminal workspace and shows Claude Code's context use. Automatic agent routing is designed, not built.
+- [reel-vault](https://github.com/abhinay-hat/reel-vault): local-first archive of saved Instagram reels, posts and links in one SQLite file; Whisper, OCR and a local Qwen model make it searchable, and a read-only MCP server lets Claude search it.
+- [Spazeo](https://spazeo.io): 360° property tours with scene analysis and virtual staging.
+- [SyncDrop](https://github.com/abhinay-hat/SyncDrop): tray app for macOS, Windows and Linux, plus Android, that syncs chosen folders to a drive when it is plugged in, or to a network share or Google Drive. Rust and Tauri.
+- [FinTrack](https://github.com/abhinay-hat/FinTrack): offline personal finance app for India (React Native, Expo). Paused since March 2026.
+- [DocuMind](https://github.com/abhinay-hat/DocuMind): reads PAN and Aadhaar card images with a local Moondream model behind FastAPI and returns the fields as JSON.
 
 ## Roles
 
