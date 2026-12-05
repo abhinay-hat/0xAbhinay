@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="snap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About: Abhinay Padidam</title>
+<meta name="description" content="Abhinay Padidam, Product AI Engineer in Hyderabad: roles, what he is working on now, and how to reach him.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230033B8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@400;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/site/site.css">
+<style>
+html{background:var(--bone)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.intro h1{font-size:clamp(3.4rem,min(9vw,15vh),10rem);font-weight:900;line-height:.84}
+.intro h1 span{display:block;font-family:var(--text);font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin-top:1rem}
+.intro .tagline{font-size:clamp(1.9rem,3.4vw,3.4rem);font-weight:800;margin-top:4vh}
+.intro figure{display:flex;flex-direction:column;gap:10px}
+.intro img{width:100%;max-height:62vh;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.intro figcaption{font-size:19px}
+.role{justify-content:space-between}
+.role .when{font-size:clamp(5rem,min(17vw,30vh),18rem);font-weight:900;line-height:.8;display:flex;align-items:baseline;gap:.15em}
+.role h2{font-size:clamp(2.2rem,4.8vw,5rem);line-height:.92}
+.role h2 span{display:block;font-family:var(--text);font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin-top:.6rem}
+.nowh{font-size:clamp(1.8rem,3vw,3rem);line-height:.95}
+.nowh span{display:block;font-family:var(--text);font-weight:400;font-size:clamp(19px,1.6vw,24px);margin-top:.4rem}
+.now ol{list-style:none;counter-reset:n;max-width:1200px}
+.now li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;font-size:clamp(1.8rem,min(3.8vw,6.6vh),4.2rem);padding:.26em 0;border-top:3px solid currentColor;line-height:.98}
+.now li::before{content:counter(n);font-size:.5em;padding-top:.2em}
+.links{list-style:none;font-size:clamp(3rem,min(9vw,15vh),10rem)}
+.links li{line-height:1}
+.links a{text-decoration:none;display:inline-flex;align-items:baseline;gap:.25em;padding:0 .08em}
+.links a span{font-family:var(--text);font-size:max(19px,.2em);font-weight:400}
+.links a:focus-visible{background:var(--fg);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.links a:hover{background:var(--fg);color:var(--bg)}}
+.tb-build{position:absolute;left:var(--pad-x);bottom:clamp(16px,3vh,28px);font-size:16px}
+@media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-height:34vh}.links a span{display:none}}
+</style>
+<script type="module" src="/src/site/about.js" blocking="render"></script>
+</head>
+<body data-c="bone">
+<header class="nav" data-c="bone" data-home="bone">
+  <a class="mark" href="index.html" aria-label="Abhinay Padidam, home">AP</a>
+  <nav aria-label="Site"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html" aria-current="page">About</a></li>
+    <li><a data-link="email">Email</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+  <section class="screen" data-c="bone" aria-labelledby="h-name">
+    <div class="intro">
+      <div>
+        <h1 class="d rv" style="--i:1" id="h-name">Abhinay Padidam<span>Product AI Engineer · Hyderabad, India</span></h1>
+        <p class="d tagline rv" style="--i:2">Systems that show their work.</p>
+      </div>
+      <figure class="rv" style="--i:3">
+        <img src="/plates/hyderabad.webp" alt="Principal Street, Hyderabad, in the 1880s: a road with carts and people walking towards a tall arched gateway with minarets.">
+        <figcaption>Principal Street, Hyderabad, 1880s.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div id="roles"></div>
+  <section class="screen now" data-c="bone" aria-labelledby="h-now">
+    <h2 class="d rv nowh" id="h-now">Now<span id="now-date"></span></h2>
+    <ol class="d rv" style="--i:1" id="now"></ol>
+  </section>
+  <section class="screen" data-c="ink" aria-labelledby="h-contact">
+    <h2 class="vh" id="h-contact">Contact</h2>
+    <ul class="links d rv" style="--i:1">
+      <li><a data-link="github" rel="noopener" target="_blank">GitHub <span>↗</span></a></li>
+      <li><a data-link="linkedin" rel="noopener" target="_blank">LinkedIn <span>↗</span></a></li>
+      <li><a data-link="email">Email <span id="addr"></span></a></li>
+    </ul>
+    <p class="tb-build">Build <span id="build"></span></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work: Abhinay Padidam</title>
+<meta name="description" content="Eight projects by Abhinay Padidam, each in its own colour.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230033B8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@400;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/site/site.css">
+<style>
+.top{height:clamp(150px,20vh,184px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 var(--pad-x) 14px}
+.top h1{font-size:clamp(3.2rem,min(9vw,11vh),6.6rem);line-height:.8}
+.top p{font-size:clamp(19px,1.6vw,24px);line-height:1.25;text-align:right;max-width:26ch}
+.bands{--lo-row:minmax(min(8.4vh,84px),1fr);--hi-row:minmax(min(8.4vh,84px),30fr);list-style:none;display:grid;grid-template-rows:repeat(8,var(--lo-row));height:calc(100svh - clamp(150px,20vh,184px));min-height:620px;transition:grid-template-rows .6s var(--out)}
+.bands li{min-height:0;display:flex}
+.band{flex:1;display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,auto);align-items:center;gap:0 clamp(12px,2vw,32px);
+  padding:0 var(--pad-x);background:var(--bg);color:var(--fg);text-decoration:none;overflow:hidden;position:relative}
+.band:focus-visible{outline-offset:-6px}
+.band .no{font-family:var(--disp);font-size:24px;font-weight:800;align-self:center}
+.band .nm{font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,min(6.6vw,7.2vh),5.4rem);line-height:.86;justify-self:start;transform-origin:0 50%;transition:transform .6s var(--out)}
+.band .meta{font-size:clamp(19px,1.6vw,22px);text-align:right;line-height:1.2}
+.band .meta b{font-weight:600;display:block}
+.band .more{grid-column:2 / 4;display:block;min-height:0;opacity:0;overflow:hidden;
+  transition:opacity .25s linear}
+.band .ln{font-size:clamp(19px,1.6vw,24px);max-width:40ch;line-height:1.3;display:block;padding-top:10px}
+.band img{position:absolute;top:14px;bottom:14px;right:calc(var(--pad-x) + 230px);height:calc(100% - 28px);width:auto;max-width:30vw;object-fit:contain;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--out)}
+@media (hover:hover) and (pointer:fine) and (min-width:701px){
+.bands:has(li:nth-child(1):is(:hover,:focus-within)){grid-template-rows:var(--hi-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row)}
+.bands:has(li:nth-child(2):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--hi-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row)}
+.bands:has(li:nth-child(3):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--lo-row) var(--hi-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row)}
+.bands:has(li:nth-child(4):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--lo-row) var(--lo-row) var(--hi-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row)}
+.bands:has(li:nth-child(5):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--hi-row) var(--lo-row) var(--lo-row) var(--lo-row)}
+.bands:has(li:nth-child(6):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--hi-row) var(--lo-row) var(--lo-row)}
+.bands:has(li:nth-child(7):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--hi-row) var(--lo-row)}
+.bands:has(li:nth-child(8):is(:hover,:focus-within)){grid-template-rows:var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--lo-row) var(--hi-row)}
+  .bands li:hover .more,.bands li:focus-within .more{opacity:1;transition-delay:.18s}
+  .bands li:hover .nm,.bands li:focus-within .nm{transform:scale(1.18)}
+  .bands li:hover img,.bands li:focus-within img{clip-path:inset(0 0 0 0)}
+  .band{grid-template-rows:auto 0fr;align-content:center;transition:grid-template-rows .6s var(--out)}
+  .bands li:hover .band,.bands li:focus-within .band{grid-template-rows:auto 1fr;align-content:center}
+}
+/* no hover (touch, keyboard-only small screens): every band shows its line */
+@media not ((hover:hover) and (pointer:fine)), (max-width:700px){
+  .bands{height:auto;min-height:0;display:flex;flex-direction:column}
+  .band{padding-top:22px;padding-bottom:22px;grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  .band .no{grid-column:2;grid-row:1;text-align:right}
+  .band .nm{grid-column:1;grid-row:1;font-size:clamp(2.8rem,13vw,5rem)}
+  .band .meta{grid-column:1 / 3;text-align:left}
+  .band .meta b{display:inline}
+  .band .more{grid-column:1 / 3;opacity:1}
+  .band .ln{padding-top:0}
+  .band img{display:none}
+}
+@media (max-width:700px){.top p{display:none}}
+@media (prefers-reduced-motion:reduce){.bands,.band,.band .nm{transition:none}.bands li:hover .nm,.bands li:focus-within .nm{transform:none}}
+</style>
+<script type="module" src="/src/site/work.js" blocking="render"></script>
+</head>
+<body data-c="ink">
+<header class="nav" data-c="ink" data-home="ink">
+  <a class="mark" href="index.html" aria-label="Abhinay Padidam, home">AP</a>
+  <nav aria-label="Site"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html" aria-current="page">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a data-link="email">Email</a></li>
+  </ul></nav>
+</header>
+<main>
+  <div class="top">
+    <h1 class="d">Work</h1>
+    <p id="count"></p>
+  </div>
+  <ol class="bands" id="bands"></ol>
+</main>
+</body>
+</html>

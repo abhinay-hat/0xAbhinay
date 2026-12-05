@@ -4,7 +4,7 @@
 
 ## The site
 
-The homepage is a question console. It is not a model: it matches words against a hand-written index built from the facts below, and answers with numbered sources, asks which one you meant, or refuses. Each project is drawn as a system diagram you can step through.
+Four pages: home, work, one page per project, about. Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
 
 ## Work
 

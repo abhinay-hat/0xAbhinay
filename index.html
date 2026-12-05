@@ -1,49 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhinay Padidam · Product AI Engineer</title>
-    <meta
-      name="description"
-      content="Abhinay Padidam builds AI products from raw, messy data in Hyderabad. Ask the site a question: it answers with sources, asks when you're unclear, and refuses when it can't know."
-    />
-    <meta name="theme-color" content="#eef2f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e3557" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content="Abhinay Padidam · Systems that show their work" />
-    <meta property="og:description" content="Product AI engineer in Hyderabad. Eight drawings: plumb, Voice-Dub, maestro and more. Ask the site anything about the work." />
-    <meta property="og:url" content="https://www.iamabhinay.com" />
-    <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://www.iamabhinay.com" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      // Theme before first paint: saved choice, else the OS setting.
-      try {
-        var t = localStorage.getItem('theme')
-        if (t !== 'blueprint' && t !== 'whiteprint')
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'blueprint' : 'whiteprint'
-        document.documentElement.dataset.theme = t
-      } catch (e) {}
-    </script>
-  </head>
-  <body>
-    <!--
-      Direction contract
-      THESIS: a portfolio you can interrogate. The site routes your question the way plumb routes one: answer with sources, ask, or refuse.
-      OWN-WORLD: a drawing set. Blueprint (Prussian blue, white line) and whiteprint (paper, blue line). Amber pencil marks the path taken, red pencil marks a refusal.
-      STORY: ask, watch the console's own drawing light the route it took, then read eight project drawings, each beside the prior art it descends from.
-      FIRST VIEWPORT: the question console and the live drawing of how it answers. No hero image, no metrics.
-      SEED: user pick, concepts/ask (console) + concepts/schematic (drawings); concept-seed roll skipped because the user pinned the direction.
-      FORM: Big Shoulders Display lettering, B612 body (cockpit-display face), B612 Mono for data and trace only. Orthogonal pipes, numbered callouts, dashed boundaries, revision table, title block.
-      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
-    -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinay Padidam: Product AI Engineer</title>
+<meta name="description" content="Abhinay Padidam, Product AI Engineer in Hyderabad. Systems that show their work.">
+<meta property="og:title" content="Abhinay Padidam: Product AI Engineer">
+<meta property="og:description" content="Product AI engineer in Hyderabad. Eight projects, each with its own colour: plumb, Voice-Dub, maestro and more.">
+<meta property="og:url" content="https://www.iamabhinay.com">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.iamabhinay.com">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230033B8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@400;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/site/site.css">
+<style>
+html{background:var(--ink)}
+body{min-height:100svh;background:none}
+.floods{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.floods div{position:absolute;inset:0;background:var(--bg)}
+.hplate{position:fixed;z-index:-1;right:var(--pad-x);top:50%;translate:0 -46%;height:min(64vh,680px);width:auto;max-width:36vw;object-fit:contain;
+  pointer-events:none;opacity:0;clip-path:inset(0 0 100% 0)}
+.hplate.on{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--out),opacity .2s linear}
+.home{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;
+  padding:clamp(64px,10vh,96px) var(--pad-x) clamp(20px,4vh,40px);color:var(--fg);transition:color .3s var(--out)}
+.who{font-size:clamp(2.2rem,min(4.8vw,8vh),5.2rem);font-weight:900;line-height:.92}
+.who span{display:block;font-family:var(--text);font-weight:600;font-size:clamp(20px,1.8vw,26px);line-height:1.3;margin-top:.6rem}
+.stack{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em}
+.stack li{font-size:clamp(2.8rem,min(8.8vw,13.4vh),10.5rem)}
+.stack a{text-decoration:none;display:inline-block;padding:0 .06em;transition:color .25s var(--out),-webkit-text-stroke-color .25s}
+.stack sup{font-family:var(--disp);font-size:max(18px,.2em);font-weight:800;vertical-align:top;margin-left:.15em;position:relative;top:.55em;letter-spacing:0}
+.stack a:focus-visible{outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .stack:hover a,.stack:focus-within a{color:transparent;-webkit-text-stroke:2px var(--fg)}
+  .stack:hover a sup,.stack:focus-within a sup{color:var(--fg);-webkit-text-stroke:0}
+  .stack a:hover,.stack a:focus-visible{color:var(--fg);-webkit-text-stroke:0}
+}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 32px}
+.tagline{font-size:clamp(1.9rem,3.4vw,3.4rem);font-weight:800}
+.readout{font-size:clamp(19px,1.6vw,24px);line-height:1.3;min-height:1.3em;margin-top:8px}
+.all{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1;text-decoration:none;border:3px solid currentColor;padding:.3em .6em .36em;white-space:nowrap}
+.all:focus-visible{background:var(--fg);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.all:hover{background:var(--fg);color:var(--bg)}}
+@media (max-width:700px){
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .all{justify-self:start}
+  .hplate{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hplate.on{transition:opacity .25s linear}.hplate{clip-path:none}}
+</style>
+<script type="module" src="/src/site/home.js" blocking="render"></script>
+</head>
+<body>
+<header class="nav" data-c="ink" data-home="ink">
+  <a class="mark" href="index.html" aria-label="Abhinay Padidam, home">AP</a>
+  <nav aria-label="Site"><ul>
+    <li><a href="index.html" aria-current="page">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a data-link="email">Email</a></li>
+  </ul></nav>
+</header>
+
+<div class="floods" aria-hidden="true"></div>
+<img class="hplate plate" src="/plates/plumb.webp" alt="" aria-hidden="true">
+
+<main class="home" data-c="ink">
+  <h1 class="d who rv">Abhinay Padidam<span>Product AI Engineer · Hyderabad, India</span></h1>
+  <nav aria-label="Projects"><ol class="stack d" id="stack"></ol></nav>
+  <div class="foot">
+    <div class="rv" style="--i:10">
+      <p class="tagline d">Systems that show their work.</p>
+      <p class="readout" id="readout"></p>
+    </div>
+    <a class="all rv" style="--i:11" href="work.html">All work</a>
+  </div>
+</main>
+</body>
 </html>

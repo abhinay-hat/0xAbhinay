@@ -1,5 +1,22 @@
 // Every fact on the site lives here. Source of truth: concepts/BRIEF.md.
-import type { Spec } from './schematic'
+type Node = {
+  t: string
+  s: string
+  h: [number, number] // grid cell in the horizontal layout
+  v: [number, number] // grid cell in the vertical layout
+  k?: 'io' | 'store'
+  n?: number // callout number
+  route?: 'answer' | 'ask' | 'refuse'
+}
+export type Spec = {
+  alt: string
+  nodes: Record<string, Node>
+  edges: [string, string][]
+  bounds?: { l: string; n: string[] }[]
+  steps: string[][] // the order the drawing runs in, for Step / Play
+  h?: { cw?: number; bw?: number } // layout hints (unused by the current drawing)
+  v?: { cw?: number; bw?: number }
+}
 
 export type Link = { label: string; href: string }
 
@@ -304,3 +321,5 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/abhinay-padidam',
   email: `mailto:${EMAIL}`,
 }
+
+export const byId = (id: string | null) => PROJECTS.find(p => p.id === id)
