@@ -45,7 +45,7 @@ const projectWork = (p: Project) => ({
 
 const PAGES: Record<string, Meta> = {
   index: { path: '/', type: 'WebPage', title: `${NAME}: Product AI Engineer in Hyderabad`,
-    desc: `${NAME} builds AI systems that do the work and show it: calls, documents, spreadsheets, marketplace data. Hire him, or bring him in to consult or build.` },
+    desc: `${NAME} builds AI systems that do the work and show it: calls, documents, spreadsheets and agents. Hire him, or bring him in to advise or build.` },
   work: { path: '/work', type: 'CollectionPage', title: `Work: eight AI projects by ${NAME}`,
     desc: `Eight projects by ${NAME}: plumb, Voice-Dub, maestro, reel-vault, Spazeo, SyncDrop, FinTrack and DocuMind. What each one does and how its system works.`,
     graph: [{ '@type': 'ItemList', '@id': `${SITE}/work#list`, itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/project/${p.id}`, name: p.name })) }] },
@@ -57,7 +57,7 @@ const PAGES: Record<string, Meta> = {
   about: { path: '/about', type: 'ProfilePage', title: `About ${NAME}: Product AI Engineer, Hyderabad`,
     desc: `${NAME}, Product AI Engineer in Hyderabad: ${ROLES.map(r => r.org.split(',')[0]).join(', ')}. Where he works, what he built there, and what he is working on now.` },
   build: { path: '/build', type: 'ContactPage', title: `Let's build with ${NAME}: hire, consult, freelance`,
-    desc: `Work with ${NAME}: full-time on your team, a few hours a week as an AI advisor, or a fixed freelance project. How it starts, answers to common questions, and how to reach him.`,
+    desc: `Work with ${NAME}: full-time on your team, a few hours a week as an AI advisor, or a fixed freelance project. How it starts and how to reach him.`,
     graph: [{ '@type': 'FAQPage', '@id': `${SITE}/build#faq`, mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
 }
 const projectMeta = (p: Project): Meta => ({
