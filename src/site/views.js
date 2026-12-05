@@ -36,10 +36,11 @@ const pNamed = n => PROJECTS.find(p => p.name === n);
 const SYSTEMS = [['plumb', 'Eval: 27 of 30 test questions took the right route'], ['Voice-Dub', 'Runs on one local GPU, open-source models only'],
   ['DocuMind', 'The card image never leaves the machine'], ['maestro', 'Shows how much of the context window is in use']];
 export const systemRows = () => {
-  const rows = SYSTEMS.map(([name, proof]) => { const p = pNamed(name); return [p.problem, p.name, firstSentence(p.line), projectUrl(p.id), p.id, proof]; });
+  const rows = SYSTEMS.map(([name, proof]) => { const p = pNamed(name); return [p.problem, p.name, firstSentence(p.line), projectUrl(p.id), p.id, proof, p.art?.src || p.plate.src]; });
   const d = CLIENTS.find(c => c.name === 'Delta Analytics');
-  rows.push(['Brand data scattered across 12 marketplaces', d.name, firstSentence(d.did), '/backstage', 'ink', '22 purchase-order extractors in production since January 2025']);
-  return rows.map(([what, name, line, href, c, proof]) => `<li><a href="${href}" data-c="${c}"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i>${esc(line)}<em>${esc(proof)}</em></span></a></li>`).join('');
+  rows.push(['Brand data scattered across 12 marketplaces', d.name, firstSentence(d.did), '/backstage', 'ink', '22 purchase-order extractors in production since January 2025', d.art]);
+  // the drawing sits on its own paper card; the long line hides on phones (it is on the project page)
+  return rows.map(([what, name, line, href, c, proof, art]) => `<li><a href="${href}" data-c="${c}"><img class="plate" src="${esc(art)}" alt="" aria-hidden="true" loading="lazy"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i><span class="ln">${esc(line)}</span><em>${esc(proof)}</em></span></a></li>`).join('');
 };
 /* home: claims a visitor can check in one click, counted from data.ts so they stay true */
 export const proofRows = () => {
@@ -53,7 +54,7 @@ export const proofRows = () => {
     [q8[2], `of 150 held-out commands right with my fine-tuned model, at ${q8[3]} tokens a second on a 2019 phone.`, 'See the full table', '/lab#models'],
   ].map(([n, line, go, href]) => `<li><b class="d">${esc(n)}</b><p>${esc(line)}</p><a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${esc(go)} →</a></li>`).join('');
 };
-export const brandLine = () => CLIENTS.map(c => `<li>${esc(c.name)}</li>`).join('');
+export const brandLine = () => CLIENTS.map(c => `<li>${esc(c.name)}</li>`).join('') + `<li class="brands-more" aria-hidden="true">and ${CLIENTS.length - 5} more</li>`;
 export const labHome = () => { const x = EXPERIMENTS[0]; return `<img class="plate" src="${esc(x.art)}" alt="" aria-hidden="true" loading="lazy"><div><p class="k">${esc(x.kind)}, ${x.year}</p><b class="d">${esc(x.name)}</b><p>${esc(firstSentence(x.line))}</p></div>`; };
 
 /* backstage */

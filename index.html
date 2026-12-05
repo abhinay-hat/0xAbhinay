@@ -39,6 +39,20 @@ html body{min-height:100svh;background:none}
 .sys a:focus-visible{background:var(--bg);color:var(--fg);outline:0}
 @media (hover:hover) and (pointer:fine){.sys a:hover{background:var(--bg);color:var(--fg)}}
 @media (max-width:760px){.sys a{grid-template-columns:minmax(0,1fr)}}
+/* each problem row shows its system's drawing, on a paper card so it never takes the row's colour */
+.sys a{grid-template-columns:clamp(96px,9vw,150px) minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.sys .plate{width:100%;aspect-ratio:1;object-fit:cover;background:var(--paper);padding:0;mix-blend-mode:normal}
+.sys li .plate{filter:none;border:2px solid var(--ink)}
+.sys .ln{display:inline}
+@media (max-width:760px){
+  .sys a{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-items:start}
+  .sys .plate{grid-row:1 / 3}
+  .sys .ln{display:none}
+  .sys b{font-size:1.7rem}
+}
+/* phones: five brand names and a count, not a wall of eleven (all eleven are on Backstage) */
+.brands-more{display:none}
+@media (max-width:700px){.brands li:nth-child(n+6):not(.brands-more){display:none}.brands li:nth-child(5)::after{content:''}.brands-more{display:list-item;opacity:.6}}
 /* proof: four claims, each with the link that checks it (trust next to the claims, Proximity) */
 .proof-w{max-width:1400px;margin-top:clamp(16px,3vh,32px)}
 .proof-w h3{font-size:clamp(2rem,3.4vw,3.2rem);line-height:.9;font-weight:900;margin-bottom:.45em}
@@ -55,6 +69,7 @@ html body{min-height:100svh;background:none}
 /* backstage: the brands as one run of names */
 .brands{list-style:none;display:flex;flex-wrap:wrap;gap:0 .4em;font-size:clamp(2rem,min(5vw,8vh),5rem);line-height:1.02;font-weight:900;max-width:1400px}
 .brands li:not(:last-child)::after{content:' /';opacity:.45}
+.brands li:nth-last-child(2)::after{content:''}
 
 /* lab: EarlyPlot and the model result */
 .labx{display:grid;grid-template-columns:clamp(160px,18vw,260px) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;max-width:1400px}
