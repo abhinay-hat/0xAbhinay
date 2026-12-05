@@ -373,16 +373,24 @@ export const LINKS = {
 }
 
 /* Brands I build for and keep running. Checked against each repo; every linked domain answered 200 on 2026-12-05. */
-export type Client = { name: string; site?: string; kind: string; since: string; did: string; via?: string }
+export type Client = { name: string; site?: string; kind: string; since: string; did: string; how?: string; art?: string; via?: string }
 export const CLIENTS: Client[] = [
-  { name: 'Meenakshi Chikankari', site: 'meenakshichikankari.com', kind: 'Lucknowi chikankari clothing', since: '2026',
-    did: 'A custom Shopify theme, after an earlier store in React and Supabase. Now a tool that makes model photos for new products.' },
-  { name: 'VPL Agritech', site: 'vplagritech.com', kind: 'Seed production', since: '2025',
-    did: 'The website, a Flutter app, an Express and Prisma API on Cloud Run, and an admin portal.' },
-  { name: 'Ditto Studio', kind: 'Branding and design studio, Hyderabad', since: '2025',
-    did: 'The studio site in Vite, GSAP and Matter.js, and the websites Ditto makes for its own clients.' },
-  { name: 'JeevaCrunch', site: 'jeevacrunch.com', kind: 'Snack brand', since: '2026', did: 'A custom Shopify theme.' },
-  { name: 'Asthrix', kind: 'Mobility and rehab devices', since: '2026', did: 'A marketing and enquiry site in React.' },
+  { name: 'Delta Analytics', site: 'deltaanalytics.ai', kind: 'Marketplace data and automation for consumer brands', since: '2024', art: '/art/bs/delta.webp',
+    did: 'I joined as the founding AI engineer: crawlers across 12 marketplaces, purchase-order extraction in production since January 2025, and an MCP server with OAuth 2.1.',
+    how: 'Now I support it. I keep the live data and order systems running while we rebuild the platform: a new web app, API, crawlers and marketing site.' },
+  { name: 'VPL Agritech', site: 'vplagritech.com', kind: 'My father\'s seed production company', since: '2025', art: '/art/bs/vpl.webp',
+    did: 'VPL grows seed with a network of about 300 farmers. I am putting the whole season on one system: sowing, growth checks with geo-tagged field photos, harvest, procurement and payouts, with traceability reports for the seed companies it supplies.',
+    how: 'I build and run all four parts: the website, a Flutter app, an Express and Prisma API, and an admin portal for the team.' },
+  { name: 'Meenakshi Chikankari', site: 'meenakshichikankari.com', kind: 'Lucknowi chikankari clothing', since: '2026', art: '/art/bs/meenakshi.webp',
+    did: 'The store started on React, Supabase and Razorpay, then moved to a custom Shopify theme built around the brand\'s reels and logo.',
+    how: 'I look after the theme and fix what the owner flags. Now I am building Meenakshi Studio, an app that makes model photos for new products with an image model.' },
+  { name: 'Ditto Studio', kind: 'Branding and design studio, Hyderabad', since: '2025', art: '/art/bs/ditto.webp',
+    did: 'Their studio site, first in React, then rebuilt in Vite and TypeScript with GSAP and Matter.js, on Vercel.',
+    how: 'I am their development partner: when Ditto designs a site for a client, I build it, ship it and look after it.' },
+  { name: 'JeevaCrunch', site: 'jeevacrunch.com', kind: 'Snack brand', since: '2026', art: '/art/bs/jeevacrunch.webp',
+    did: 'A custom Shopify theme, Storybook Kitchen, live since May 2026.' },
+  { name: 'Asthrix', kind: 'Mobility and rehab devices', since: '2026', art: '/art/bs/asthrix.webp',
+    did: 'A marketing and enquiry site in React and TypeScript on Vercel, built so the owner can drop in new product photos.' },
   { name: 'Sitara Indian Cuisine', site: 'sitaraindiancuisine.com', kind: 'Restaurant, Malvern, PA', since: '2026', via: 'Ditto Studio',
     did: 'The restaurant website, built with two other developers.' },
   { name: 'Uttar Dakshin', site: 'uttardakshinnc.com', kind: 'Restaurant, North Carolina', since: '2026', via: 'Ditto Studio', did: 'The restaurant website in React.' },
@@ -394,6 +402,9 @@ export const CLIENTS: Client[] = [
 /* The lab: my own experiments, and what I added on top of other people's projects. */
 export type Experiment = { name: string; art: string; kind: string; year: string; status: string; line: string; stack: string[]; link?: Link; base?: Link }
 export const EXPERIMENTS: Experiment[] = [
+  { name: 'EarlyPlot', art: '/art/lab/earlyplot.webp', kind: 'Land intelligence for India', year: '2026', status: 'Early access',
+    line: 'My own startup: a radar for land. It gathers the projects and approvals around a plot (environmental clearance, airport and fire NOCs, building permits, RERA), matched by survey number, and writes land reports that compare two or three plots with a verdict.',
+    stack: ['Cloudflare Workers', 'D1'], link: { label: 'earlyplot.com', href: 'https://earlyplot.com' } },
   { name: 'voice-reader', art: '/art/lab/voice-reader.webp', kind: 'Claude Code plugin', year: '2026', status: 'Source',
     line: 'Reads Claude Code replies aloud in an offline Kokoro voice: a short summary or the full reply, one section at a time with the section highlighted. Audio is cached, so nothing is spoken twice from scratch.',
     stack: ['TypeScript', 'Python', 'Kokoro'], link: { label: 'Source', href: 'https://github.com/abhinay-hat/voice-reader' } },

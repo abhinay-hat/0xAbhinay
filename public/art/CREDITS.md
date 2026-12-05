@@ -30,7 +30,21 @@ All prompts use the same style: "Technical pen-and-ink line drawing in the style
 | hyd/nizams.webp | Chowmahalla Palace facade and fountain pool, chandelier detail |
 | hyd/hitec.webp | Cyber Towers, HITEC City, with the elevated metro in front |
 | hyd/biryani.webp | sealed biryani handi, Irani chai, Osmania biscuit |
+| lab/earlyplot.webp | survey map of plots with a radar sweep, theodolite, stamp and permit |
+| bs/delta.webp | retail shelves read by a crawler robot, purchase order on a clipboard, line chart |
+| bs/vpl.webp | seed field, a farmer photographing a plant with a phone, seed sack, location pin |
+| bs/meenakshi.webp | chikankari embroidery hoop, kurta on a dress form, camera on a tripod |
+| bs/ditto.webp | design studio desk: monitor with a site layout, brand cards, brushes |
+| bs/jeevacrunch.webp | snack packets, a jar of crunchy mix, shopping cart |
+| bs/asthrix.webp | folding wheelchair, walking frame, rehab exercise device |
+| about/hyderabad.webp | Hyderabad skyline: Charminar, the old city, the Buddha statue in Hussain Sagar, HITEC City towers |
+| about/role-c.webp | studio microphone with a waveform, documents into a scanner, a card-catalogue drawer |
+| about/role-a.webp | ledger of figures, mechanical adding machine, bar chart on a clipboard, magnifier |
+| about/now.webp | bench in progress: laptop, chip on a balance, notebook with a flow diagram, half-built frame |
+| about/contact.webp | sealed envelope, fountain pen, desk telephone, desk clock |
 
-The Lab, Backstage and Hyderabad drawings were made the same way on 2026-12-05.
+The About wall drawing for Delta reuses bs/delta.webp.
+
+The Lab, Backstage, About and Hyderabad drawings were made the same way on 2026-12-05.
 
 Post-processing: scaled to 900px wide, converted to grayscale, with near-white lifted to pure white (ffmpeg curves) so the drawings blend into each chapter's colour, then encoded as WebP (cwebp q78).

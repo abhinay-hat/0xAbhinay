@@ -25,9 +25,6 @@ body{background:none}
 .who span{font-size:clamp(19px,1.6vw,24px)}
 .clock{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3.4vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .wall{--plate-w:min(36vw,calc(min(62vh,660px) * 1.35))}
-.hbig{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:flex-end;font-family:var(--disp);font-weight:900;
-  font-size:calc(var(--plate-w) / 3.7);line-height:.8;color:var(--fg);white-space:nowrap;opacity:0;clip-path:inset(0 0 100% 0)}
-.hbig.on{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--out),opacity .2s linear}
 .city>*{width:100%;max-width:1400px}
 .city h2{font-size:clamp(2.2rem,4.8vw,5rem);line-height:.92}
 .city dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
@@ -40,7 +37,7 @@ body{background:none}
 .intro h2 span{display:block;font-family:var(--text);font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin-top:1rem}
 .intro .tag{font-size:clamp(1.9rem,3.4vw,3.4rem);font-weight:800;margin-top:4vh}
 .intro figure{display:flex;flex-direction:column;gap:10px}
-.intro img{width:100%;max-height:62vh;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.intro img{width:100%;max-height:62vh;object-fit:contain}
 .intro figcaption{font-size:19px}
 .role{justify-content:space-between}
 .role .when{font-size:clamp(5rem,min(17vw,30vh),18rem);font-weight:900;line-height:.8}
@@ -60,9 +57,7 @@ body{background:none}
 .tb-build{position:absolute;left:var(--pad-x);bottom:clamp(16px,3vh,28px);font-size:16px}
 @media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-height:34vh}.links a span{display:none}}
 @media (max-width:1100px){.city dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.hbig{justify-content:flex-start;font-size:calc((100vw - 2 * var(--pad-x)) / 3.8)}}
 @media (max-width:620px){.city dl{grid-template-columns:minmax(0,1fr)}.city dl img{height:170px}}
-@media (prefers-reduced-motion:reduce){.hbig.on{transition:opacity .25s linear}.hbig{clip-path:none}}
 </style>
 <script type="module" src="/src/site/about.js" blocking="render"></script>
 </head>
@@ -85,7 +80,7 @@ body{background:none}
   <section class="screen home wall" data-c="bone" aria-labelledby="h-name">
     <h1 class="d who rv" id="h-name">Abhinay Padidam<span>Product AI Engineer</span></h1>
     <nav aria-label="About"><ol class="stack d" id="facts"></ol></nav>
-    <div class="stage" aria-hidden="true"><img class="hplate plate" src="/plates/hyderabad.webp" alt=""><p class="hbig" id="hbig"></p></div>
+    <div class="stage" aria-hidden="true"><img class="hplate plate" src="/art/about/hyderabad.webp" alt=""></div>
     <div class="foot">
       <div class="rv" style="--i:8">
         <p class="clock">Hyderabad <span id="clock"></span></p>
@@ -102,8 +97,8 @@ body{background:none}
         <p class="d tag rv" style="--i:2">Systems that show their work.</p>
       </div>
       <figure class="rv" style="--i:3">
-        <img src="/plates/hyderabad.webp" alt="Principal Street, Hyderabad, in the 1880s: a road with carts and people walking towards a tall arched gateway with minarets." loading="lazy">
-        <figcaption>Principal Street, Hyderabad, 1880s.</figcaption>
+        <img class="plate" src="/art/about/hyderabad.webp" alt="A line drawing of Hyderabad: Charminar in front, the old city, the Buddha statue in Hussain Sagar, and the HITEC City towers behind." loading="lazy">
+        <figcaption>Hyderabad, drawn: the old city in front, HITEC City behind.</figcaption>
       </figure>
     </div>
   </section>

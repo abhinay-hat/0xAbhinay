@@ -8,10 +8,10 @@ const addr = LINKS.email.replace(/^mailto:/, '');
 /* the wall: where he is, the three roles (newest first), now, contact. Each word owns a colour,
    and the screen it opens below is the same colour. */
 const FACTS = [
-  { id: 'hyd', c: 'hyd', word: 'Hyderabad', sup: 'home', to: 's-hyd', read: 'Home. Product AI Engineer, based in Hyderabad, India.', plate: true },
-  ...ROLES.map(r => ({ id: 'r' + r.rev, c: 'r' + r.rev, word: r.org.split(',')[0], sup: r.years, to: 'role-' + r.rev, read: `${r.title}, ${r.org}.`, big: r.years })),
-  { id: 'now', c: 'now', word: 'Now', sup: '', to: 's-now', read: `${NOW.length} things I am working on, as of ${asOf}.` },
-  { id: 'contact', c: 'ink', word: 'Contact', sup: '', to: 's-contact', read: addr },
+  { id: 'hyd', c: 'hyd', word: 'Hyderabad', sup: 'home', to: 's-hyd', read: 'Home. Product AI Engineer, based in Hyderabad, India.', art: '/art/about/hyderabad.webp' },
+  ...ROLES.map(r => ({ id: 'r' + r.rev, c: 'r' + r.rev, word: r.org.split(',')[0], sup: r.years, to: 'role-' + r.rev, read: `${r.title}, ${r.org}, ${r.years.replace(/–$/, ' to now')}.`, art: r.rev === 'B' ? '/art/bs/delta.webp' : `/art/about/role-${r.rev.toLowerCase()}.webp` })),
+  { id: 'now', c: 'now', word: 'Now', sup: '', to: 's-now', read: `${NOW.length} things I am working on, as of ${asOf}.`, art: '/art/about/now.webp' },
+  { id: 'contact', c: 'ink', word: 'Contact', sup: '', to: 's-contact', read: addr, art: '/art/about/contact.webp' },
 ];
 const byFact = id => FACTS.find(f => f.id === id);
 
@@ -39,18 +39,26 @@ const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '
 const tick = () => { clock.textContent = fmt.format(new Date()) + ' IST'; };
 tick(); setInterval(tick, 20000);
 
-const plate = $('.hplate'), big = $('#hbig'), readout = $('#readout');
-const restart = el => { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); };
+const plate = $('.hplate'), readout = $('#readout'), facts = $('#facts');
+const draw = (f, c) => { plate.classList.remove('on'); plate.dataset.c = c; plate.src = f.art; void plate.offsetWidth; plate.classList.add('on'); };
+
+/* while nobody points at a word, the stage walks through the drawings on its own */
+let tour = 0, step = 0;
+const cue = id => facts.querySelectorAll('a').forEach(a => a.classList.toggle('cue', a.dataset.id === id));
+function stopTour() { clearTimeout(tour); cue(null); }
+function startTour(wait = 0) {
+  stopTour();
+  tour = setTimeout(function run() {
+    const f = FACTS[step++ % FACTS.length];
+    draw(f, 'bone'); readout.textContent = f.read; cue(f.id);
+    tour = setTimeout(run, 3400);
+  }, wait);
+}
+
 wall({
-  list: $('#facts'), main: $('.wall'), floods: $('.floods'), base: 'bone',
-  show(id) {
-    const f = byFact(id);
-    plate.dataset.c = f.c;
-    if (f.plate) restart(plate); else plate.classList.remove('on');
-    if (f.big) { big.textContent = f.big; restart(big); } else big.classList.remove('on');
-    readout.textContent = f.read;
-  },
-  hide() { plate.classList.remove('on'); big.classList.remove('on'); readout.textContent = ''; },
+  list: facts, main: $('.wall'), floods: $('.floods'), base: 'bone',
+  show(id) { stopTour(); const f = byFact(id); draw(f, f.c); readout.textContent = f.read; },
+  hide() { plate.classList.remove('on'); readout.textContent = ''; startTour(1400); },
   open(e, a) {
     e.preventDefault();
     const t = document.getElementById(byFact(a.dataset.id).to);
@@ -58,6 +66,8 @@ wall({
     history.replaceState(null, '', '#' + t.id);
   },
 });
+startTour(500);
+(window.requestIdleCallback || setTimeout)(() => FACTS.forEach(f => { new Image().src = f.art; }));
 
 reveal();
 requestAnimationFrame(() => document.querySelectorAll('.wall .rv').forEach(el => el.classList.add('on')));

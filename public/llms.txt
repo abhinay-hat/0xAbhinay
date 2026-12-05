@@ -25,10 +25,11 @@ Six pages: home, work, one page per project, lab, backstage (clients), about. Ea
 
 ## Backstage (clients)
 
-Small brands he builds for and supports: Meenakshi Chikankari (Shopify theme), VPL Agritech (website, Flutter app, API, admin portal), Ditto Studio (studio site, and sites for its clients: Sitara Indian Cuisine, Uttar Dakshin, Triangles Biryani, Kalpavriksha Insurance, TwinPacs), JeevaCrunch (Shopify theme), Asthrix (marketing site). https://www.iamabhinay.com/backstage
+Brands he builds for and supports: Delta Analytics (founding AI engineer, now support and the platform rebuild), VPL Agritech (his father's seed production company: website, Flutter app, API, admin portal), Meenakshi Chikankari (Shopify theme, Meenakshi Studio), Ditto Studio (studio site, and sites for its clients: Sitara Indian Cuisine, Uttar Dakshin, Triangles Biryani, Kalpavriksha Insurance, TwinPacs), JeevaCrunch (Shopify theme), Asthrix (marketing site). https://www.iamabhinay.com/backstage
 
 ## Lab
 
+- [EarlyPlot](https://earlyplot.com): his own startup, a radar for land in India: projects and approvals around a plot, and land reports.
 - [voice-reader](https://github.com/abhinay-hat/voice-reader): Claude Code reads its replies aloud in an offline Kokoro voice.
 - [brand-site-skills](https://github.com/abhinay-hat/brand-site-skills): Claude Code skills for brand identity and site building, plus a Behance research server.
 - AgentLens, opsmon, win-stats (private): a dashboard for agent teams, a two-machine process monitor, a Windows tray monitor in Rust.

@@ -11,5 +11,4 @@ All images downloaded from Wikimedia Commons on 2026-12-05 (`Special:FilePath`, 
 | spazeo.webp | F. Martens, Megaskop panoramic camera drawing, 1845. https://commons.wikimedia.org/wiki/File:1845_mechanical_drawing_of_the_Megaskop_Panoramic_Camera_by_Fr%C3%A9d%C3%A9ric_Martens.jpg | CC0 |
 | syncdrop.webp | Wooden card catalog furniture, 2018. https://commons.wikimedia.org/wiki/File:Wooden_Card_Catalog_Furniture.jpg | CC0 |
 | fintrack.webp | Ledger of Pitti family accounts, 1516–1528, page 34 (DPLA). https://commons.wikimedia.org/wiki/File:Ledger_of_Pitti_family_accounts_-_DPLA_-_bf4f7a6c893895e7cb08ac2fa0bb3129_(page_34).jpg | Public domain |
-| hyderabad.webp | Lala Deen Dayal, Principal Street, Hyderabad, 1880s. https://commons.wikimedia.org/wiki/File:Principal_Street,_Hyderabad,_India.jpg | Public domain |
 | documind.webp | Generated for this site with Magnific (text-to-image), 2026-12-05, in the manner of a patent drawing. Not a historical document; the site captions it "Not prior art". The exact prompt is in documind.webp.json. | Generated |
