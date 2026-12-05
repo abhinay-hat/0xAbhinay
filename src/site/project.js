@@ -9,7 +9,6 @@ const next = PROJECTS[(i + 1) % PROJECTS.length];
 const status = STATUS[p.status] || p.status;
 
 document.documentElement.dataset.c = p.id;
-document.title = `${p.name}: Abhinay Padidam`;
 
 /* 1 cover */
 const title = $('#title');
