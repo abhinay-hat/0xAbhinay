@@ -23,6 +23,7 @@
 /* themes: one flat field per chapter. --pf/--pb blend the black-on-white plates into the field */
 [data-c]{--pf:grayscale(1) contrast(1.15);--pb:multiply}
 [data-c=ink]{--bg:var(--ink);--fg:var(--paper);--hi:var(--acid);--pf:invert(1) grayscale(1);--pb:screen}
+[data-c=paper]{--bg:var(--paper);--fg:var(--ink);--hi:var(--klein)}
 [data-c=bone]{--bg:var(--bone);--fg:var(--ink);--hi:var(--klein)}
 [data-c=plumb]{--bg:var(--klein);--fg:#fff;--hi:var(--acid);--pf:invert(1) grayscale(1);--pb:screen}
 [data-c=voicedub]{--bg:var(--verm);--fg:var(--ink);--hi:var(--ink)}

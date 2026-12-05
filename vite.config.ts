@@ -33,7 +33,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      input: { index: page('index.html'), work: page('work.html'), project: page('project.html'), about: page('about.html') },
+      input: { index: page('index.html'), work: page('work.html'), project: page('project.html'), about: page('about.html'), lab: page('lab.html') },
     },
   },
 })

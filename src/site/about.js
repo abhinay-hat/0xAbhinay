@@ -24,6 +24,7 @@ $('#roles').outerHTML = ROLES.map(r => `
     <div class="rv" style="--i:2">
       <h2 class="d" id="r-${r.rev}">${esc(r.title)}<span>${esc(r.org)}</span></h2>
       <p class="sub" style="margin-top:18px">${esc(r.line)}</p>
+      ${r.site ? `<div class="go" style="margin-top:22px"><a href="${esc(r.site)}" rel="noopener" target="_blank">${esc(r.site.replace(/^https?:\/\//, ''))} ↗</a></div>` : ''}
     </div>
   </section>`).join('');
 

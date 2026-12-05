@@ -342,10 +342,11 @@ export const ROLES = [
   },
   {
     rev: 'B',
-    years: '2024–25',
+    years: '2024–',
     title: 'Founding AI Engineer',
     org: 'Delta Analytics',
-    line: 'Marketplace data for consumer brands in India: crawlers across 12 platforms, 22 purchase-order extractors in production since January 2025, an MCP server with OAuth 2.1.',
+    site: 'https://deltaanalytics.ai',
+    line: 'Marketplace data for consumer brands in India: crawlers across 12 platforms, 22 purchase-order extractors in production since January 2025, an MCP server with OAuth 2.1. I still support it, and I am helping rebuild the platform.',
   },
   {
     rev: 'A',
@@ -358,8 +359,9 @@ export const ROLES = [
 
 export const NOW_DATE = '2026-12'
 export const NOW = [
+  'Supporting the Delta Analytics rebuild: a new web app, API and crawlers.',
+  'Starting my own models on Hugging Face: small open models, fine-tuned and quantized, each with an honest eval and a full model card.',
   'Writing an agent harness in plain Python with no framework, to learn what the ones I use are doing.',
-  'voice-reader: Claude Code reads its replies aloud in an offline Kokoro voice, as a summary or in full, one section at a time.',
 ]
 
 export const EMAIL = 'abhinaypadidam97@gmail.com'
@@ -367,6 +369,76 @@ export const LINKS = {
   github: 'https://github.com/abhinay-hat',
   linkedin: 'https://www.linkedin.com/in/abhinay-padidam',
   email: `mailto:${EMAIL}`,
+  huggingface: 'https://huggingface.co/PadidamAbhinay',
 }
+
+/* Brands I build for and keep running. Checked against each repo; every linked domain answered 200 on 2026-12-05. */
+export type Client = { name: string; site?: string; kind: string; since: string; did: string; via?: string }
+export const CLIENTS: Client[] = [
+  { name: 'Meenakshi Chikankari', site: 'meenakshichikankari.com', kind: 'Lucknowi chikankari clothing', since: '2026',
+    did: 'A custom Shopify theme, after an earlier store in React and Supabase. Now a tool that makes model photos for new products.' },
+  { name: 'VPL Agritech', site: 'vplagritech.com', kind: 'Seed production', since: '2025',
+    did: 'The website, a Flutter app, an Express and Prisma API on Cloud Run, and an admin portal.' },
+  { name: 'Ditto Studio', kind: 'Branding and design studio, Hyderabad', since: '2025',
+    did: 'The studio site in Vite, GSAP and Matter.js, and the websites Ditto makes for its own clients.' },
+  { name: 'JeevaCrunch', site: 'jeevacrunch.com', kind: 'Snack brand', since: '2026', did: 'A custom Shopify theme.' },
+  { name: 'Asthrix', kind: 'Mobility and rehab devices', since: '2026', did: 'A marketing and enquiry site in React.' },
+  { name: 'Sitara Indian Cuisine', site: 'sitaraindiancuisine.com', kind: 'Restaurant, Malvern, PA', since: '2026', via: 'Ditto Studio',
+    did: 'The restaurant website, built with two other developers.' },
+  { name: 'Uttar Dakshin', site: 'uttardakshinnc.com', kind: 'Restaurant, North Carolina', since: '2026', via: 'Ditto Studio', did: 'The restaurant website in React.' },
+  { name: 'Triangles Biryani', site: 'trianglesbiryani.com', kind: 'Restaurant, Morrisville, NC', since: '2026', via: 'Ditto Studio', did: 'A one-page restaurant site.' },
+  { name: 'Kalpavriksha Insurance', site: 'kalpavrikshainsurance.com', kind: 'Insurance broker', since: '2026', via: 'Ditto Studio', did: 'A marketing site with an enquiry flow.' },
+  { name: 'TwinPacs', site: 'twinpacs.com', kind: 'Recruitment agency', since: '2026', via: 'Ditto Studio', did: 'The agency website.' },
+]
+
+/* The lab: my own experiments, and what I added on top of other people's projects. */
+export type Experiment = { name: string; kind: string; year: string; status: string; line: string; stack: string[]; link?: Link; base?: Link }
+export const EXPERIMENTS: Experiment[] = [
+  { name: 'voice-reader', kind: 'Claude Code plugin', year: '2026', status: 'Source',
+    line: 'Reads Claude Code replies aloud in an offline Kokoro voice: a short summary or the full reply, one section at a time with the section highlighted. Audio is cached, so nothing is spoken twice from scratch.',
+    stack: ['TypeScript', 'Python', 'Kokoro'], link: { label: 'Source', href: 'https://github.com/abhinay-hat/voice-reader' } },
+  { name: 'brand-site-skills', kind: 'Agent skills', year: '2026', status: 'Source',
+    line: 'Two Claude Code skills and a Behance research server. brand-builder runs a taste test, then logo, colour and tagline rounds as live HTML boards, and exports a logo kit. site-builder builds the site from the result and checks it at three widths.',
+    stack: ['Node', 'Playwright', 'Python'], link: { label: 'Source', href: 'https://github.com/abhinay-hat/brand-site-skills' } },
+  { name: 'AgentLens', kind: 'Agent team dashboard', year: '2026', status: 'Private',
+    line: 'A live view of Claude Code agent teams at work: a card per agent, a graph of the messages between them, a task board with dependencies, and an activity feed that stays fast past 10,000 events.',
+    stack: ['Next.js', 'Fastify', 'React Flow'] },
+  { name: 'opsmon', kind: 'Machine monitor', year: '2026', status: 'Private',
+    line: 'One page for my Mac and my Windows laptop: every agent, worker and service with its CPU and memory, and secrets masked in every command line and log. It works on a phone, over a private network only.',
+    stack: ['Node 22', 'No dependencies'] },
+  { name: 'win-stats', kind: 'Windows tray monitor', year: '2026', status: 'Prototype',
+    line: 'A Windows take on the macOS menu-bar app Stats: 13 tray widget types, and real temperatures and voltages read through a LibreHardwareMonitor sidecar.',
+    stack: ['Rust', 'Tauri 2', 'C#'] },
+]
+export const ON_TOP: Experiment[] = [
+  { name: 'call-me', kind: 'Voice calls from Claude Code', year: '2026', status: 'Local changes',
+    line: 'I added barge-in, so you can talk over the voice and it stops, and a short sound that covers the wait while the model thinks. My changes are not merged upstream.',
+    stack: ['TypeScript', 'Twilio'], base: { label: 'ZeframLou/call-me', href: 'https://github.com/ZeframLou/call-me' } },
+  { name: 'cli-continues', kind: 'Resume sessions across coding agents', year: '2026', status: 'Pull request closed',
+    line: 'I added a parser for Command Code sessions, with fixtures and tests. The pull requests were closed without merging.',
+    stack: ['TypeScript'], base: { label: 'yigitkonur/cli-continues', href: 'https://github.com/yigitkonur/cli-continues' } },
+]
+
+/* Own models. Numbers from my own run, October 2026: 150 held-out commands; phone = Realme 3 Pro (Snapdragon 710), 6 threads, CPU only. */
+export const MODEL_RUN = {
+  line: 'I fine-tuned FunctionGemma 270M with a rank-16 LoRA on a free Colab T4, so it turns spoken phone commands into tool calls. Then I converted it to GGUF and measured eight quantization levels on a Mac and on a 2019 phone.',
+  finding: 'On that phone CPU, 4-bit ran no faster than 8-bit and lost accuracy. Q8_0 kept full accuracy at half the size and four times the speed of BF16, so Q8_0 shipped.',
+  cols: ['Type', 'Size', 'Commands right', 'Phone, tokens/s'],
+  rows: [
+    ['BF16', '518 MB', '88.0%', '7.9'],
+    ['Q8_0', '278 MB', '88.7%', '32.5', 'shipped'],
+    ['Q6_K', '270 MB', '88.0%', '28.8'],
+    ['Q5_K_M', '248 MB', '87.3%', '28.0'],
+    ['Q4_K_M', '241 MB', '83.3%', '30.5'],
+    ['Q4_K_M + imatrix', '241 MB', '88.0%', '30.3'],
+    ['IQ4_XS', '230 MB', '88.0%', '32.7'],
+    ['Q4_0', '230 MB', '82.7%', '32.8'],
+  ],
+}
+export const MODEL_NEXT = [
+  'A Space where anyone can try plumb.',
+  'plumb\'s routing eval, published as a dataset.',
+  'One fine-tune of a small Qwen model with Unsloth, for a narrow task I can score honestly, with a full model card and quantized builds.',
+]
 
 export const byId = (id: string | null) => PROJECTS.find(p => p.id === id)

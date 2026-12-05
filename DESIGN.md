@@ -33,6 +33,9 @@ Each project is a chapter with its own solid colour field (`[data-c=<id>]` in `s
 | Work | `work.html` + `src/site/work.js` | Eight colour bands. The hovered band grows (grid rows) and shows its first line and plate. |
 | Project | `project.html?p=<id>` + `src/site/project.js` | Full-screen sections: cover (with the disclosed drawing), the line, What it does (`does`), a stepped system diagram from `spec`, Built with plus facts, links and Limits (`facts`, `notYet`), Before this (the history plate), then prev/next in their own colours. Every `does`/`facts`/`notYet` entry is checked against the project's repo. |
 | About | `about.html` + `src/site/about.js` | The home wall again, for him: Hyderabad, the three roles, Now, Contact, with the time in Hyderabad, and a Hyderabad screen (Charminar, Golconda, City of Pearls, City of Nizams, HITEC City, biryani and Irani chai). Each word floods its own colour (About-only colours, never a project's) and opens a screen below in that colour. The build stamp sits in the last screen. |
+| Lab | `lab.html` + `src/site/lab.js` | Paper field. Experiments (`EXPERIMENTS`), Built on top (`ON_TOP`: only what he added to someone else's repo, credited), and Own models on ink (`MODEL_RUN` quantization table, `MODEL_NEXT` Hugging Face plan). Quant names set in mono: the display face draws `_` as a gap. |
+
+Work also holds **Clients** (`CLIENTS`, bone field): direct clients, then the sites made through Ditto Studio. A client gets a link only if its domain answers.
 
 All facts come from `src/data.ts`.
 
