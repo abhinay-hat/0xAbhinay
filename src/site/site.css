@@ -134,6 +134,7 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 .stack a{text-decoration:none;display:inline-block;padding:0 .06em;transition:color .25s var(--out),-webkit-text-stroke-color .25s}
 .stack sup{font-family:var(--disp);font-size:max(18px,.2em);font-weight:800;vertical-align:top;margin-left:.15em;position:relative;top:.55em;letter-spacing:0}
 .stack a:focus-visible{outline-offset:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
 .stack a.cue{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
 @media (hover:hover) and (pointer:fine){
   .stack:hover a,.stack:focus-within a{color:transparent;-webkit-text-stroke:2px var(--fg)}
@@ -158,3 +159,8 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 }
 @media (hover:none){.stack{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
 @media (prefers-reduced-motion:reduce){.hplate.on{transition:opacity .25s linear}.hplate{clip-path:none}}
+.all.hire{background:var(--fg);color:var(--bg)}
+.site-foot{scroll-snap-align:end;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 32px;padding:clamp(28px,5vh,48px) var(--pad-x);border-top:3px solid currentColor;background:var(--bg);color:var(--fg);font-size:clamp(17px,1.3vw,20px);line-height:1.35}
+.site-foot b{font-family:var(--disp);font-weight:800}
+.sf-go{display:flex;flex-wrap:wrap;gap:10px 22px}
+.sf-go a{font-family:var(--disp);font-weight:800;text-decoration:none;border-bottom:2px solid currentColor;padding:.3em 0}

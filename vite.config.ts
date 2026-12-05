@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
+import { seo } from './seo.ts'
 
 // Shown on the About page: the site reports which commit it is running.
 function commit() {
@@ -16,6 +17,7 @@ const page = (f: string) => resolve(import.meta.dirname, f)
 
 export default defineConfig({
   plugins: [
+    seo(),
     {
       // Vite rewrites entry scripts and drops blocking="render". The pages need it so the
       // project title exists before a cross-document view transition takes its snapshot.

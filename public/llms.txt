@@ -1,21 +1,21 @@
 # Abhinay Padidam
 
-> Product AI engineer in Hyderabad. Builds AI products from raw, messy data (spreadsheets, phone calls, scanned IDs, marketplace feeds) that show their work: they answer with their evidence, ask when a question is ambiguous, and refuse when the data can't answer.
+> Product AI engineer in Hyderabad. "I build systems that do the work, and show it." Builds AI products from raw, messy data (spreadsheets, phone calls, scanned IDs, marketplace feeds) that show their work: they answer with their evidence, ask when a question is ambiguous, and refuse when the data can't answer.
 
 ## The site
 
-Six pages: home, work, one page per project, lab, backstage (clients), about. Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
+Pages: home, work, one page per project (https://www.iamabhinay.com/project/<id>), lab, backstage (clients), about (roles, FAQ, work with me). Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
 
 ## Work
 
-- [plumb](https://plumb.iamabhinay.com): ask a spreadsheet a question in English; it runs SQL on DuckDB and shows the query, asks what an unclear term means, or says the columns can't answer, and checks every number it writes against the returned rows. Routed 27 of 30 eval questions as specified (README, recorded 20 Sep 2026). Source: https://github.com/abhinay-hat/plumb
-- [Voice-Dub](https://github.com/abhinay-hat/Voice-Dub): dubs a video into English in each speaker's cloned voice and resyncs the lips, with open-source models on one local GPU; you review the transcript before translation.
-- maestro (private): a command-line tool that opens Claude Code, Codex and other coding agents side by side in panes of one terminal workspace and shows Claude Code's context use. Automatic agent routing is designed, not built.
-- [reel-vault](https://github.com/abhinay-hat/reel-vault): local-first archive of saved Instagram reels, posts and links in one SQLite file; Whisper, OCR and a local Qwen model make it searchable, and a read-only MCP server lets Claude search it.
-- [Spazeo](https://spazeo.io): 360° property tours with scene analysis and virtual staging.
-- [SyncDrop](https://github.com/abhinay-hat/SyncDrop): tray app for macOS, Windows and Linux, plus Android, that syncs chosen folders to a drive when it is plugged in, or to a network share or Google Drive. Rust and Tauri.
-- [FinTrack](https://github.com/abhinay-hat/FinTrack): offline personal finance app for India (React Native, Expo). Paused since March 2026.
-- [DocuMind](https://github.com/abhinay-hat/DocuMind): reads PAN and Aadhaar card images with a local Moondream model behind FastAPI and returns the fields as JSON.
+- [plumb](https://plumb.iamabhinay.com): ask a spreadsheet a question in English; it runs SQL on DuckDB and shows the query, asks what an unclear term means, or says the columns can't answer, and checks every number it writes against the returned rows. Routed 27 of 30 eval questions as specified (README, recorded 20 Sep 2026). Source: https://github.com/abhinay-hat/plumb Page: https://www.iamabhinay.com/project/plumb
+- [Voice-Dub](https://github.com/abhinay-hat/Voice-Dub): dubs a video into English in each speaker's cloned voice and resyncs the lips, with open-source models on one local GPU; you review the transcript before translation. Page: https://www.iamabhinay.com/project/voicedub
+- maestro (private): a command-line tool that opens Claude Code, Codex and other coding agents side by side in panes of one terminal workspace and shows Claude Code's context use. Automatic agent routing is designed, not built. Page: https://www.iamabhinay.com/project/maestro
+- [reel-vault](https://github.com/abhinay-hat/reel-vault): local-first archive of saved Instagram reels, posts and links in one SQLite file; Whisper, OCR and a local Qwen model make it searchable, and a read-only MCP server lets Claude search it. Page: https://www.iamabhinay.com/project/reelvault
+- [Spazeo](https://spazeo.io): 360° property tours with scene analysis and virtual staging. Page: https://www.iamabhinay.com/project/spazeo
+- [SyncDrop](https://github.com/abhinay-hat/SyncDrop): tray app for macOS, Windows and Linux, plus Android, that syncs chosen folders to a drive when it is plugged in, or to a network share or Google Drive. Rust and Tauri. Page: https://www.iamabhinay.com/project/syncdrop
+- [FinTrack](https://github.com/abhinay-hat/FinTrack): offline personal finance app for India (React Native, Expo). Paused since March 2026. Page: https://www.iamabhinay.com/project/fintrack
+- [DocuMind](https://github.com/abhinay-hat/DocuMind): reads PAN and Aadhaar card images with a local Moondream model behind FastAPI and returns the fields as JSON. Page: https://www.iamabhinay.com/project/documind
 
 ## Roles
 
@@ -35,8 +35,19 @@ Brands he builds for and supports: Delta Analytics (founding AI engineer, now su
 - AgentLens, opsmon, win-stats (private): a dashboard for agent teams, a two-machine process monitor, a Windows tray monitor in Rust.
 - Own models: FunctionGemma 270M fine-tuned with LoRA, converted to GGUF, eight quantization levels measured on a Snapdragon 710 phone; Q8_0 shipped (88.7% on 150 held-out commands, 278 MB). Next on Hugging Face: https://huggingface.co/PadidamAbhinay
 
+## Work with me
+
+- Hire: a full-time role on a product team, building and shipping AI features end to end.
+- Consult: a few hours a week, reviewing an AI plan, choosing models, fixing a pipeline.
+- Build: a fixed freelance project (site, app, agent or data pipeline), built and kept running.
+- Based in Hyderabad, India (IST); works remotely or on site in Hyderabad.
+- Contact: abhinaypadidam97@gmail.com, or https://www.iamabhinay.com/about#s-contact
+
 ## Links
 
 - Site: https://www.iamabhinay.com
 - GitHub: https://github.com/abhinay-hat
 - LinkedIn: https://www.linkedin.com/in/abhinay-padidam
+- Hugging Face: https://huggingface.co/PadidamAbhinay
+
+Last updated: 2026-12-05

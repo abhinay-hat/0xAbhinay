@@ -31,13 +31,16 @@ Each project is a chapter with its own solid colour field (`[data-c=<id>]` in `s
 |---|---|---|
 | Home | `index.html` + `src/site/home.js` | A wall of the eight project names. Hovering a name floods its colour from the cursor; clicking navigates inside that flood. While nobody points at a name, the stage walks through the eight drawings on its own (3.4 s each), underlines the matching name and shows it in the readout. The drawing has its own grid cell (`.stage`): right of the names on wide screens, under them below 900px, so it never sits on the words. |
 | Work | `work.html` + `src/site/work.js` | Eight colour bands. The hovered band grows (grid rows) and shows its first line and plate. |
-| Project | `project.html?p=<id>` + `src/site/project.js` | Full-screen sections: cover (with the disclosed drawing), the line, What it does (`does`), a stepped system diagram from `spec`, Built with plus facts, links and Limits (`facts`, `notYet`), Before this (the history plate), then prev/next in their own colours. Every `does`/`facts`/`notYet` entry is checked against the project's repo. |
+| Project | `/project/<id>` (built from `project.html`) + `src/site/project.js` | Full-screen sections: cover (with the disclosed drawing), the line, What it does (`does`), a stepped system diagram from `spec`, Built with plus facts, links and Limits (`facts`, `notYet`), Before this (the history plate), then prev/next in their own colours. Every `does`/`facts`/`notYet` entry is checked against the project's repo. |
 | About | `about.html` + `src/site/about.js` | The home wall again, for him: Hyderabad, the three roles, Now, Contact, with the time in Hyderabad, and a Hyderabad screen (Charminar, Golconda, City of Pearls, City of Nizams, HITEC City, biryani and Irani chai). Each word floods its own colour (About-only colours, never a project's), shows its own drawing (`public/art/about/`), and opens a screen below in that colour. Idle, the stage walks through the six drawings like Home. The build stamp sits in the last screen. |
 | Lab | `lab.html` + `src/site/lab.js` | Paper field. Experiments (`EXPERIMENTS`), Built on top (`ON_TOP`: only what he added to someone else's repo, credited), and Own models on ink (`MODEL_RUN` quantization table, `MODEL_NEXT` Hugging Face plan). Quant names set in mono: the display face draws `_` as a gap. |
 
 | Backstage | `backstage.html` + `src/site/backstage.js` | Clients, on its own page: the tech behind small brands. Bone field: what I take on, the clients (`CLIENTS`, direct first with a drawing and a "how" line, then the sites made through Ditto Studio), and an email button on ink. A client gets a link only if its domain answers. |
 
 All facts come from `src/data.ts`.
+
+## Search and AI crawlers
+`seo.ts` (a Vite plugin) gives every page its own title, description, canonical, Open Graph image (`public/og.png`) and JSON-LD (Person with offers, WebSite, the page, plus ItemList, FAQPage or SoftwareSourceCode). It writes the lists into the HTML using the same templates the page scripts use (`src/site/views.js`), emits `/project/<id>` static pages, `sitemap.xml` and `robots.txt` (AI crawlers allowed), and adds the footer to inner pages. Old `/project?p=<id>` links redirect (vercel.json).
 
 ## Motion
 - Flood: a WAAPI `clip-path: circle()` grows from the pointer, or from the element's centre on keyboard. Duration is 560 to 720 ms.

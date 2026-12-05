@@ -2,9 +2,9 @@ import { LINKS } from '../data.ts';
 
 document.documentElement.classList.add('js');
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const STATUS = { live: 'Live', source: 'Source', private: 'Private', site: 'Site' };
 export const $ = (s, r = document) => r.querySelector(s);
-export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export { esc, STATUS } from './views.js';
+import { pid } from './views.js';
 
 /* build stamp: which commit this page was built from */
 const stamp = document.getElementById('build');
@@ -85,8 +85,7 @@ addEventListener('pageshow', e => {
 /* returning from a project: give its name back the shared view-transition-name so the title flies home */
 addEventListener('pagereveal', e => {
   if (!e.viewTransition || !window.navigation?.activation?.from) return;
-  let p;
-  try { p = new URL(navigation.activation.from.url).searchParams.get('p'); } catch { return; }
+  const p = pid(navigation.activation.from.url);
   const el = p && document.querySelector(`[data-vt="${CSS.escape(p)}"]`);
   if (!el || el.style.viewTransitionName) return;
   el.style.viewTransitionName = 'p-' + p;

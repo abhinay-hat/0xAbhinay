@@ -453,3 +453,13 @@ export const MODEL_NEXT = [
 ]
 
 export const byId = (id: string | null) => PROJECTS.find(p => p.id === id)
+
+/* Questions people ask before working with me. Shown on About and sent as FAQPage data. */
+export const FAQ: [string, string][] = [
+  ['What do you build?', 'AI systems that run a real process end to end: speech and call pipelines, document extraction, questions over spreadsheets, marketplace data crawlers and coding agents. Each one shows its evidence, asks when a request is unclear, and says when the data cannot answer.'],
+  ['Can I hire you full-time?', 'Yes, for a product team that ships AI features to real users. Email me the role and the problem it owns.'],
+  ['Do you take consulting or freelance work?', 'Yes. Consulting is a few hours a week: reviewing an AI plan, choosing models, fixing a pipeline. Freelance is a fixed project: a site, an app, an agent or a data pipeline, built and kept running.'],
+  ['Where are you based?', 'Hyderabad, India (IST). I work remotely, or on site in Hyderabad.'],
+  ['How does a project with you start?', 'A short call about the process you want to change, then a written plan that says what the system will and will not do, then working builds you can try as they land, and support after launch.'],
+  ['Which tools do you use?', 'Python and TypeScript; FastAPI, Hono and Next.js; Postgres, DuckDB and SQLite; open models run locally or on Hugging Face, and Claude for agents; Vercel and Cloudflare to ship.'],
+]

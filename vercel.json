@@ -13,6 +13,29 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(robots.txt|sitemap.xml|llms.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "(?<id>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/project/:id",
+      "permanent": true
     }
   ]
 }

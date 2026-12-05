@@ -8,7 +8,7 @@
 <script>
 /* paint the chapter colour before anything else loads */
 (function(){var ids=['plumb','voicedub','maestro','reelvault','spazeo','syncdrop','fintrack','documind'];
-var p=new URLSearchParams(location.search).get('p');document.documentElement.dataset.c=ids.indexOf(p)>-1?p:'plumb';})();
+var p=new URLSearchParams(location.search).get('p')||(location.pathname.match(/^\/project\/([\w-]+)/)||[])[1];document.documentElement.dataset.c=ids.indexOf(p)>-1?p:'plumb';})();
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -134,7 +134,7 @@ html{background:var(--bg)}
     <li><a href="/lab">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about">About</a></li>
-    <li><a data-link="email">Email</a></li>
+    <li><a href="/about#s-contact">Hire me</a></li>
   </ul></nav>
 </header>
 <nav class="ch" aria-label="Chapters"><a id="ch-prev" class="chx">‹</a><span><b id="chno"></b> / <span id="chof"></span></span><a id="ch-next" class="chx">›</a></nav>

@@ -38,8 +38,9 @@ All prompts use the same style: "Technical pen-and-ink line drawing in the style
 | bs/jeevacrunch.webp | snack packets, a jar of crunchy mix, shopping cart |
 | bs/asthrix.webp | folding wheelchair, walking frame, rehab exercise device |
 | about/hyderabad.webp | Hyderabad skyline: Charminar, the old city, the Buddha statue in Hussain Sagar, HITEC City towers |
-| about/role-c.webp | studio microphone with a waveform, documents into a scanner, a card-catalogue drawer |
-| about/role-a.webp | ledger of figures, mechanical adding machine, bar chart on a clipboard, magnifier |
+| about/role-c.webp | apartment towers under construction with a crane; a microphone and a floor plan going through a scanner (ASBL builds homes; the role is speech and documents) |
+| about/role-a.webp | map with flight routes, a ticket and passport, a dashboard with charts and a route table (Affixious makes travel software; the role was route analysis) |
+| about/hire.webp | open workshop door with a handshake, toolbox, drafting table with a system blueprint, telephone |
 | about/now.webp | bench in progress: laptop, chip on a balance, notebook with a flow diagram, half-built frame |
 | about/contact.webp | sealed envelope, fountain pen, desk telephone, desk clock |
 

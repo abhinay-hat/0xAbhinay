@@ -1,7 +1,8 @@
 import { PROJECTS, byId } from '../data.ts';
 import { $, esc, reduced, reveal, floodTo, flood, buzz, STATUS } from './site.js';
+import { pid, projectUrl } from './views.js';
 
-const p = byId(new URLSearchParams(location.search).get('p')) || byId('plumb');
+const p = byId(pid(location.href)) || byId('plumb');
 const i = PROJECTS.indexOf(p);
 const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
 const next = PROJECTS[(i + 1) % PROJECTS.length];
@@ -48,7 +49,7 @@ $('#links').innerHTML = p.links.length
 
 /* 6 neighbours, each in its own colour */
 for (const [el, q] of [[$('#prev'), prev], [$('#next'), next]]) {
-  el.href = `/project?p=${q.id}`;
+  el.href = projectUrl(q.id);
   el.dataset.c = q.id;
   el.querySelector('.nm').textContent = q.name;
   el.querySelector('.k').textContent = `${q.no} · ${q.kind}`;
@@ -57,7 +58,7 @@ for (const [el, q] of [[$('#prev'), prev], [$('#next'), next]]) {
 
 /* the chapter counter doubles as prev / next */
 for (const [el, q, w] of [[$('#ch-prev'), prev, 'Previous'], [$('#ch-next'), next, 'Next']]) {
-  el.href = `/project?p=${q.id}`;
+  el.href = projectUrl(q.id);
   el.setAttribute('aria-label', `${w} project: ${q.name}`);
   el.addEventListener('click', e => floodTo(e, q.id, el.href));
 }
@@ -74,7 +75,7 @@ for (const s of [...document.querySelectorAll('#main > .screen')].slice(0, 2)) {
     if (!ok) return;
     const q = dx < 0 ? next : prev;
     buzz();
-    flood(t.clientX, t.clientY, q.id, `/project?p=${q.id}`);
+    flood(t.clientX, t.clientY, q.id, projectUrl(q.id));
   }, { passive: true });
 }
 
