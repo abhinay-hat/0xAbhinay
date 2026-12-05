@@ -21,6 +21,7 @@ $('#chof').textContent = String(PROJECTS.length).padStart(2, '0');
 /* 2 the line: first sentence big, the rest underneath */
 const m = p.line.match(/^(.*?[.!?])\s+(.*)$/);
 $('#claim').textContent = m ? m[1] : p.line;
+$('#problem').textContent = 'The problem: ' + p.problem + '.';
 $('#rest').textContent = m ? m[2] : '';
 if ($('#claim').textContent.length > 60) $('#claim').classList.add('long');
 

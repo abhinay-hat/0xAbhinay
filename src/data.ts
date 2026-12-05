@@ -26,6 +26,8 @@ export type Project = {
   name: string
   year: string
   kind: string
+  /* the problem it solves, in a few plain words: the home page and Work lead with it */
+  problem: string
   line: string
   stack: string[]
   links: Link[]
@@ -45,6 +47,7 @@ export const PROJECTS: Project[] = [
     name: 'plumb',
     year: '2026',
     kind: 'Spreadsheet Q&A',
+    problem: 'AI that makes up numbers about your data',
     line: 'Ask a spreadsheet a question in English. plumb either runs SQL on DuckDB and shows the query, asks what an unclear term means, or says the columns can’t answer, and every number it writes is checked against the rows that came back.',
     stack: ['FastAPI', 'DuckDB', 'sqlglot', 'React', 'Vega-Lite'],
     links: [
@@ -83,6 +86,7 @@ export const PROJECTS: Project[] = [
     name: 'Voice-Dub',
     year: '2026',
     kind: 'Dubbing pipeline',
+    problem: "Dubbing that loses the speaker's own voice",
     line: 'Dubs a video into English in each speaker’s own cloned voice and resyncs the lips, with open-source models on one local GPU. You check the transcript before translation and voice cloning run.',
     stack: ['faster-whisper', 'pyannote', 'SeamlessM4T v2', 'XTTS-v2', 'LatentSync 1.6', 'Gradio'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/Voice-Dub' }],
@@ -119,6 +123,7 @@ export const PROJECTS: Project[] = [
     name: 'maestro',
     year: '2026',
     kind: 'Agent workspace',
+    problem: 'Coding agents scattered across windows',
     line: 'A command-line tool that opens Claude Code, Codex and other coding agents side by side in panes of one terminal workspace, and shows how much of Claude Code’s context window is in use. Picking the agent by task is designed, not built yet.',
     stack: ['TypeScript', 'Node 22', 'herdr'],
     links: [],
@@ -155,6 +160,7 @@ export const PROJECTS: Project[] = [
     name: 'reel-vault',
     year: '2026',
     kind: 'Local archive',
+    problem: 'Saved reels you never find again',
     line: 'A local-first archive for saved Instagram reels, posts and links, kept in one SQLite file. Whisper and OCR pull out what was said and shown, a local Qwen model writes summaries and tags, and a read-only MCP server lets Claude search it.',
     stack: ['Hono', 'React', 'node:sqlite', 'mlx-whisper', 'Qwen3-4B', 'MCP'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/reel-vault' }],
@@ -192,6 +198,7 @@ export const PROJECTS: Project[] = [
     name: 'Spazeo',
     year: '2026',
     kind: '360° tour platform',
+    problem: 'Showing a property without a site visit',
     line: 'A web platform for 360° property tours: upload panoramas, link the rooms with hotspots, and share one link. Qwen models describe each room and stage it with furniture, and photo or video uploads can be rebuilt into a Gaussian-splat 3D scene on a GPU worker.',
     stack: ['Next.js', 'Convex', 'Qwen'],
     links: [{ label: 'spazeo.io', href: 'https://spazeo.io' }],
@@ -225,6 +232,7 @@ export const PROJECTS: Project[] = [
     name: 'SyncDrop',
     year: '2026',
     kind: 'Sync app',
+    problem: 'Backups that depend on remembering',
     line: 'A tray app for macOS, Windows and Linux, plus Android, that syncs the folders you choose to a drive the moment you plug it in, or to a network share or Google Drive. It shows what it will copy before it copies.',
     stack: ['Rust', 'Tauri 2', 'Kotlin'],
     links: [
@@ -265,6 +273,7 @@ export const PROJECTS: Project[] = [
     name: 'FinTrack',
     year: '2026',
     kind: 'Mobile app, paused',
+    problem: 'Money apps that upload your bank data',
     line: 'An offline personal finance app for India: accounts, monthly budgets, and bank statements imported from CSV or Excel and sorted by rule-based categories. There is no server; the data stays on the phone. Paused since March 2026.',
     stack: ['React Native', 'Expo', 'WatermelonDB'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/FinTrack' }],
@@ -301,6 +310,7 @@ export const PROJECTS: Project[] = [
     name: 'DocuMind',
     year: '2025',
     kind: 'ID extraction',
+    problem: 'ID cards typed in by hand, or sent to a cloud',
     line: 'Reads PAN and Aadhaar card images with the Moondream vision model running locally behind a FastAPI service, and returns the fields as JSON. The card number gets a format check, and the image goes to a model server on the same machine, not a cloud API.',
     stack: ['FastAPI', 'Moondream', 'Pydantic'],
     links: [{ label: 'Source', href: 'https://github.com/abhinay-hat/DocuMind' }],
@@ -360,8 +370,8 @@ export const ROLES = [
 export const NOW_DATE = '2026-12'
 export const NOW = [
   'Supporting the Delta Analytics rebuild: a new web app, API and crawlers.',
-  'Starting my own models on Hugging Face: small open models, fine-tuned and quantized, each with an honest eval and a full model card.',
-  'Writing an agent harness in plain Python with no framework, to learn what the ones I use are doing.',
+  'Training small open models for phones and laptops, fine-tuned and quantized, to publish on Hugging Face with an eval and a model card.',
+  'Writing an agent harness in plain Python with no framework, so every step an agent takes is code I can read and test.',
 ]
 
 export const EMAIL = 'abhinaypadidam97@gmail.com'

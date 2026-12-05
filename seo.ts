@@ -61,8 +61,8 @@ const PAGES: Record<string, Meta> = {
     graph: [{ '@type': 'ItemList', '@id': `${SITE}/backstage#clients`, name: 'Brands I build for', itemListElement: CLIENTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: c.name, ...(c.site ? { url: `https://${c.site}` } : {}) } })) }] },
   about: { path: '/about', type: 'ProfilePage', title: `About ${NAME}: Product AI Engineer, Hyderabad`,
     desc: `${NAME}, Product AI Engineer in Hyderabad: ${ROLES.map(r => r.org.split(',')[0]).join(', ')}. Where he works, what he built there, and what he is working on now.` },
-  notes: { path: '/notes', type: 'CollectionPage', title: `Field notes: building AI systems, by ${NAME}`,
-    desc: `Field notes by ${NAME}: what worked, what broke and what was measured while building real AI systems, from spreadsheet Q&A to speech and agents.` },
+  notes: { path: '/notes', type: 'CollectionPage', title: `Figures: AI systems for real problems, by ${NAME}`,
+    desc: `Figures by ${NAME}: one real problem per post, the AI system built to solve it, and what was measured, from spreadsheet Q&A to speech and agents.` },
   build: { path: '/build', type: 'ContactPage', title: `Let's build with ${NAME}: hire, consult, freelance`,
     desc: `Work with ${NAME}: full-time on your team, a few hours a week as an AI advisor, or a fixed freelance project. How it starts and how to reach him.`,
     graph: [{ '@type': 'FAQPage', '@id': `${SITE}/build#faq`, mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
@@ -73,12 +73,13 @@ const posting = (n: Note) => ({
   author: { '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, url: `${SITE}/about` }, image: OG.src,
   mainEntityOfPage: `${SITE}/notes/${n.slug}`, isPartOf: { '@id': `${SITE}/notes#blog` },
 })
-const blog = (list: Note[]) => ({ '@type': 'Blog', '@id': `${SITE}/notes#blog`, name: 'Field notes', url: `${SITE}/notes`, author: { '@id': `${SITE}/#person` }, blogPost: list.map(n => ({ '@id': `${SITE}/notes/${n.slug}#post` })) })
+const blog = (list: Note[]) => ({ '@type': 'Blog', '@id': `${SITE}/notes#blog`, name: 'Figures', url: `${SITE}/notes`, author: { '@id': `${SITE}/#person` }, blogPost: list.map(n => ({ '@id': `${SITE}/notes/${n.slug}#post` })) })
 const noteMeta = (n: Note): Meta => ({ path: `/notes/${n.slug}`, type: 'WebPage', title: fit(n.title, 65), desc: fit(n.summary, 158), graph: [posting(n), blog([n])], published: n.date })
 function notePage(html: string, n: Note) {
   let h = withHead(html, noteMeta(n))
   h = fill(h, 'n-title', esc(n.title))
   h = fill(h, 'n-lead', esc(n.summary))
+  h = fill(h, 'n-fig', n.fig)
   h = fill(h, 'n-meta', `<time datetime="${n.date}">${day(n.date)}</time> · ${minutes(n)}${n.tags.length ? ' · ' + n.tags.map(esc).join(', ') : ''}${n.draft ? ' · <b>Draft, not on the live site</b>' : ''}`)
   return fill(h, 'n-body', n.html)
 }
@@ -107,7 +108,7 @@ function head(m: Meta) {
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${m.published ? 'article' : m.type === 'ProfilePage' ? 'profile' : 'website'}">${m.published ? `
 <meta property="article:published_time" content="${m.published}T00:00:00+05:30">\n<meta property="article:author" content="${SITE}/about">` : ''}
-<link rel="alternate" type="application/rss+xml" title="Field notes, by ${NAME}" href="${SITE}/notes/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Figures, by ${NAME}" href="${SITE}/notes/feed.xml">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:title" content="${esc(m.title)}">
 <meta property="og:description" content="${esc(m.desc)}">
@@ -167,6 +168,7 @@ function projectPage(html: string, p: Project) {
   h = fill(h, 'title', esc(p.name))
   h = fill(h, 'kind', esc(`${p.kind}, ${p.year}. ${status}.`))
   h = fill(h, 'claim', esc(m ? m[1] : p.line))
+  h = fill(h, 'problem', 'The problem: ' + esc(p.problem) + '.')
   h = fill(h, 'rest', esc(m ? m[2] : ''))
   h = fill(h, 'does', p.does.map(d => `<li>${esc(d)}</li>`).join(''))
   h = fill(h, 'stack', p.stack.map(s => `<li>${esc(s)}</li>`).join(''))

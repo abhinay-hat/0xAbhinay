@@ -26,17 +26,17 @@ export const bandItems = () => PROJECTS.map(p => `
     <span class="no">${p.no}</span>
     <span class="nm" data-vt="${p.id}">${esc(p.name)}</span>
     <span class="meta"><b>${esc(p.kind)}</b> ${p.year} · ${STATUS[p.status] || esc(p.status)}</span>
-    <span class="more"><span class="ln">${esc(firstSentence(p.line))}</span></span>
+    <span class="more"><span class="ln">${esc(p.problem)}. ${esc(firstSentence(p.line))}</span></span>
     <img class="plate" src="${p.art?.src || p.plate.src}" alt="" aria-hidden="true" loading="lazy">
   </a></li>`).join('');
 
-/* home: each kind of system I build, with the work that shows it */
+/* home: the problem first, then the system that solves it */
 const pNamed = n => PROJECTS.find(p => p.name === n);
-const SYSTEMS = [['Spreadsheets', 'plumb'], ['Speech and video', 'Voice-Dub'], ['Documents', 'DocuMind'], ['Coding agents', 'maestro']];
+const SYSTEMS = ['plumb', 'Voice-Dub', 'DocuMind', 'maestro'];
 export const systemRows = () => {
-  const rows = SYSTEMS.map(([what, name]) => { const p = pNamed(name); return [what, p.name, firstSentence(p.line), projectUrl(p.id), p.id]; });
+  const rows = SYSTEMS.map(name => { const p = pNamed(name); return [p.problem, p.name, firstSentence(p.line), projectUrl(p.id), p.id]; });
   const d = CLIENTS.find(c => c.name === 'Delta Analytics');
-  rows.push(['Marketplace data', d.name, firstSentence(d.did), '/backstage', 'ink']);
+  rows.push(['Brand data scattered across 12 marketplaces', d.name, firstSentence(d.did), '/backstage', 'ink']);
   return rows.map(([what, name, line, href, c]) => `<li><a href="${href}" data-c="${c}"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i>${esc(line)}</span></a></li>`).join('');
 };
 export const brandLine = () => CLIENTS.map(c => `<li>${esc(c.name)}</li>`).join('');

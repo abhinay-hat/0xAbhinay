@@ -1,4 +1,4 @@
-/* Field notes: notes/<slug>.md, a front matter block, then Markdown.
+/* Figures (the blog): notes/<slug>.md, a front matter block, then Markdown.
    ---
    title: plumb won't write a number it can't find
    date: 2026-12-05
@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { marked } from 'marked'
 
-export type Note = { slug: string; title: string; date: string; summary: string; tags: string[]; draft: boolean; html: string; words: number }
+export type Note = { slug: string; title: string; date: string; summary: string; tags: string[]; draft: boolean; html: string; words: number; fig: string }
 
 const DIR = resolve(import.meta.dirname, 'notes')
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
@@ -28,9 +28,11 @@ export function loadNotes(withDrafts: boolean): Note[] {
     return {
       slug: f.replace(/\.md$/, ''), title: meta.title, date: meta.date, summary: meta.summary,
       tags: (meta.tags || '').split(',').map(t => t.trim()).filter(Boolean), draft: meta.draft === 'true',
-      html: marked.parse(m[2], { async: false }), words: m[2].split(/\s+/).filter(Boolean).length,
+      html: marked.parse(m[2], { async: false }), words: m[2].split(/\s+/).filter(Boolean).length, fig: '',
     }
-  }).filter(n => withDrafts || !n.draft).sort((a, b) => b.date.localeCompare(a.date))
+  }).filter(n => withDrafts || !n.draft).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))
+    /* numbered like the figures in a patent: the oldest is FIG. 01 */
+    .map((n, i, all) => ({ ...n, fig: 'FIG. ' + String(all.length - i).padStart(2, '0') }))
 }
 
 export const day = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -38,7 +40,7 @@ export const minutes = (n: Note) => `${Math.max(1, Math.round(n.words / 220))} m
 
 /* one row in a list of notes (the /notes page and the home page) */
 export const noteRow = (n: Note) => `<li><a href="/notes/${n.slug}">
-  <time datetime="${n.date}">${day(n.date)}</time>
+  <time datetime="${n.date}"><em>${n.fig}</em>${day(n.date)}</time>
   <b class="d">${esc(n.title)}</b>
   <span>${esc(n.summary)}</span>
   <i>${minutes(n)}${n.draft ? ' · Draft' : ''}</i>
@@ -46,7 +48,7 @@ export const noteRow = (n: Note) => `<li><a href="/notes/${n.slug}">
 
 export const noteList = (notes: Note[]) => notes.length
   ? notes.map(noteRow).join('')
-  : '<li class="empty"><b class="d">The first note is on the bench.</b><span>Notes from building real systems: what worked, what broke, and what I measured. Follow the feed to get it when it lands.</span></li>'
+  : '<li class="empty"><b class="d">FIG. 01 is on the drawing board.</b><span>Each figure is one real problem, the system I built for it, and what I measured. Follow the feed to get it when it lands.</span></li>'
 
 export function feed(notes: Note[], site: string, name: string) {
   const items = notes.map(n => `    <item>
@@ -59,10 +61,10 @@ export function feed(notes: Note[], site: string, name: string) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Field notes, by ${name}</title>
+    <title>Figures, by ${name}</title>
     <link>${site}/notes</link>
     <atom:link href="${site}/notes/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Notes from building real AI systems: what worked, what broke, and what I measured.</description>
+    <description>One real problem per figure: the system built for it, and what was measured.</description>
     <language>en-IN</language>
 ${items}
   </channel>

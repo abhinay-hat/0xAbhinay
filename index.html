@@ -33,7 +33,7 @@ html body{min-height:100svh;background:none}
 .sys li{border-top:3px solid var(--ink)}
 .sys li:last-child{border-bottom:3px solid var(--ink)}
 .sys a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:baseline;gap:6px clamp(20px,4vw,64px);padding:.55em var(--pad-x) .65em;margin:0 calc(-1 * var(--pad-x));text-decoration:none;color:var(--ink);transition:background-color .25s var(--out),color .25s var(--out)}
-.sys b{font-size:clamp(2.2rem,min(5.4vw,9vh),5.6rem);line-height:.9;font-weight:900}
+.sys b{font-size:clamp(1.9rem,min(3.6vw,7vh),3.9rem);line-height:.92;font-weight:900;text-wrap:balance}
 .sys span{font-size:clamp(18px,1.45vw,22px);line-height:1.35;max-width:52ch}
 .sys i{display:block;font-style:normal;font-family:var(--disp);font-weight:800;font-size:1.2em;margin-bottom:.15em}
 .sys a:focus-visible{background:var(--bg);color:var(--fg);outline:0}
@@ -76,7 +76,7 @@ html body{min-height:100svh;background:none}
     <li><a href="/work">Work</a></li>
     <li><a href="/lab">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
-    <li><a href="/notes">Notes</a></li>
+    <li><a href="/notes">Figures</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="/build">Let's build</a></li>
   </ul></nav>
@@ -99,7 +99,7 @@ html body{min-height:100svh;background:none}
 </section>
 
 <section class="hs hs-sys" data-c="paper" aria-labelledby="h-sys">
-  <div class="hs-head"><h2 class="d" id="h-sys">What I build</h2><p class="sub">Systems that run a real process end to end. Each one shows its evidence, and says when the data cannot answer.</p></div>
+  <div class="hs-head"><h2 class="d" id="h-sys">Problems I solve</h2><p class="sub">Each one a real problem, and a system that solves it end to end. Every system shows its evidence, and says when the data cannot answer.</p></div>
   <ol class="sys" id="systems"></ol>
   <p class="more"><a href="/work">All eight projects</a></p>
 </section>
@@ -111,7 +111,7 @@ html body{min-height:100svh;background:none}
 </section>
 
 <section class="hs hs-lab" data-c="bone" aria-labelledby="h-lab">
-  <div class="hs-head"><h2 class="d" id="h-lab">From the Lab</h2><p class="sub">Small tools, my own startup, and my own models, each with an honest eval.</p></div>
+  <div class="hs-head"><h2 class="d" id="h-lab">From the Lab</h2><p class="sub">My own startup, the tools I run every day, and a model I trained and measured.</p></div>
   <div class="labx" id="lab-x"></div>
   <figure class="labq"><figcaption>My own model: FunctionGemma 270M, fine-tuned and quantized</figcaption><blockquote id="lab-q"></blockquote></figure>
   <p class="more"><a href="/lab">See the Lab</a></p>
@@ -124,9 +124,9 @@ html body{min-height:100svh;background:none}
 </section>
 
 <section class="hs hs-notes" data-c="bone" aria-labelledby="h-notes">
-  <div class="hs-head"><h2 class="d" id="h-notes">Field notes</h2><p class="sub">Notes from building real systems: what worked, what broke, and what I measured.</p></div>
+  <div class="hs-head"><h2 class="d" id="h-notes">Figures</h2><p class="sub">One real problem per figure: the system I built for it, and what I measured.</p></div>
   <ol class="fn-list" id="home-notes"></ol>
-  <p class="more"><a href="/notes">All field notes</a></p>
+  <p class="more"><a href="/notes">All figures</a></p>
 </section>
 
 <section class="hs hs-go" data-c="plumb" aria-labelledby="h-go">

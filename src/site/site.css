@@ -69,6 +69,7 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 .screen{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;
   display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px);
   padding:clamp(76px,11vh,104px) var(--pad-x) clamp(48px,8vh,80px);background:var(--bg);color:var(--fg)}
+.prob{font-family:var(--disp);font-weight:800;font-size:clamp(19px,1.7vw,26px);line-height:1.15;max-width:40ch;margin-bottom:.5em}
 .claim{font-size:clamp(2.8rem,min(8vw,13vh),10rem);max-width:15ch;text-wrap:balance}
 .claim.long{font-size:clamp(2.3rem,min(5.6vw,9.5vh),7rem);max-width:20ch}
 .sub{font-size:clamp(19px,1.6vw,24px);max-width:44ch;line-height:1.35;text-wrap:pretty}

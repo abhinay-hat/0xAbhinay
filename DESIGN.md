@@ -45,10 +45,14 @@ Always the full name, Abhinay Reddy Padidam, in visible text, titles and the sha
 ## Drawings on colour
 On neutral fields (bone, paper, ink) a drawing dissolves into the page. On a coloured field it never takes the colour: it sits on its own paper card with an ink border (`site.css`, `--pcard`). Every drawing has its own space in the layout: project covers, Lab and Backstage rows put it in a column of its own, never behind text.
 
-## Home page
-The wall (name, the eight projects, the drawing tour) stays the first screen. Below it, one section per page of the site, each in its own field: What I build (kind of system → the project that shows it; pointing at a row floods it in that project's colour), Backstage (every brand as one run of names), From the Lab (EarlyPlot and the FunctionGemma result), Now, Field notes (latest three; the section is left out until a note is published), and a Let's build band in Klein blue. All of it is written into the HTML at build from data.ts.
+## Voice: a problem solver, not a learner
+Lead with the problem, then the system that solves it. Every project has a `problem` line in data.ts (home, Work and the project page show it). Avoid "to learn", "experiments", "small tools": say what each thing fixes.
 
-## Field notes
+## Home page
+The wall (name, the eight projects, the drawing tour) stays the first screen. Below it, one section per page of the site, each in its own field: Problems I solve (the problem in big type → the system that solves it; pointing at a row floods it in that project's colour), Backstage (every brand as one run of names), From the Lab (EarlyPlot and the FunctionGemma result), Now, Figures (latest three; the section is left out until one is published), and a Let's build band in Klein blue. All of it is written into the HTML at build from data.ts.
+
+## Figures (the blog)
+Named and numbered like patent drawings (FIG. 01 is the oldest), and figures as in numbers: each post is one real problem, the system built for it, and what was measured. "Field notes" was dropped because at least six AI-engineer blogs already use it. URLs stay /notes.
 `notes/<slug>.md` with front matter (title, date, summary, tags, draft). `fieldnotes.ts` renders them; `seo.ts` builds `/notes`, `/notes/<slug>`, `/notes/feed.xml` (RSS), BlogPosting and Blog JSON-LD, and adds posts to the sitemap. `draft: true` notes show only in dev (marked Draft) and are never built. The module is not called notes.ts because Vite's dev server would serve it at /notes.
 
 ## Phone menu
