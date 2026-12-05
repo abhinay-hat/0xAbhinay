@@ -6,6 +6,25 @@ export const $ = (s, r = document) => r.querySelector(s);
 export { esc, STATUS } from './views.js';
 import { pid } from './views.js';
 
+/* phone menu: on small screens the nav keeps AP and Let's build, and the other links open in a
+   native popover (Escape and a tap outside close it). Without popover support the full row stays. */
+const navList = document.querySelector('.nav ul');
+if (navList && 'popover' in HTMLElement.prototype && !document.getElementById('menu')) {
+  const open = document.createElement('button');
+  open.type = 'button'; open.className = 'menu-b'; open.textContent = 'Menu';
+  open.setAttribute('popovertarget', 'menu');
+  const menu = document.createElement('nav');
+  menu.id = 'menu'; menu.className = 'menu'; menu.popover = 'auto'; menu.dataset.c = 'ink';
+  menu.setAttribute('aria-label', 'Site menu');
+  const close = document.createElement('button');
+  close.type = 'button'; close.className = 'menu-b menu-x'; close.textContent = 'Close';
+  close.setAttribute('popovertarget', 'menu'); close.setAttribute('popovertargetaction', 'hide');
+  menu.append(close, navList.cloneNode(true));
+  navList.parentElement.append(open);
+  document.body.append(menu);
+  document.documentElement.classList.add('has-menu');
+}
+
 /* build stamp: which commit this page was built from */
 const stamp = document.getElementById('build');
 if (stamp) stamp.textContent = `${__COMMIT__}, ${__BUILT__}`; // eslint-disable-line no-undef
@@ -29,9 +48,9 @@ export function reveal(root = document) {
 }
 
 /* nav takes the colour of whichever screen sits under it */
-export function navFollowsScreens() {
+export function navFollowsScreens(sel = '.screen[data-c]') {
   const nav = $('.nav');
-  const screens = [...document.querySelectorAll('.screen[data-c]')];
+  const screens = [...document.querySelectorAll(sel)];
   if (!nav || !screens.length) return;
   const o = new IntersectionObserver(es => {
     for (const e of es) if (e.isIntersecting) nav.dataset.c = e.target.dataset.c;

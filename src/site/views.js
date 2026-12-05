@@ -30,6 +30,18 @@ export const bandItems = () => PROJECTS.map(p => `
     <img class="plate" src="${p.art?.src || p.plate.src}" alt="" aria-hidden="true" loading="lazy">
   </a></li>`).join('');
 
+/* home: each kind of system I build, with the work that shows it */
+const pNamed = n => PROJECTS.find(p => p.name === n);
+const SYSTEMS = [['Spreadsheets', 'plumb'], ['Speech and video', 'Voice-Dub'], ['Documents', 'DocuMind'], ['Coding agents', 'maestro']];
+export const systemRows = () => {
+  const rows = SYSTEMS.map(([what, name]) => { const p = pNamed(name); return [what, p.name, firstSentence(p.line), projectUrl(p.id), p.id]; });
+  const d = CLIENTS.find(c => c.name === 'Delta Analytics');
+  rows.push(['Marketplace data', d.name, firstSentence(d.did), '/backstage', 'ink']);
+  return rows.map(([what, name, line, href, c]) => `<li><a href="${href}" data-c="${c}"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i>${esc(line)}</span></a></li>`).join('');
+};
+export const brandLine = () => CLIENTS.map(c => `<li>${esc(c.name)}</li>`).join('');
+export const labHome = () => { const x = EXPERIMENTS[0]; return `<img class="plate" src="${esc(x.art)}" alt="" aria-hidden="true" loading="lazy"><div><p class="k">${esc(x.kind)}, ${x.year}</p><b class="d">${esc(x.name)}</b><p>${esc(firstSentence(x.line))}</p></div>`; };
+
 /* backstage */
 const direct = () => CLIENTS.filter(c => !c.via), via = () => CLIENTS.filter(c => c.via);
 export const clientCount = () => `${CLIENTS.length} brands so far: ${direct().length} directly, ${via().length} through Ditto Studio.`;

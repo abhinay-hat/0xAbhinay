@@ -45,6 +45,15 @@ Always the full name, Abhinay Reddy Padidam, in visible text, titles and the sha
 ## Drawings on colour
 On neutral fields (bone, paper, ink) a drawing dissolves into the page. On a coloured field it never takes the colour: it sits on its own paper card with an ink border (`site.css`, `--pcard`). Every drawing has its own space in the layout: project covers, Lab and Backstage rows put it in a column of its own, never behind text.
 
+## Home page
+The wall (name, the eight projects, the drawing tour) stays the first screen. Below it, one section per page of the site, each in its own field: What I build (kind of system → the project that shows it; pointing at a row floods it in that project's colour), Backstage (every brand as one run of names), From the Lab (EarlyPlot and the FunctionGemma result), Now, Field notes (latest three; the section is left out until a note is published), and a Let's build band in Klein blue. All of it is written into the HTML at build from data.ts.
+
+## Field notes
+`notes/<slug>.md` with front matter (title, date, summary, tags, draft). `fieldnotes.ts` renders them; `seo.ts` builds `/notes`, `/notes/<slug>`, `/notes/feed.xml` (RSS), BlogPosting and Blog JSON-LD, and adds posts to the sitemap. `draft: true` notes show only in dev (marked Draft) and are never built. The module is not called notes.ts because Vite's dev server would serve it at /notes.
+
+## Phone menu
+Below 700px the nav keeps AP, Menu and Let's build; Menu opens the full list in a native popover (Escape and a tap outside close it). Built in site.js from the page's own nav, so crawlers still read the links.
+
 ## Let's build page
 `/build` (build.html) is the one place to work with him: three ways in, how it starts, what is behind it (counted from data.ts), the FAQ, and how to reach him. Nav, home, the About wall and every footer link there.
 

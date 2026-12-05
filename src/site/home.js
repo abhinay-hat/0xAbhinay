@@ -1,11 +1,12 @@
 import { PROJECTS, byId } from '../data.ts';
-import { $, reveal, floodTo, wall } from './site.js';
+import { $, reveal, floodTo, wall, navFollowsScreens } from './site.js';
 import { stackItems } from './views.js';
 
 const stack = $('#stack'), plate = $('.hplate'), readout = $('#readout');
 
 stack.innerHTML = stackItems();
 reveal();
+navFollowsScreens('.home, .hs[data-c]');
 requestAnimationFrame(() => document.querySelectorAll('.home .rv').forEach(el => el.classList.add('on')));
 
 wall({

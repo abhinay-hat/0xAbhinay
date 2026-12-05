@@ -4,7 +4,7 @@
 
 ## The site
 
-Pages: home, work, one page per project (https://www.iamabhinay.com/project/<id>), lab, backstage (clients), about (roles, now), build (work with me: hire, advise or a project, FAQ). Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
+Pages: home, work, one page per project (https://www.iamabhinay.com/project/<id>), lab, backstage (clients), about (roles, now), build (work with me: hire, advise or a project, FAQ), notes (Field notes: his writing on building AI systems, feed at https://www.iamabhinay.com/notes/feed.xml). Each project has its own colour, its plate (a patent or archive drawing it descends from), and a system diagram you can step through.
 
 ## Work
 

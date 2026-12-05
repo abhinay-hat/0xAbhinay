@@ -7,6 +7,7 @@ import type { Plugin } from 'vite'
 import { PROJECTS, CLIENTS, EXPERIMENTS, ROLES, FAQ, LINKS, EMAIL, type Project } from './src/data.ts'
 // @ts-expect-error plain JS module shared with the page scripts
 import * as V from './src/site/views.js'
+import { loadNotes, noteList, feed, day, minutes, type Note } from './fieldnotes.ts'
 
 const SITE = 'https://www.iamabhinay.com'
 const NAME = 'Abhinay Reddy Padidam'
@@ -14,7 +15,11 @@ export const TAGLINE = 'I build systems that do the work, and show it.'
 const BUILT = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
 const OG = { src: `${SITE}/og.png`, alt: `${NAME}, Product AI Engineer in Hyderabad. ${TAGLINE}` }
 
-type Meta = { path: string; title: string; desc: string; type: string; graph?: object[] }
+type Meta = { path: string; title: string; desc: string; type: string; graph?: object[]; published?: string }
+
+/* drafts show while developing, never in the built site */
+let isBuild = false
+const notes = () => loadNotes(!isBuild)
 
 const person = {
   '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, alternateName: ['Abhinay Padidam', 'Abhinay Reddy', 'Padidam Abhinay'], givenName: 'Abhinay', familyName: 'Padidam', url: SITE, jobTitle: 'Product AI Engineer',
@@ -56,9 +61,31 @@ const PAGES: Record<string, Meta> = {
     graph: [{ '@type': 'ItemList', '@id': `${SITE}/backstage#clients`, name: 'Brands I build for', itemListElement: CLIENTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: c.name, ...(c.site ? { url: `https://${c.site}` } : {}) } })) }] },
   about: { path: '/about', type: 'ProfilePage', title: `About ${NAME}: Product AI Engineer, Hyderabad`,
     desc: `${NAME}, Product AI Engineer in Hyderabad: ${ROLES.map(r => r.org.split(',')[0]).join(', ')}. Where he works, what he built there, and what he is working on now.` },
+  notes: { path: '/notes', type: 'CollectionPage', title: `Field notes: building AI systems, by ${NAME}`,
+    desc: `Field notes by ${NAME}: what worked, what broke and what was measured while building real AI systems, from spreadsheet Q&A to speech and agents.` },
   build: { path: '/build', type: 'ContactPage', title: `Let's build with ${NAME}: hire, consult, freelance`,
     desc: `Work with ${NAME}: full-time on your team, a few hours a week as an AI advisor, or a fixed freelance project. How it starts and how to reach him.`,
     graph: [{ '@type': 'FAQPage', '@id': `${SITE}/build#faq`, mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
+}
+const posting = (n: Note) => ({
+  '@type': 'BlogPosting', '@id': `${SITE}/notes/${n.slug}#post`, headline: n.title, description: n.summary, url: `${SITE}/notes/${n.slug}`,
+  datePublished: `${n.date}T00:00:00+05:30`, dateModified: `${n.date}T00:00:00+05:30`, wordCount: n.words, keywords: n.tags.join(', '), inLanguage: 'en',
+  author: { '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, url: `${SITE}/about` }, image: OG.src,
+  mainEntityOfPage: `${SITE}/notes/${n.slug}`, isPartOf: { '@id': `${SITE}/notes#blog` },
+})
+const blog = (list: Note[]) => ({ '@type': 'Blog', '@id': `${SITE}/notes#blog`, name: 'Field notes', url: `${SITE}/notes`, author: { '@id': `${SITE}/#person` }, blogPost: list.map(n => ({ '@id': `${SITE}/notes/${n.slug}#post` })) })
+const noteMeta = (n: Note): Meta => ({ path: `/notes/${n.slug}`, type: 'WebPage', title: fit(n.title, 65), desc: fit(n.summary, 158), graph: [posting(n), blog([n])], published: n.date })
+function notePage(html: string, n: Note) {
+  let h = withHead(html, noteMeta(n))
+  h = fill(h, 'n-title', esc(n.title))
+  h = fill(h, 'n-lead', esc(n.summary))
+  h = fill(h, 'n-meta', `<time datetime="${n.date}">${day(n.date)}</time> · ${minutes(n)}${n.tags.length ? ' · ' + n.tags.map(esc).join(', ') : ''}${n.draft ? ' · <b>Draft, not on the live site</b>' : ''}`)
+  return fill(h, 'n-body', n.html)
+}
+/* home: the latest notes, or nothing at all until the first one is out */
+const homeNotes = (html: string) => {
+  const list = notes().slice(0, 3)
+  return list.length ? fill(html, 'home-notes', noteList(list)) : html.replace(/\n?\s*<section class="hs hs-notes"[\s\S]*?<\/section>/, '')
 }
 const projectMeta = (p: Project): Meta => ({
   path: `/project/${p.id}`, type: 'WebPage', title: fit(`${p.name}: ${p.kind}, by ${NAME}`, 65),
@@ -78,7 +105,9 @@ function head(m: Meta) {
 <meta name="author" content="${NAME}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="${m.type === 'ProfilePage' ? 'profile' : 'website'}">
+<meta property="og:type" content="${m.published ? 'article' : m.type === 'ProfilePage' ? 'profile' : 'website'}">${m.published ? `
+<meta property="article:published_time" content="${m.published}T00:00:00+05:30">\n<meta property="article:author" content="${SITE}/about">` : ''}
+<link rel="alternate" type="application/rss+xml" title="Field notes, by ${NAME}" href="${SITE}/notes/feed.xml">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:title" content="${esc(m.title)}">
 <meta property="og:description" content="${esc(m.desc)}">
@@ -97,7 +126,8 @@ function head(m: Meta) {
 function withHead(html: string, m: Meta) {
   const clean = html
     .replace(/<title>[\s\S]*?<\/title>\n?/, '')
-    .replace(/<meta (name|property)="(description|og:[^"]+|twitter:[^"]+|author|robots)"[^>]*>\n?/g, '')
+    .replace(/<meta (name|property)="(description|og:[^"]+|twitter:[^"]+|article:[^"]+|author|robots)"[^>]*>\n?/g, '')
+    .replace(/<link rel="alternate" type="application\/rss\+xml"[^>]*>\n?/g, '')
     .replace(/<link rel="canonical"[^>]*>\n?/g, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
   return clean.replace(/(<meta name="viewport"[^>]*>)/, `$1\n${head(m)}`)
@@ -116,7 +146,9 @@ const decor = (html: string) => html.replace(/<img\b(?![^>]*aria-hidden)([^>]*\b
 
 function prerender(key: string, html: string) {
   switch (key) {
-    case 'index': return fill(html, 'stack', V.stackItems())
+    case 'index': return homeNotes([['stack', V.stackItems()], ['systems', V.systemRows()], ['brands', V.brandLine()], ['brands-n', esc(V.clientCount())], ['lab-x', V.labHome()], ['lab-q', V.modelFinding()], ['now-h', V.nowItems()], ['now-h-date', esc('As of ' + V.asOf)]]
+      .reduce((h, [id, s]) => fill(h, id, s), html))
+    case 'notes': return fill(html, 'fn-list', noteList(notes()))
     case 'work': return fill(fill(html, 'bands', V.bandItems()), 'count', esc(V.workCount()))
     case 'lab': return [['ex', V.experimentItems()], ['on', V.onTopItems()], ['m-line', V.modelLine()], ['m-find', V.modelFinding()], ['qt', V.quantTable()], ['next', V.nextItems()]]
       .reduce((h, [id, s]) => fill(h, id, s), html)
@@ -145,7 +177,10 @@ function projectPage(html: string, p: Project) {
 export function seo(): Plugin {
   return {
     name: 'seo',
+    configResolved(c) { isBuild = c.command === 'build' },
     configureServer(server) {
+      // dev: /notes/<slug> is served by note.html, filled in below from the URL
+      server.middlewares.use((req, _res, next) => { if (/^\/notes\/[\w-]+\/?$/.test(req.url || '')) req.url = '/note.html'; next() })
       // dev: /project/<id> is served by project.html, like the static pages in production
       server.middlewares.use((req, _res, next) => { if (/^\/project\/[\w-]+\/?$/.test(req.url || '')) req.url = '/project.html'; next() })
     },
@@ -153,9 +188,14 @@ export function seo(): Plugin {
       order: 'post',
       handler(html, ctx) {
         const key = ctx.filename.split('/').pop()!.replace(/\.html$/, '')
-        const m = key === 'project' ? projectMeta(PROJECTS[0]) : PAGES[key]
+        if (key === 'note') {
+          const slug = (ctx.originalUrl || '').match(/^\/notes\/([\w-]+)/)?.[1]
+          const n = notes().find(x => x.slug === slug)
+          return n ? footer(decor(notePage(html, n))) : footer(html)
+        }
+        const m = key === 'project' ? projectMeta(PROJECTS[0]) : key === 'notes' ? { ...PAGES.notes, graph: [blog(notes())] } : PAGES[key]
         const out = decor(prerender(key, m ? withHead(html, m) : html))
-        return ['index', 'work', 'lab', 'backstage', 'project', 'about'].includes(key) ? footer(out) : out
+        return ['index', 'work', 'lab', 'backstage', 'project', 'about', 'notes'].includes(key) ? footer(out) : out
       },
     },
     generateBundle: { order: 'post', handler(_, bundle) {
@@ -164,7 +204,13 @@ export function seo(): Plugin {
         const src = String(tpl.source)
         for (const p of PROJECTS) this.emitFile({ type: 'asset', fileName: `project/${p.id}.html`, source: decor(projectPage(src, p)) })
       }
-      const urls = [...Object.values(PAGES).map(m => m.path), ...PROJECTS.map(p => `/project/${p.id}`)]
+      const note = bundle['note.html'], published = notes()
+      if (note && note.type === 'asset') {
+        for (const n of published) this.emitFile({ type: 'asset', fileName: `notes/${n.slug}.html`, source: decor(notePage(String(note.source), n)) })
+        delete bundle['note.html'] // only a template
+      }
+      this.emitFile({ type: 'asset', fileName: 'notes/feed.xml', source: feed(published, SITE, NAME) })
+      const urls = [...Object.values(PAGES).map(m => m.path), ...PROJECTS.map(p => `/project/${p.id}`), ...published.map(n => `/notes/${n.slug}`)]
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${BUILT}</lastmod></url>`).join('\n')}
