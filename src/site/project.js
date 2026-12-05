@@ -115,7 +115,8 @@ function draw() {
   const X = id => pad + N[id][key][0] * cw, Y = id => top + N[id][key][1] * chh;
   const maxX = Math.max(...ids.map(X)) + bw + pad, maxY = Math.max(...ids.map(Y)) + bh + pad;
   svg.setAttribute('viewBox', `0 0 ${maxX} ${maxY}`);
-  svg.style.minWidth = vert ? `${Math.round(maxX * 0.8)}px` : '';
+  /* phone layouts are at most two columns: they fit a phone, and only the widest pans a little */
+  svg.style.minWidth = vert ? `${Math.round(Math.min(maxX * 0.8, 400))}px` : '';
   svg.style.aspectRatio = `${maxX} / ${maxY}`;
 
   const defs = el('defs', {}, svg);

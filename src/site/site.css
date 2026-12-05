@@ -51,6 +51,8 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 @media (hover:hover) and (pointer:fine){
   .nav ul a:hover{background:var(--fg);color:var(--bg)}
 }
+/* once the page moves, the nav gets its screen's colour behind it so text never runs under it */
+.nav.solid{background:var(--bg);transition:color .3s var(--out),background-color .3s var(--out)}
 @media (max-width:480px){.nav ul a{padding:5px 6px 6px}.nav{font-size:19px}}
 
 /* screens: one idea each */
@@ -102,15 +104,22 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 /* THE WALL: home and about share it (src/site/site.js wall()) */
 .floods{position:fixed;inset:0;z-index:-2;pointer-events:none}
 .floods div{position:absolute;inset:0;background:var(--bg)}
-.hplate{position:fixed;z-index:-1;right:var(--pad-x);top:50%;translate:0 -46%;height:min(64vh,680px);width:auto;max-width:36vw;object-fit:contain;
-  pointer-events:none;opacity:0;clip-path:inset(0 0 100% 0)}
-.hplate.on{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--out),opacity .2s linear}
-.home{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;
+/* the drawing gets its own cell, so it never sits on the words: beside them on wide screens, under them on narrow ones */
+.home{position:relative;min-height:100svh;display:grid;--plate-w:min(34vw,calc(min(62vh,660px) * .8));
+  grid-template-columns:minmax(0,1fr) var(--plate-w);grid-template-rows:auto 1fr auto;grid-template-areas:"who who" "stack stage" "foot foot";
+  column-gap:clamp(24px,4vw,72px);row-gap:clamp(16px,3vh,36px);
   padding:clamp(64px,10vh,96px) var(--pad-x) clamp(20px,4vh,40px);color:var(--fg);transition:color .3s var(--out)}
+.home>.who{grid-area:who}
+.home>nav{grid-area:stack;align-self:center;min-width:0}
+.home>.foot{grid-area:foot}
+.stage{grid-area:stage;align-self:center;position:relative;height:100%;max-height:min(62vh,660px);min-height:200px;pointer-events:none}
+.hplate{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;
+  opacity:0;clip-path:inset(0 0 100% 0)}
+.hplate.on{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--out),opacity .2s linear}
 .who{font-size:clamp(2.2rem,min(4.8vw,8vh),5.2rem);font-weight:900;line-height:.92}
 .who span{display:block;font-family:var(--text);font-weight:600;font-size:clamp(20px,1.8vw,26px);line-height:1.3;margin-top:.6rem}
-.stack{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em}
-.stack li{font-size:clamp(2.8rem,min(8.8vw,13.4vh),10.5rem)}
+.stack{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em;container-type:inline-size}
+.stack li{font-size:clamp(2.4rem,min(10.6cqi,10.5vh),10.5rem)}
 .stack a{text-decoration:none;display:inline-block;padding:0 .06em;transition:color .25s var(--out),-webkit-text-stroke-color .25s}
 .stack sup{font-family:var(--disp);font-size:max(18px,.2em);font-weight:800;vertical-align:top;margin-left:.15em;position:relative;top:.55em;letter-spacing:0}
 .stack a:focus-visible{outline-offset:2px}
@@ -125,11 +134,15 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 .all{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1;text-decoration:none;border:3px solid currentColor;padding:.3em .6em .36em;white-space:nowrap}
 .all:focus-visible{background:var(--fg);color:var(--bg)}
 @media (hover:hover) and (pointer:fine){.all:hover{background:var(--fg);color:var(--bg)}}
+@media (max-width:900px){
+  .home{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"who" "stack" "stage" "foot"}
+  .stage{align-self:stretch;height:auto;min-height:min(26svh,300px);margin-top:12px}
+  .hplate{object-position:center}
+  .stack li{font-size:clamp(2.4rem,min(12.5cqi,8svh),6rem)}
+}
 @media (max-width:700px){
   .foot{grid-template-columns:minmax(0,1fr)}
   .all{justify-self:start}
-  .hplate{right:auto;left:50%;top:auto;bottom:clamp(150px,19svh,190px);translate:-50% 0;height:min(24svh,240px);max-width:86vw;opacity:0}
-  .hplate.on{opacity:.55}
 }
 @media (hover:none){.stack{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
 @media (prefers-reduced-motion:reduce){.hplate.on{transition:opacity .25s linear}.hplate{clip-path:none}}

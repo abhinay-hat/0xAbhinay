@@ -28,10 +28,10 @@ Each project is a chapter with its own solid colour field (`[data-c=<id>]` in `s
 ## Pages
 | Page | File | Idea |
 |---|---|---|
-| Home | `index.html` + `src/site/home.js` | A wall of the eight project names. Hovering a name floods its colour from the cursor; clicking navigates inside that flood. |
+| Home | `index.html` + `src/site/home.js` | A wall of the eight project names. Hovering a name floods its colour from the cursor; clicking navigates inside that flood. The drawing has its own grid cell (`.stage`): right of the names on wide screens, under them below 900px, so it never sits on the words. |
 | Work | `work.html` + `src/site/work.js` | Eight colour bands. The hovered band grows (grid rows) and shows its first line and plate. |
 | Project | `project.html?p=<id>` + `src/site/project.js` | Full-screen sections: cover, claim, plate, stack and links, a stepped system diagram from `spec`, then prev/next in their own colours. |
-| About | `about.html` + `src/site/about.js` | The home wall again, for him: Hyderabad, the three roles, Now, Contact, with the time in Hyderabad. Each word floods its own colour (About-only colours, never a project's) and opens a screen below in that colour. The build stamp sits in the last screen. |
+| About | `about.html` + `src/site/about.js` | The home wall again, for him: Hyderabad, the three roles, Now, Contact, with the time in Hyderabad, and a Hyderabad screen (Charminar, Golconda, City of Pearls, City of Nizams, HITEC City, biryani and Irani chai). Each word floods its own colour (About-only colours, never a project's) and opens a screen below in that colour. The build stamp sits in the last screen. |
 
 All facts come from `src/data.ts`.
 
@@ -44,6 +44,8 @@ All facts come from `src/data.ts`.
 ## Touch
 - Home and About share `wall()` in `site.js`. Pressing a word floods its colour from the finger. Sliding across the names runs through the colours (`touch-action:none` on the name list), and the last one stays when you lift. A tap without sliding opens the project.
 - Work: on phones the bands stack. The band crossing the middle of the screen swells and colours the nav bar, and each band's drawing opens once as it comes up the screen.
+- Diagrams: wide screens use each node's `h` position, phones its `v` position; every `v` layout is at most two columns so it fits a phone.
+- The nav turns solid (its screen's colour) once the page scrolls, so text never runs under it.
 - Project: swipe the cover or claim sideways to turn the chapter. The counter at the bottom right has prev / next arrows. Tapping a diagram box jumps to its step. Supported Android devices give a 6 ms vibration on each change.
 
 ## Images

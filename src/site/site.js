@@ -10,6 +10,13 @@ export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': 
 const stamp = document.getElementById('build');
 if (stamp) stamp.textContent = `${__COMMIT__}, ${__BUILT__}`; // eslint-disable-line no-undef
 
+/* nav turns solid once the page has scrolled */
+{
+  const nav = $('.nav');
+  const solid = () => nav?.classList.toggle('solid', scrollY > 8);
+  addEventListener('scroll', solid, { passive: true }); solid();
+}
+
 /* contact links come from the data */
 for (const a of document.querySelectorAll('[data-link]')) a.href = LINKS[a.dataset.link];
 
