@@ -183,7 +183,7 @@ const decor = (html: string) => html.replace(/<img\b(?![^>]*aria-hidden)([^>]*\b
 
 function prerender(key: string, html: string) {
   switch (key) {
-    case 'index': return [['stack', V.stackItems()], ['systems', V.systemRows()], ['brands', V.brandLine()], ['brands-n', esc(V.clientCount())], ['lab-x', V.labHome()], ['lab-q', V.modelFinding()], ['now-h', V.nowItems()], ['now-h-date', esc('As of ' + V.asOf)]]
+    case 'index': return [['stack', V.stackItems()], ['systems', V.systemRows()], ['proof', V.proofRows()], ['brands', V.brandLine()], ['brands-n', esc(V.clientCount())], ['lab-x', V.labHome()], ['lab-q', V.modelFinding()], ['now-h', V.nowItems()], ['now-h-date', esc('As of ' + V.asOf)]]
       .reduce((h, [id, s]) => fill(h, id, s), html)
     case 'work': return fill(fill(html, 'bands', V.bandItems()), 'count', esc(V.workCount()))
     case 'lab': return [['ex', V.experimentItems()], ['on', V.onTopItems()], ['m-line', V.modelLine()], ['m-find', V.modelFinding()], ['qt', V.quantTable()], ['next', V.nextItems()]]

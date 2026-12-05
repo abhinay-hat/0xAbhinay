@@ -86,3 +86,9 @@ Below 700px the nav keeps AP, Menu and Let's build; Menu opens the full list in 
 
 ## Rules
 The contact call to action is "Let's build" (never "Hire me"); its three ways are On your team, As an advisor, On a project. No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are the plates and the disclosed cover drawings only. Arrows appear only on external links and on prev/next.
+
+## Brand mark is ARP
+The header mark, favicon and app icons say ARP (Abhinay Reddy Padidam), drawn from Big Shoulders Display 900 outlines. The blog's author badge uses the same letters.
+
+## Trust: "Check it yourself"
+Home, under Problems I solve: four claims, each with the link that checks it (live plumb, public repos, client sites that load, the measured model table). Counts come from data.ts in views.js (proofRows), so they stay true when the data changes.

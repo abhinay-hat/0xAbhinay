@@ -41,6 +41,18 @@ export const systemRows = () => {
   rows.push(['Brand data scattered across 12 marketplaces', d.name, firstSentence(d.did), '/backstage', 'ink', '22 purchase-order extractors in production since January 2025']);
   return rows.map(([what, name, line, href, c, proof]) => `<li><a href="${href}" data-c="${c}"><b class="d">${esc(what)}</b><span><i>${esc(name)}</i>${esc(line)}<em>${esc(proof)}</em></span></a></li>`).join('');
 };
+/* home: claims a visitor can check in one click, counted from data.ts so they stay true */
+export const proofRows = () => {
+  const repos = PROJECTS.filter(p => (p.links || []).some(l => l.label === 'Source')).length;
+  const sites = CLIENTS.filter(c => c.site).length;
+  const q8 = MODEL_RUN.rows.find(r => r[4] === 'shipped');
+  return [
+    ['Live', 'plumb answers questions about a spreadsheet you upload, with the SQL under every answer.', 'Try plumb', 'https://plumb.iamabhinay.com'],
+    [`${repos} repos`, `${repos} of the ${PROJECTS.length} projects have their source code public on GitHub.`, 'Read the code', LINKS.github],
+    [`${sites} sites`, `${sites} of the ${CLIENTS.length} brands I build for have a public site you can open today.`, 'Open them on Backstage', '/backstage'],
+    [q8[2], `of 150 held-out commands right with my fine-tuned model, at ${q8[3]} tokens a second on a 2019 phone.`, 'See the full table', '/lab#models'],
+  ].map(([n, line, go, href]) => `<li><b class="d">${esc(n)}</b><p>${esc(line)}</p><a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${esc(go)} →</a></li>`).join('');
+};
 export const brandLine = () => CLIENTS.map(c => `<li>${esc(c.name)}</li>`).join('');
 export const labHome = () => { const x = EXPERIMENTS[0]; return `<img class="plate" src="${esc(x.art)}" alt="" aria-hidden="true" loading="lazy"><div><p class="k">${esc(x.kind)}, ${x.year}</p><b class="d">${esc(x.name)}</b><p>${esc(firstSentence(x.line))}</p></div>`; };
 

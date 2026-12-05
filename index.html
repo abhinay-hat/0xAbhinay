@@ -39,6 +39,18 @@ html body{min-height:100svh;background:none}
 .sys a:focus-visible{background:var(--bg);color:var(--fg);outline:0}
 @media (hover:hover) and (pointer:fine){.sys a:hover{background:var(--bg);color:var(--fg)}}
 @media (max-width:760px){.sys a{grid-template-columns:minmax(0,1fr)}}
+/* proof: four claims, each with the link that checks it (trust next to the claims, Proximity) */
+.proof-w{max-width:1400px;margin-top:clamp(16px,3vh,32px)}
+.proof-w h3{font-size:clamp(2rem,3.4vw,3.2rem);line-height:.9;font-weight:900;margin-bottom:.45em}
+.proof{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.proof li{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px 0}
+.proof li+li{padding-left:20px;border-left:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.proof b{font-size:clamp(2.4rem,4vw,3.8rem);line-height:.9;font-weight:900}
+.proof p{font-size:clamp(17px,1.2vw,19px);line-height:1.38;max-width:34ch}
+.proof a{margin-top:auto;font-family:var(--disp);font-weight:800;font-size:19px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start}
+@media (hover:hover) and (pointer:fine){.proof a:hover{color:var(--hi)}}
+@media (max-width:1000px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof li:nth-child(3){padding-left:0;border-left:0}.proof li:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}}
+@media (max-width:560px){.proof{grid-template-columns:minmax(0,1fr)}.proof li,.proof li+li{padding:16px 0;border-left:0}.proof li+li{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}}
 
 /* backstage: the brands as one run of names */
 .brands{list-style:none;display:flex;flex-wrap:wrap;gap:0 .4em;font-size:clamp(2rem,min(5vw,8vh),5rem);line-height:1.02;font-weight:900;max-width:1400px}
@@ -70,7 +82,7 @@ html body{min-height:100svh;background:none}
 </head>
 <body data-c="ink">
 <header class="nav" data-c="ink" data-home="ink">
-  <a class="mark" href="/" aria-label="Abhinay Reddy Padidam, home">AP</a>
+  <a class="mark" href="/" aria-label="Abhinay Reddy Padidam, home">ARP</a>
   <nav aria-label="Site"><ul>
     <li><a href="/" aria-current="page">Home</a></li>
     <li><a href="/work">Work</a></li>
@@ -101,6 +113,7 @@ html body{min-height:100svh;background:none}
   <div class="hs-head"><h2 class="d" id="h-sys">Problems I solve</h2><p class="sub">Each one a real problem, and a system that solves it end to end. Every system shows its evidence, and says when the data cannot answer.</p></div>
   <ol class="sys" id="systems"></ol>
   <p class="more"><a href="/work">All eight projects</a></p>
+  <div class="proof-w"><h3 class="d" id="h-proof">Check it yourself</h3><ul class="proof" id="proof" aria-labelledby="h-proof"></ul></div>
 </section>
 
 <section class="hs hs-bs" data-c="ink" aria-labelledby="h-bs">

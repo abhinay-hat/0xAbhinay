@@ -169,12 +169,15 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 .sf-go{display:flex;flex-wrap:wrap;gap:10px 22px}
 .sf-go a{font-family:var(--disp);font-weight:800;text-decoration:none;border-bottom:2px solid currentColor;padding:.3em 0}
 /* touch: every tap target at least 44px (Fitts) */
-@media (pointer:coarse){
+@media (pointer:coarse),(max-width:700px){
   .nav{padding-block:8px}
   .nav ul a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
   .nav .mark{min-width:44px;min-height:44px;display:inline-flex;align-items:center}
   .stack a{padding-block:.08em;margin-block:-.08em}
   .sf-go a,.go a,.all{min-height:44px;display:inline-flex;align-items:center}
+  .stack a{padding-block:calc(.08em + 4px);margin-block:calc(-.08em - 4px)}
+  .jump a,.row a,.base a,.s a{min-height:44px;display:inline-flex;align-items:center}
+  .ctrl button{min-height:44px}
 }
 
 /* phone menu (built in site.js): below 700px the row keeps AP, Menu and Let's build */
