@@ -12,7 +12,7 @@ const SITE = 'https://www.iamabhinay.com'
 const NAME = 'Abhinay Reddy Padidam'
 export const TAGLINE = 'I build systems that do the work, and show it.'
 const BUILT = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
-const OG = { src: `${SITE}/og.png`, alt: `${NAME}, Product AI Engineer in Hyderabad. ${TAGLINE}` }
+const OG = { src: `${SITE}/og.png?v=arp`, alt: `${NAME}, Product AI Engineer in Hyderabad. ${TAGLINE}` }
 
 type Meta = { path: string; title: string; desc: string; type: string; graph?: object[]; published?: string }
 
