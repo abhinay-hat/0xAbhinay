@@ -1,3 +1,10 @@
+@import '@fontsource/big-shoulders-display/latin-700';
+@import '@fontsource/big-shoulders-display/latin-800';
+@import '@fontsource/big-shoulders-display/latin-900';
+@import '@fontsource/big-shoulders-text/latin-400';
+@import '@fontsource/big-shoulders-text/latin-600';
+@import '@fontsource/martian-mono/latin-400';
+@import '@fontsource/martian-mono/latin-600';
 /* CHAPTERS: every project owns a colour. */
 @view-transition { navigation: auto; }
 

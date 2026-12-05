@@ -18,6 +18,7 @@ typography:
   display: Big Shoulders Display 700/800/900 (names, headings, nav, buttons)
   text: Big Shoulders Text 400/600 (body, captions)
   mono: Martian Mono 400/600 (system-diagram labels only)
+  # fonts are self-hosted through @fontsource and bundled by Vite (src/site/site.css)
 ---
 
 # Chapters
@@ -51,6 +52,9 @@ All facts come from `src/data.ts`.
 ## Images
 - `public/plates/`: real prior art (patents and archive photos), with captions.
 - `public/art/`: cover drawings generated with Magnific in a patent-drawing style, one per project. They are disclosed on each project page; see `public/art/CREDITS.md`.
+
+## Icon
+`public/favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `site.webmanifest`. The mark is AP outlined from Big Shoulders Display 900 on ink, over a strip of the eight project colours in chapter order; at 16px it is the letters only.
 
 ## Rules
 No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are the plates and the disclosed cover drawings only. Arrows appear only on external links and on prev/next.
