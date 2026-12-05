@@ -50,4 +50,4 @@ All facts come from `src/data.ts`.
 - `public/art/`: cover drawings generated with Magnific in a patent-drawing style, one per project. They are disclosed on each project page; see `public/art/CREDITS.md`.
 
 ## Rules
-No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are plates only. Arrows appear only on external links and on prev/next.
+No em dashes in UI text. No invented metrics, clients or testimonials, and no portrait. Images are the plates and the disclosed cover drawings only. Arrows appear only on external links and on prev/next.
