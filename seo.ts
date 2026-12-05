@@ -9,7 +9,7 @@ import { PROJECTS, CLIENTS, EXPERIMENTS, ROLES, FAQ, LINKS, EMAIL, type Project 
 import * as V from './src/site/views.js'
 
 const SITE = 'https://www.iamabhinay.com'
-const NAME = 'Abhinay Padidam'
+const NAME = 'Abhinay Reddy Padidam'
 export const TAGLINE = 'I build systems that do the work, and show it.'
 const BUILT = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
 const OG = { src: `${SITE}/og.png`, alt: `${NAME}, Product AI Engineer in Hyderabad. ${TAGLINE}` }
@@ -17,7 +17,7 @@ const OG = { src: `${SITE}/og.png`, alt: `${NAME}, Product AI Engineer in Hydera
 type Meta = { path: string; title: string; desc: string; type: string; graph?: object[] }
 
 const person = {
-  '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, url: SITE, jobTitle: 'Product AI Engineer',
+  '@type': 'Person', '@id': `${SITE}/#person`, name: NAME, alternateName: ['Abhinay Padidam', 'Abhinay Reddy', 'Padidam Abhinay'], givenName: 'Abhinay', familyName: 'Padidam', url: SITE, jobTitle: 'Product AI Engineer',
   description: `Product AI Engineer in Hyderabad. ${TAGLINE}`, email: `mailto:${EMAIL}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
   sameAs: [LINKS.github, LINKS.linkedin, LINKS.huggingface],
@@ -54,9 +54,11 @@ const PAGES: Record<string, Meta> = {
   backstage: { path: '/backstage', type: 'CollectionPage', title: `Backstage: the tech behind brands, by ${NAME}`,
     desc: `Delta Analytics, VPL Agritech, Meenakshi Chikankari and more: the websites, stores, apps and data systems ${NAME} builds and keeps running.`,
     graph: [{ '@type': 'ItemList', '@id': `${SITE}/backstage#clients`, name: 'Brands I build for', itemListElement: CLIENTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: c.name, ...(c.site ? { url: `https://${c.site}` } : {}) } })) }] },
-  about: { path: '/about', type: 'ProfilePage', title: `About ${NAME}: hire, consult or freelance`,
-    desc: `${NAME}, Product AI Engineer in Hyderabad: ${ROLES.map(r => r.org.split(',')[0]).join(', ')}. Hire him full-time, or bring him in as a consultant or for a freelance build.`,
-    graph: [{ '@type': 'FAQPage', '@id': `${SITE}/about#faq`, mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
+  about: { path: '/about', type: 'ProfilePage', title: `About ${NAME}: Product AI Engineer, Hyderabad`,
+    desc: `${NAME}, Product AI Engineer in Hyderabad: ${ROLES.map(r => r.org.split(',')[0]).join(', ')}. Where he works, what he built there, and what he is working on now.` },
+  build: { path: '/build', type: 'ContactPage', title: `Let's build with ${NAME}: hire, consult, freelance`,
+    desc: `Work with ${NAME}: full-time on your team, a few hours a week as an AI advisor, or a fixed freelance project. How it starts, answers to common questions, and how to reach him.`,
+    graph: [{ '@type': 'FAQPage', '@id': `${SITE}/build#faq`, mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
 }
 const projectMeta = (p: Project): Meta => ({
   path: `/project/${p.id}`, type: 'WebPage', title: fit(`${p.name}: ${p.kind}, by ${NAME}`, 65),
@@ -106,7 +108,7 @@ const fill = (html: string, id: string, inner: string) =>
 /* who and how to reach him, at the end of every inner page */
 const FOOTER = `<footer class="site-foot">
   <p><b>${NAME}</b>, Product AI Engineer in Hyderabad, India. ${TAGLINE}</p>
-  <p class="sf-go"><a href="/about#s-contact">Let's build: on your team, as an advisor, or on a project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+  <p class="sf-go"><a href="/build">Let's build: on your team, as an advisor, or on a project</a><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </footer>`
 const footer = (html: string) => html.includes('class="site-foot"') ? html : html.replace('</main>', `</main>\n${FOOTER}`)
 /* decorative drawings: hide them from assistive tech and from alt-text checks */
@@ -119,7 +121,9 @@ function prerender(key: string, html: string) {
     case 'lab': return [['ex', V.experimentItems()], ['on', V.onTopItems()], ['m-line', V.modelLine()], ['m-find', V.modelFinding()], ['qt', V.quantTable()], ['next', V.nextItems()]]
       .reduce((h, [id, s]) => fill(h, id, s), html)
     case 'backstage': return fill(fill(fill(html, 'cl', V.directRows()), 'cl-via', V.viaRows()), 'count', esc(V.clientCount()))
-    case 'about': return [['facts', V.factItems()], ['roles', V.roleSections()], ['faq', V.faqItems()], ['now', V.nowItems()], ['now-date', esc('As of ' + V.asOf)], ['addr', esc(V.addr)]]
+    case 'about': return [['facts', V.factItems()], ['roles', V.roleSections()], ['now', V.nowItems()], ['now-date', esc('As of ' + V.asOf)]]
+      .reduce((h, [id, s]) => fill(h, id, s), html)
+    case 'build': return [['proof', V.proofItems()], ['faq', V.faqItems()], ['addr', esc(V.addr)]]
       .reduce((h, [id, s]) => fill(h, id, s), html)
   }
   return html
@@ -151,7 +155,7 @@ export function seo(): Plugin {
         const key = ctx.filename.split('/').pop()!.replace(/\.html$/, '')
         const m = key === 'project' ? projectMeta(PROJECTS[0]) : PAGES[key]
         const out = decor(prerender(key, m ? withHead(html, m) : html))
-        return ['work', 'lab', 'backstage', 'project'].includes(key) ? footer(out) : out
+        return ['work', 'lab', 'backstage', 'project', 'about'].includes(key) ? footer(out) : out
       },
     },
     generateBundle: { order: 'post', handler(_, bundle) {

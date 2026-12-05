@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About: Abhinay Padidam</title>
-<meta name="description" content="Abhinay Padidam, Product AI Engineer in Hyderabad: roles, what he is working on now, and how to reach him.">
+<title>About: Abhinay Reddy Padidam</title>
+<meta name="description" content="Abhinay Reddy Padidam, Product AI Engineer in Hyderabad: roles, what he is working on now, and how to reach him.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,9 +16,9 @@ html{background:var(--bone)}
 body{background:none}
 /* About's own chapters. Projects own the eight colours on the home page; these five belong to this page only. */
 [data-c=hyd]{--bg:#E3A21A;--fg:var(--ink);--hi:var(--ink)}
-[data-c=rC]{--bg:#00736A;--fg:#fff;--hi:var(--acid);--pf:invert(1) grayscale(1);--pb:screen}
-[data-c=rB]{--bg:#6B1D2B;--fg:#fff;--hi:var(--acid);--pf:invert(1) grayscale(1);--pb:screen}
-[data-c=rA]{--bg:#46586A;--fg:#fff;--hi:var(--acid);--pf:invert(1) grayscale(1);--pb:screen}
+[data-c=rC]{--bg:#00736A;--fg:#fff;--hi:var(--acid)}
+[data-c=rB]{--bg:#6B1D2B;--fg:#fff;--hi:var(--acid)}
+[data-c=rA]{--bg:#46586A;--fg:#fff;--hi:var(--acid)}
 [data-c=now]{--bg:var(--paper);--fg:var(--ink);--hi:var(--klein)}
 .wall{background:none}
 .who{font-size:clamp(1.6rem,min(3vw,5vh),3.2rem)}
@@ -54,39 +54,10 @@ body{background:none}
 .now ol{list-style:none;counter-reset:n;max-width:1200px}
 .now li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;font-size:clamp(1.8rem,min(3.8vw,6.6vh),4.2rem);padding:.26em 0;border-top:3px solid currentColor;line-height:.98}
 .now li::before{content:counter(n);font-size:.5em;padding-top:.2em}
-.faq{justify-content:center;gap:clamp(18px,3vh,30px)}
-.faq h2{font-size:clamp(2.6rem,min(6.4vw,10vh),6rem);line-height:.85;font-weight:900}
-.faq-l{max-width:1100px}
-.faq details{border-top:3px solid currentColor}
-.faq details:last-child{border-bottom:3px solid currentColor}
-.faq summary{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.05;padding:.45em 2em .5em 0;cursor:pointer;list-style:none;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:0;top:.4em;transition:transform .25s var(--out)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.faq details p{font-size:clamp(18px,1.45vw,22px);line-height:1.4;max-width:62ch;padding:0 0 1em}
-.hire{justify-content:center;gap:clamp(22px,4vh,40px);padding-bottom:clamp(90px,13vh,130px)}
-.hire h2{font-size:clamp(3rem,min(8vw,13vh),8.6rem);line-height:.84;font-weight:900}
-.hire .sub{max-width:52ch;margin-top:.6em}
-.hire>*:not(.h-art){position:relative;max-width:1400px}
-.h-art{position:absolute;right:var(--pad-x);top:clamp(70px,10vh,100px);height:min(34vh,330px);width:auto;max-width:34vw;object-fit:contain;opacity:.9}
-.ways{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
-.ways li{border-top:3px solid currentColor;padding:.7em 0 0;display:flex;flex-direction:column;gap:.6em}
-.ways b{font-size:clamp(2rem,3.2vw,3.2rem);line-height:.9;font-weight:900}
-.ways span{font-size:clamp(18px,1.4vw,22px);line-height:1.35;max-width:34ch}
-.ways a{align-self:flex-start;font-family:var(--disp);font-weight:800;font-size:clamp(19px,1.5vw,23px);text-decoration:none;border:2px solid currentColor;padding:.3em .6em .36em;margin-top:auto}
-.ways a:focus-visible{background:var(--fg);color:var(--bg)}
-@media (hover:hover) and (pointer:fine){.ways a:hover{background:var(--hi);color:var(--bg);border-color:var(--hi)}}
-@media (pointer:coarse){.links a,.ways a{min-height:44px;align-items:center}}
-@media (max-width:900px){.ways{grid-template-columns:minmax(0,1fr);gap:22px}.h-art{position:static;order:-1;height:clamp(160px,26vh,240px);max-width:100%;align-self:flex-start}}
-.links{list-style:none;font-size:clamp(2rem,min(4.6vw,7vh),4.4rem);display:flex;flex-wrap:wrap;gap:0 1em}
-.links li{line-height:1}
-.links a{text-decoration:none;display:inline-flex;align-items:baseline;gap:.25em;padding:0 .08em}
-.links a span{font-family:var(--text);font-size:max(19px,.2em);font-weight:400;align-self:center}
-.links a:focus-visible{background:var(--fg);color:var(--bg)}
-@media (hover:hover) and (pointer:fine){.links a:hover{background:var(--fg);color:var(--bg)}}
+.next{justify-content:center}
+.next h2{font-size:clamp(3rem,min(9vw,15vh),10rem);line-height:.84;font-weight:900}
 .tb-build{position:absolute;left:var(--pad-x);bottom:clamp(16px,3vh,28px);font-size:16px}
-@media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-height:34vh}.links a span{display:none}}
+@media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.intro img{max-height:34vh}}
 @media (max-width:1100px){.city dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.city dl{grid-template-columns:minmax(0,1fr)}.city dl img{height:170px}}
 </style>
@@ -94,14 +65,14 @@ body{background:none}
 </head>
 <body data-c="bone">
 <header class="nav" data-c="bone" data-home="bone">
-  <a class="mark" href="/" aria-label="Abhinay Padidam, home">AP</a>
+  <a class="mark" href="/" aria-label="Abhinay Reddy Padidam, home">AP</a>
   <nav aria-label="Site"><ul>
     <li><a href="/">Home</a></li>
     <li><a href="/work">Work</a></li>
     <li><a href="/lab">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about" aria-current="page">About</a></li>
-    <li><a href="/about#s-contact">Let's build</a></li>
+    <li><a href="/build">Let's build</a></li>
   </ul></nav>
 </header>
 
@@ -109,7 +80,7 @@ body{background:none}
 
 <main id="main">
   <section class="screen home wall" data-c="bone" aria-labelledby="h-name">
-    <h1 class="d who rv" id="h-name">Abhinay Padidam<span>Product AI Engineer</span></h1>
+    <h1 class="d who rv" id="h-name">Abhinay Reddy Padidam<span>Product AI Engineer</span></h1>
     <nav aria-label="About"><ol class="stack d" id="facts"></ol></nav>
     <div class="stage" aria-hidden="true"><img class="hplate plate" src="/art/about/hyderabad.webp" alt=""></div>
     <div class="foot">
@@ -117,7 +88,7 @@ body{background:none}
         <p class="clock">Hyderabad <span id="clock"></span></p>
         <p class="readout" id="readout"></p>
       </div>
-      <a class="all rv" style="--i:9" href="#s-contact">Let's build</a>
+      <a class="all rv" style="--i:9" href="/build">Let's build</a>
     </div>
   </section>
 
@@ -150,26 +121,10 @@ body{background:none}
     <h2 class="d rv nowh" id="h-now">Now<span id="now-date"></span></h2>
     <ol class="d rv" style="--i:1" id="now"></ol>
   </section>
-  <section class="screen faq" id="s-faq" data-c="bone" aria-labelledby="h-faq">
-    <h2 class="d rv" id="h-faq">Questions people ask</h2>
-    <div class="faq-l rv" style="--i:1" id="faq"></div>
-  </section>
-  <section class="screen hire" id="s-contact" data-c="ink" aria-labelledby="h-contact">
-    <img class="plate h-art" src="/art/about/hire.webp" alt="" aria-hidden="true">
-    <div class="rv" style="--i:1">
-      <h2 class="d" id="h-contact">Let's build</h2>
-      <p class="sub">I build AI systems that run a real process: calls, documents, spreadsheets, marketplace data and agents. Three ways to work together.</p>
-    </div>
-    <ul class="ways rv" style="--i:2">
-      <li><b class="d">On your team</b><span>A full-time role on a product team: AI features built, shipped and measured end to end.</span><a data-mail="A role on our team">Talk about a role</a></li>
-      <li><b class="d">As an advisor</b><span>A few hours a week: review the AI plan, pick models, fix the pipeline that is not holding up.</span><a data-mail="Consulting">Ask about consulting</a></li>
-      <li><b class="d">On a project</b><span>A fixed project: a site, an app, an agent or a data pipeline, built and kept running.</span><a data-mail="A project">Start a project</a></li>
-    </ul>
-    <ul class="links d rv" style="--i:3">
-      <li><a data-link="email">Email <span id="addr"></span></a></li>
-      <li><a data-link="linkedin" rel="noopener" target="_blank">LinkedIn <span>↗</span></a></li>
-      <li><a data-link="github" rel="noopener" target="_blank">GitHub <span>↗</span></a></li>
-    </ul>
+  <section class="screen next" id="s-contact" data-c="ink" aria-labelledby="h-next">
+    <h2 class="d rv" id="h-next">Let's build</h2>
+    <p class="sub rv" style="--i:1">On your team, as an advisor, or on a project.</p>
+    <div class="go rv" style="--i:2"><a class="primary" href="/build">Three ways to work together</a></div>
     <p class="tb-build">Build <span id="build"></span></p>
   </section>
 </main>

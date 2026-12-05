@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's build: Abhinay Reddy Padidam</title>
+<meta name="description" content="Work with Abhinay Reddy Padidam: on your team, as an advisor, or on a project.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="stylesheet" href="/src/site/site.css">
+<style>
+html{background:var(--ink)}
+body{background:var(--bg);color:var(--fg)}
+.screen.fit{min-height:auto;padding-top:clamp(70px,12vh,130px);padding-bottom:clamp(70px,12vh,130px)}
+.bd h2{font-size:clamp(2.6rem,min(6.4vw,10vh),6rem);line-height:.85;font-weight:900}
+
+/* 1 hero: words left, the drawing in its own column */
+.lb-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:end;gap:clamp(18px,3vh,32px) clamp(24px,4vw,64px)}
+.lb-hero>*:not(.lb-art){grid-column:1}
+.lb-hero h1{font-size:clamp(4.4rem,min(13vw,26vh),15rem);line-height:.8;font-weight:900;letter-spacing:-.01em;padding-bottom:.08em}
+.lb-hero .sub{max-width:40ch}
+.lb-art{grid-column:2;grid-row:1 / 5;align-self:center;height:min(62vh,560px);width:auto;max-width:36vw;object-fit:contain}
+@media (max-width:900px){.lb-hero{grid-template-columns:minmax(0,1fr)}.lb-art{grid-column:1;grid-row:auto;order:-1;height:clamp(180px,30svh,300px);max-width:100%;justify-self:start}}
+
+/* 2 three ways */
+.ways{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);max-width:1400px}
+.ways li{border-top:3px solid currentColor;padding:.8em 0 0;display:flex;flex-direction:column;gap:.7em}
+.ways b{font-family:var(--disp);font-size:clamp(2.2rem,3.4vw,3.4rem);line-height:.9;font-weight:900}
+.ways i{font-style:normal;font-family:var(--disp);font-weight:700;font-size:clamp(18px,1.4vw,21px)}
+.ways span{font-size:clamp(18px,1.4vw,22px);line-height:1.35;max-width:34ch}
+.ways a{align-self:flex-start;font-family:var(--disp);font-weight:800;font-size:clamp(19px,1.5vw,23px);text-decoration:none;border:3px solid currentColor;padding:.32em .65em .38em;margin-top:.4em}
+.ways li:first-child a{background:var(--fg);color:var(--bg)}
+.ways a:focus-visible{background:var(--fg);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.ways a:hover{background:var(--fg);color:var(--bg)}.ways li:first-child a:hover{background:transparent;color:var(--fg)}}
+@media (max-width:900px){.ways{grid-template-columns:minmax(0,1fr);gap:26px}}
+
+/* 3 how it starts */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,2.6vw,40px);counter-reset:s;max-width:1400px}
+.steps li{counter-increment:s;border-top:3px solid currentColor;padding-top:.6em;font-size:clamp(18px,1.4vw,22px);line-height:1.35}
+.steps li::before{content:'0' counter(s);display:block;font-family:var(--disp);font-weight:900;font-size:clamp(3rem,5vw,5rem);line-height:.9;margin-bottom:.2em}
+.steps b{display:block;font-family:var(--disp);font-weight:800;font-size:1.25em;line-height:1.05;margin-bottom:.3em}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(18px,3vw,40px)}}
+@media (max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* 4 what is behind it */
+.proof{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);max-width:1400px}
+.proof a{display:block;text-decoration:none;border-top:3px solid currentColor;padding:.6em 0 .4em}
+.proof b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(3.4rem,6vw,6rem);line-height:.85}
+.proof span{display:block;font-size:clamp(18px,1.4vw,22px);line-height:1.35;margin-top:.3em;max-width:30ch}
+.proof em{font-style:normal;font-family:var(--disp);font-weight:800;border-bottom:2px solid currentColor}
+@media (hover:hover) and (pointer:fine){.proof a:hover em{background:var(--fg);color:var(--bg)}}
+@media (max-width:760px){.proof{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+/* 5 questions */
+.faq-l{max-width:1100px}
+.faq details{border-top:3px solid currentColor}
+.faq details:last-child{border-bottom:3px solid currentColor}
+.faq summary{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.05;padding:.45em 2em .5em 0;min-height:44px;cursor:pointer;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:0;top:.4em;transition:transform .25s var(--out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.faq details p{font-size:clamp(18px,1.45vw,22px);line-height:1.4;max-width:62ch;padding:0 0 1em}
+
+/* 6 reach */
+.reach .where{font-size:clamp(18px,1.4vw,22px)}
+.links{list-style:none;font-size:clamp(2.2rem,min(5vw,8vh),4.8rem);display:flex;flex-wrap:wrap;gap:.1em 1em}
+.links li{line-height:1}
+.links a{text-decoration:none;display:inline-flex;align-items:baseline;gap:.25em;padding:.04em .08em;min-height:44px}
+.links a span{font-family:var(--text);font-size:max(19px,.22em);font-weight:400;align-self:center}
+.links a:focus-visible{background:var(--fg);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.links a:hover{background:var(--fg);color:var(--bg)}}
+@media (max-width:860px){.links a span{display:none}}
+.tb-build{font-size:16px;opacity:.85;margin-top:clamp(20px,4vh,40px)}
+</style>
+<script type="module" src="/src/site/build.js" blocking="render"></script>
+</head>
+<body data-c="ink">
+<header class="nav" data-c="ink" data-home="ink">
+  <a class="mark" href="/" aria-label="Abhinay Reddy Padidam, home">AP</a>
+  <nav aria-label="Site"><ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/work">Work</a></li>
+    <li><a href="/lab">Lab</a></li>
+    <li><a href="/backstage">Backstage</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/build" aria-current="page">Let's build</a></li>
+  </ul></nav>
+</header>
+<main class="bd">
+  <section class="screen lb-hero" data-c="ink" aria-labelledby="h-lb">
+    <img class="plate lb-art" src="/art/about/hire.webp" alt="" aria-hidden="true">
+    <h1 class="d" id="h-lb">Let's build</h1>
+    <p class="sub">I build AI systems that run a real process: calls, documents, spreadsheets, marketplace data and agents. Each one shows its evidence and says when the data cannot answer.</p>
+    <div class="go"><a class="primary" data-mail="Let's build">Email me</a><a href="#ways">Three ways to work together</a></div>
+  </section>
+
+  <section class="screen fit" id="ways" data-c="paper" aria-labelledby="h-ways">
+    <h2 class="d" id="h-ways">Three ways in</h2>
+    <ul class="ways">
+      <li><b>On your team</b><i>Full-time</i><span>A role on a product team: AI features built, shipped and measured end to end, for real users.</span><a data-mail="A role on our team">Talk about a role</a></li>
+      <li><b>As an advisor</b><i>A few hours a week</i><span>Review the AI plan, pick the models, fix the pipeline that is not holding up.</span><a data-mail="Consulting">Ask about advising</a></li>
+      <li><b>On a project</b><i>Fixed scope</i><span>A site, an app, an agent or a data pipeline, built and kept running after launch.</span><a data-mail="A project">Start a project</a></li>
+    </ul>
+  </section>
+
+  <section class="screen fit" id="start" data-c="maestro" aria-labelledby="h-start">
+    <h2 class="d" id="h-start">How it starts</h2>
+    <ol class="steps">
+      <li><b>A short call</b>About the process you want to change, and what it costs you today.</li>
+      <li><b>A written plan</b>What the system will do, and what it will not.</li>
+      <li><b>Builds you can try</b>Working versions as they land, not a big reveal at the end.</li>
+      <li><b>Kept running</b>Support after launch: fixes, updates and the next step.</li>
+    </ol>
+  </section>
+
+  <section class="screen fit" data-c="paper" aria-labelledby="h-proof">
+    <h2 class="d" id="h-proof">What is behind it</h2>
+    <ul class="proof" id="proof"></ul>
+  </section>
+
+  <section class="screen fit faq" id="faq-s" data-c="bone" aria-labelledby="h-faq">
+    <h2 class="d" id="h-faq">Questions people ask</h2>
+    <div class="faq-l" id="faq"></div>
+  </section>
+
+  <section class="screen fit reach" id="reach" data-c="ink" aria-labelledby="h-reach">
+    <h2 class="d" id="h-reach">Write to me</h2>
+    <p class="where">Hyderabad, India (IST). Remote, or on site in Hyderabad.</p>
+    <ul class="links d">
+      <li><a data-mail="Let's build">Email <span id="addr"></span></a></li>
+      <li><a data-link="linkedin" rel="noopener" target="_blank">LinkedIn <span>↗</span></a></li>
+      <li><a data-link="github" rel="noopener" target="_blank">GitHub <span>↗</span></a></li>
+      <li><a data-link="huggingface" rel="noopener" target="_blank">Hugging Face <span>↗</span></a></li>
+    </ul>
+    <p class="tb-build">Build <span id="build"></span></p>
+    <p class="gen-note">The drawing on this page was generated for this site with Magnific. It is not a photo.</p>
+  </section>
+</main>
+</body>
+</html>

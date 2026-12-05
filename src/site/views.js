@@ -34,7 +34,8 @@ export const bandItems = () => PROJECTS.map(p => `
 const direct = () => CLIENTS.filter(c => !c.via), via = () => CLIENTS.filter(c => c.via);
 export const clientCount = () => `${CLIENTS.length} brands so far: ${direct().length} directly, ${via().length} through Ditto Studio.`;
 const clientRow = c => `<li>
-  <div>${c.art ? `<img class="plate art" src="${esc(c.art)}" alt="" aria-hidden="true" loading="lazy">` : ''}<span class="nm">${esc(c.name)}</span><span class="k">${esc(c.kind)}</span></div>
+  ${c.art ? `<img class="plate art" src="${esc(c.art)}" alt="" aria-hidden="true" loading="lazy">` : '<span class="art"></span>'}
+  <div><span class="nm">${esc(c.name)}</span><span class="k">${esc(c.kind)}</span></div>
   <div class="did"><p>${esc(c.did)}</p>${c.how ? `<p class="how">${esc(c.how)}</p>` : ''}</div>
   <p class="s">${c.site ? `<a href="https://${esc(c.site)}" rel="noopener" target="_blank">${esc(c.site)} ↗</a>` : 'No public link'}<span>Since ${esc(c.since)}</span></p>
 </li>`;
@@ -43,7 +44,8 @@ export const viaRows = () => via().map(clientRow).join('');
 
 /* lab */
 const labItem = x => `<li>
-  <div><img class="plate art" src="${esc(x.art)}" alt="" aria-hidden="true" loading="lazy"><span class="nm">${esc(x.name)}</span><p class="meta">${esc(x.kind)}, ${x.year}. ${esc(x.status)}.</p>
+  <img class="plate art" src="${esc(x.art)}" alt="" aria-hidden="true" loading="lazy">
+  <div><span class="nm">${esc(x.name)}</span><p class="meta">${esc(x.kind)}, ${x.year}. ${esc(x.status)}.</p>
     ${x.base ? `<p class="base">On top of <a href="${esc(x.base.href)}" rel="noopener" target="_blank">${esc(x.base.label)} ↗</a></p>` : ''}</div>
   <div><p class="ln">${esc(x.line)}</p>
     <p class="row"><span class="stk">${x.stack.map(esc).join(' · ')}</span>${x.link
@@ -77,10 +79,10 @@ export const FACTS = [
   { id: 'hyd', c: 'hyd', word: 'Hyderabad', sup: 'home', to: 's-hyd', read: 'Home. Product AI Engineer, based in Hyderabad, India.', art: '/art/about/hyderabad.webp' },
   ...ROLES.map(r => ({ id: 'r' + r.rev, c: 'r' + r.rev, word: r.org.split(',')[0], sup: r.years, to: 'role-' + r.rev, read: `${r.title}, ${r.org}, ${r.years.replace(/–$/, ' to now')}.`, art: ROLE_ART[r.rev] })),
   { id: 'now', c: 'now', word: 'Now', sup: '', to: 's-now', read: `${NOW.length} things I am working on, as of ${asOf}.`, art: '/art/about/now.webp' },
-  { id: 'contact', c: 'ink', word: "Let's build", sup: '', to: 's-contact', read: 'On your team, as an advisor, or on a project.', art: '/art/about/hire.webp' },
+  { id: 'contact', c: 'ink', word: "Let's build", sup: '', href: '/build', read: 'On your team, as an advisor, or on a project.', art: '/art/about/hire.webp' },
 ];
 export const factItems = () => FACTS.map((f, i) =>
-  `<li class="rv" style="--i:${i + 1}"><a href="#${f.to}" data-id="${f.id}" data-flood="${f.c}">${esc(f.word)}${f.sup ? `<sup>${esc(f.sup)}</sup>` : ''}</a></li>`).join('');
+  `<li class="rv" style="--i:${i + 1}"><a href="${f.href || '#' + f.to}" data-id="${f.id}" data-flood="${f.c}">${esc(f.word)}${f.sup ? `<sup>${esc(f.sup)}</sup>` : ''}</a></li>`).join('');
 export const roleSections = () => ROLES.map(r => `
   <section class="screen role" id="role-${r.rev}" data-c="r${r.rev}" aria-labelledby="r-${r.rev}">
     <img class="plate r-art" src="${ROLE_ART[r.rev]}" alt="" aria-hidden="true" loading="lazy">
@@ -92,4 +94,10 @@ export const roleSections = () => ROLES.map(r => `
     </div>
   </section>`).join('');
 export const nowItems = () => NOW.map(n => `<li>${esc(n)}</li>`).join('');
+/* build: what stands behind the offer, counted from the data */
+export const proofItems = () => [
+  ['/work', PROJECTS.length, 'AI projects', 'each with the system behind it drawn out', 'See the work'],
+  ['/backstage', CLIENTS.length, 'brands', 'whose sites, stores and apps I build and keep running', 'See Backstage'],
+  ['/lab', EXPERIMENTS.length, 'experiments', 'plus my own fine-tuned, quantized model', 'See the Lab'],
+].map(([href, n, what, more, go]) => `<li><a href="${href}"><b>${n}</b><span>${what}, ${more}. <em>${go}</em></span></a></li>`).join('');
 export const faqItems = () => FAQ.map(([qn, a]) => `<details><summary>${esc(qn)}</summary><p>${esc(a)}</p></details>`).join('');

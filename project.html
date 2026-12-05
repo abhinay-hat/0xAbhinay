@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project: Abhinay Padidam</title>
-<meta name="description" content="A project by Abhinay Padidam: what it does and how the system works.">
+<title>Project: Abhinay Reddy Padidam</title>
+<meta name="description" content="A project by Abhinay Reddy Padidam: what it does and how the system works.">
 <script>
 /* paint the chapter colour before anything else loads */
 (function(){var ids=['plumb','voicedub','maestro','reelvault','spazeo','syncdrop','fintrack','documind'];
@@ -32,6 +32,13 @@ html{background:var(--bg)}
 .cover .title{position:relative}
 .cover-plate{position:absolute;right:var(--pad-x);top:50%;translate:0 -50%;height:min(74vh,720px);width:auto;max-width:44vw;object-fit:contain;opacity:.5;pointer-events:none}
 .js .cover-plate{clip-path:inset(0 0 100% 0)}
+/* desktop: the drawing gets its own column, so the title never runs into it */
+@media (min-width:861px){
+  .cover{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;column-gap:clamp(24px,4vw,64px);row-gap:clamp(20px,4vh,40px)}
+  .cover .title{grid-column:1;grid-row:2;align-self:end;font-size:clamp(4.6rem,min(10.5vw,30vh),15rem)}
+  .cover .row{grid-column:1;grid-row:3}
+  .cover-plate{position:static;translate:none;grid-column:2;grid-row:1 / 4;align-self:center;height:min(62vh,600px);max-width:36vw;opacity:1}
+}
 .js .on .cover-plate{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--out) .25s}
 
 .cover .kind{font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,3.4vw,3.4rem);line-height:.95}
@@ -104,7 +111,7 @@ html{background:var(--bg)}
   .pn a:not(.back){min-height:44svh}
   .pn .back{position:static;translate:none;border:0;border-top:3px solid var(--ink);text-align:center;padding:22px var(--pad-x)}
   .cover{justify-content:flex-end}
-  .cover-plate{display:block;position:static;translate:none;order:-1;width:100%;height:auto;max-width:100%;max-height:36svh;object-position:left bottom;opacity:.7;margin-bottom:auto}
+  .cover-plate{display:block;position:static;translate:none;order:-1;width:auto;height:min(36svh,320px);max-width:100%;align-self:flex-start;opacity:1;margin-bottom:auto}
   .cover .title{font-size:clamp(3.6rem,20vw,8rem)}
 }
 @media (prefers-reduced-motion:reduce){.e-live{transition:none}}
@@ -128,14 +135,14 @@ html{background:var(--bg)}
 </head>
 <body>
 <header class="nav">
-  <a class="mark" href="/" aria-label="Abhinay Padidam, home">AP</a>
+  <a class="mark" href="/" aria-label="Abhinay Reddy Padidam, home">AP</a>
   <nav aria-label="Site"><ul>
     <li><a href="/">Home</a></li>
     <li><a href="/work" aria-current="true">Work</a></li>
     <li><a href="/lab">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about">About</a></li>
-    <li><a href="/about#s-contact">Let's build</a></li>
+    <li><a href="/build">Let's build</a></li>
   </ul></nav>
 </header>
 <nav class="ch" aria-label="Chapters"><a id="ch-prev" class="chx">‹</a><span><b id="chno"></b> / <span id="chof"></span></span><a id="ch-next" class="chx">›</a></nav>

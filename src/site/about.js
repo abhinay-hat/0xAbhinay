@@ -1,17 +1,12 @@
-import { LINKS } from '../data.ts';
 import { $, reduced, reveal, navFollowsScreens, wall } from './site.js';
-import { FACTS, asOf, addr, factItems, roleSections, nowItems, faqItems } from './views.js';
+import { FACTS, asOf, factItems, roleSections, nowItems } from './views.js';
 
 const byFact = id => FACTS.find(f => f.id === id);
 
 $('#facts').innerHTML = factItems();
 $('#roles').outerHTML = roleSections();
-$('#faq').innerHTML = faqItems();
 $('#now-date').textContent = 'As of ' + asOf;
 $('#now').innerHTML = nowItems();
-$('#addr').textContent = addr;
-document.querySelectorAll('[data-link]').forEach(a => { a.href = LINKS[a.dataset.link]; });
-document.querySelectorAll('[data-mail]').forEach(a => { a.href = `${LINKS.email}?subject=${encodeURIComponent(a.dataset.mail)}`; });
 
 /* the time where he is */
 const clock = $('#clock');
@@ -40,6 +35,7 @@ wall({
   show(id) { stopTour(); const f = byFact(id); draw(f, f.c); readout.textContent = f.read; },
   hide() { plate.classList.remove('on'); readout.textContent = ''; startTour(1400); },
   open(e, a) {
+    if (byFact(a.dataset.id).href) return; /* Let's build is its own page */
     e.preventDefault();
     const t = document.getElementById(byFact(a.dataset.id).to);
     t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });

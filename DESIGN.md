@@ -39,6 +39,15 @@ Each project is a chapter with its own solid colour field (`[data-c=<id>]` in `s
 
 All facts come from `src/data.ts`.
 
+## Name
+Always the full name, Abhinay Reddy Padidam, in visible text, titles and the share image. Structured data lists Abhinay Padidam and Abhinay Reddy as alternate names.
+
+## Drawings on colour
+On neutral fields (bone, paper, ink) a drawing dissolves into the page. On a coloured field it never takes the colour: it sits on its own paper card with an ink border (`site.css`, `--pcard`). Every drawing has its own space in the layout: project covers, Lab and Backstage rows put it in a column of its own, never behind text.
+
+## Let's build page
+`/build` (build.html) is the one place to work with him: three ways in, how it starts, what is behind it (counted from data.ts), the FAQ, and how to reach him. Nav, home, the About wall and every footer link there.
+
 ## Search and AI crawlers
 `seo.ts` (a Vite plugin) gives every page its own title, description, canonical, Open Graph image (`public/og.png`) and JSON-LD (Person with offers, WebSite, the page, plus ItemList, FAQPage or SoftwareSourceCode). It writes the lists into the HTML using the same templates the page scripts use (`src/site/views.js`), emits `/project/<id>` static pages, `sitemap.xml` and `robots.txt` (AI crawlers allowed), and adds the footer to inner pages. Old `/project?p=<id>` links redirect (vercel.json).
 

@@ -83,8 +83,11 @@ kbd{font:inherit;border:1px solid currentColor;padding:0 .35em;border-radius:2px
 @media (hover:hover) and (pointer:fine){.go a:hover{background:var(--fg);color:var(--bg)}.go a.primary:hover{background:transparent;color:var(--fg)}}
 
 .gen-note{font-size:15px;line-height:1.4;max-width:60ch;opacity:.8;margin-top:1.2em}
-/* plates: line drawings dissolved into the field colour */
-.plate{filter:var(--pf);mix-blend-mode:var(--pb)}
+/* plates: on neutral fields the drawing dissolves into the page (multiply on light, inverted on ink).
+   On a coloured field it never takes the colour: it is printed on its own paper, like a pinned plate. */
+.plate{filter:var(--pf);mix-blend-mode:var(--pb);background:var(--pcard,transparent);padding:var(--ppad,0);border:var(--pline,0)}
+:is([data-c=plumb],[data-c=voicedub],[data-c=maestro],[data-c=reelvault],[data-c=spazeo],[data-c=syncdrop],[data-c=fintrack],[data-c=hyd],[data-c=rC],[data-c=rB],[data-c=rA]){
+  --pf:grayscale(1) contrast(1.1);--pb:normal;--pcard:var(--paper);--ppad:clamp(8px,1.2vw,16px);--pline:3px solid var(--ink)}
 
 /* the flood: a colour circle that swallows the page before it navigates */
 .flood-go{position:fixed;inset:0;z-index:55;background:var(--bg);pointer-events:none}

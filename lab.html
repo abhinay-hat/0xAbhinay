@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab: Abhinay Padidam</title>
-<meta name="description" content="Abhinay Padidam's lab: experiments, what he added to other people's projects, and his own fine-tuned and quantized models.">
+<title>Lab: Abhinay Reddy Padidam</title>
+<meta name="description" content="Abhinay Reddy Padidam's lab: experiments, what he added to other people's projects, and his own fine-tuned and quantized models.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -31,8 +31,9 @@ body{background:var(--bg);color:var(--fg)}
 
 /* experiments */
 .ex{list-style:none;max-width:1400px}
-.ex li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px clamp(20px,4vw,64px);border-top:3px solid currentColor;padding:.9em 0 1.2em}
-.ex .art{display:block;height:clamp(120px,16vh,180px);width:auto;max-width:100%;object-fit:contain;margin-bottom:.6em}
+.ex li{display:grid;grid-template-columns:clamp(150px,15vw,230px) minmax(0,1fr) minmax(0,1.5fr);align-items:start;gap:14px clamp(20px,3.4vw,56px);border-top:3px solid currentColor;padding:1em 0 1.2em}
+.ex .art{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;object-position:left top}
+@media (max-width:1100px){.ex li{grid-template-columns:clamp(130px,20vw,200px) minmax(0,1fr)}.ex li>div:last-child{grid-column:2}}
 .ex .nm{font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,4vw,3.8rem);line-height:.88;overflow-wrap:anywhere}
 .ex .meta{font-weight:600;font-size:clamp(17px,1.3vw,20px);margin-top:.45em}
 .ex .ln{font-size:clamp(18px,1.5vw,23px);line-height:1.35;text-wrap:pretty;max-width:56ch}
@@ -43,7 +44,7 @@ body{background:var(--bg);color:var(--fg)}
 .ex .base{font-size:clamp(17px,1.3vw,20px);margin-top:.5em}
 .ex .base a{display:inline-block;padding:.45em 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 @media (hover:hover) and (pointer:fine){.ex .row a:hover{background:var(--fg);color:var(--bg)}}
-@media (max-width:760px){.ex li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ex li{grid-template-columns:minmax(0,1fr)}.ex li>div:last-child{grid-column:1}.ex .art{width:auto;height:clamp(130px,20vh,180px)}}
 
 /* models */
 .models{background:var(--bg);color:var(--fg);margin:clamp(56px,10vh,110px) calc(-1 * var(--pad-x)) 0;padding:clamp(56px,10vh,110px) var(--pad-x)}
@@ -78,14 +79,14 @@ body{background:var(--bg);color:var(--fg)}
 </head>
 <body data-c="paper">
 <header class="nav" data-c="paper" data-home="paper">
-  <a class="mark" href="/" aria-label="Abhinay Padidam, home">AP</a>
+  <a class="mark" href="/" aria-label="Abhinay Reddy Padidam, home">AP</a>
   <nav aria-label="Site"><ul>
     <li><a href="/">Home</a></li>
     <li><a href="/work">Work</a></li>
     <li><a href="/lab" aria-current="page">Lab</a></li>
     <li><a href="/backstage">Backstage</a></li>
     <li><a href="/about">About</a></li>
-    <li><a href="/about#s-contact">Let's build</a></li>
+    <li><a href="/build">Let's build</a></li>
   </ul></nav>
 </header>
 <main class="lab">
